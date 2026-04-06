@@ -24,7 +24,7 @@ GRIDFINITY_TOOL = {
             },
             "height": {
                 "type": "number",
-                "description": "Height of the bin in height units (1 unit = 7mm). Can be fractional e.g. 3, 4.5, 6.",
+                "description": "Height of the bin in height units (1 unit = 7mm). Can be fractional e.g. 3, 4.5, 6. When converting from mm, use round(mm / 7 * 2) / 2 to round to the nearest 0.5 unit (e.g. 50mm -> 7.0, 21mm -> 3.0, 38mm -> 5.5).",
                 "minimum": 1,
                 "maximum": 20
             },

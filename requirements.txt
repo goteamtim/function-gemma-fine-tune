@@ -1,0 +1,9 @@
+# Fine-tuning
+unsloth
+trl
+transformers
+datasets
+
+# PyTorch — install separately with the correct CUDA index URL, e.g.:
+# pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch

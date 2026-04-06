@@ -18,49 +18,59 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-# Path to your local gridfinity-rebuilt-openscad repo
+# Path to your local gridfinity-rebuilt-openscad v2.0.0 repo
 GRIDFINITY_REPO = os.environ.get("GRIDFINITY_REPO", "./gridfinity-rebuilt-openscad")
-
-# The main entry file in the kennetek repo
-GRIDFINITY_MAIN = "gridfinity_rebuilt_openscad.scad"
 
 
 def tool_call_to_scad(arguments: dict) -> str:
     """
     Convert a tool call arguments dict into a .scad file string.
-    Adjust variable names to match the actual kennetek library params.
+    Targets kennetek/gridfinity-rebuilt-openscad v2.0.0 API.
     """
     width = arguments["width"]
     depth = arguments["depth"]
     height = arguments["height"]
     style = arguments["style"]
 
-    # Map style enum to kennetek's integer
-    style_map = {"solid": 0, "scoop": 1, "divided": 2}
-    style_int = style_map.get(style, 0)
+    # Divisions only used when style is "divided"
+    divx = arguments.get("divisions_x", 1) if style == "divided" else 1
+    divy = arguments.get("divisions_y", 1) if style == "divided" else 1
 
-    divisions_x = arguments.get("divisions_x", 1)
-    divisions_y = arguments.get("divisions_y", 1)
-    magnet_holes = 1 if arguments.get("magnet_holes", False) else 0
-    screw_holes = 1 if arguments.get("screw_holes", False) else 0
-    label_tab = 1 if arguments.get("label_tab", False) else 0
+    # scoop_percent: 1 for scoop style, 0 otherwise
+    scoop_val = 1 if style == "scoop" else 0
 
-    # Adjust include path and variable names to match your local repo version
-    scad = f"""
-include <{GRIDFINITY_REPO}/{GRIDFINITY_MAIN}>;
+    # SCAD booleans are lowercase
+    mag = "true" if arguments.get("magnet_holes", False) else "false"
+    screw = "true" if arguments.get("screw_holes", False) else "false"
 
-$fa = 8;
+    # style_tab: 1=Auto (shows label), 5=None
+    style_tab = 1 if arguments.get("label_tab", False) else 5
+
+    # height() with gridz_define=0 maps gridfinityUnits → height_mm (excludes stacking lip)
+    scad = f"""include <{GRIDFINITY_REPO}/src/core/standard.scad>
+use <{GRIDFINITY_REPO}/src/core/gridfinity-rebuilt-utility.scad>
+use <{GRIDFINITY_REPO}/src/core/gridfinity-rebuilt-holes.scad>
+use <{GRIDFINITY_REPO}/src/core/bin.scad>
+use <{GRIDFINITY_REPO}/src/core/cutouts.scad>
+use <{GRIDFINITY_REPO}/src/helpers/generic-helpers.scad>
+use <{GRIDFINITY_REPO}/src/helpers/grid.scad>
+use <{GRIDFINITY_REPO}/src/helpers/grid_element.scad>
+
+$fa = 4;
 $fs = 0.25;
 
-gridfinityInit(
-    gridx = {width},
-    gridy = {depth},
-    gridz = {height},
-    sl = {style_int}
-) {{
-    gridfinityLid(
-        enable_label = {label_tab}
-    );
+hole_options = bundle_hole_options(magnet_hole={mag}, screw_hole={screw});
+
+bin1 = new_bin(
+    grid_size = [{width}, {depth}],
+    height_mm = fromGridfinityUnits({height}),
+    hole_options = hole_options
+);
+
+bin_render(bin1) {{
+    bin_subdivide(bin1, [{divx}, {divy}]) {{
+        cut_compartment_auto(cgs(), {style_tab}, scoop_percent={scoop_val});
+    }}
 }}
 """
     return scad

@@ -121,41 +121,41 @@ Every example is a `messages` array with three possible shapes:
 Work through this when writing examples by hand. Aim for 3–5 examples per row.
 
 ### Style coverage
-- [ ] solid — various sizes
-- [ ] scoop — various sizes
-- [ ] divided — with explicit division counts
-- [ ] divided — without division counts (model should default to 2x2 or similar)
+- [X] solid — various sizes
+- [X] scoop — various sizes
+- [X] divided — with explicit division counts
+- [X] divided — without division counts (model should default to 2x2 or similar)
 
 ### Language variation (same output, different phrasing)
-- [ ] "2 wide" / "two units wide" / "84mm wide" / "fits two 42mm slots"
-- [ ] "3 tall" / "three height units" / "about 21mm tall" / "short"
-- [ ] "scooped" / "with a scoop" / "easy grab" / "angled bottom"
-- [ ] "divided" / "with compartments" / "split into sections"
+- [X] "2 wide" / "two units wide" / "84mm wide" / "fits two 42mm slots"
+- [X] "3 tall" / "three height units" / "about 21mm tall" / "short"
+- [X] "scooped" / "with a scoop" / "easy grab" / "angled bottom"
+- [X] "divided" / "with compartments" / "split into sections"
 
 ### Unit conversion (mm → grid units)
-- [ ] Exact: 84mm → 2, 126mm → 3, 168mm → 4
-- [ ] Round up: 90mm → 2 or 3 (document your rounding convention in schema)
-- [ ] Approximate: "about 10cm wide" → 2
+- [X] Exact: 84mm → 2, 126mm → 3, 168mm → 4
+- [X] Round up: 90mm → 2 or 3 (document your rounding convention in schema)
+- [X] Approximate: "about 10cm wide" → 2
 
 ### Optional params
-- [ ] magnet_holes alone
-- [ ] screw_holes alone
-- [ ] label_tab alone
-- [ ] all three together
-- [ ] magnet + label combo
+- [X] magnet_holes alone
+- [X] screw_holes alone
+- [X] label_tab alone
+- [X] all three together
+- [X] magnet + label combo
 
 ### Rejections (no tool call)
-- [ ] Completely off-topic request
-- [ ] Missing all required params ("make me a bin")
-- [ ] Missing just height ("2x3 solid bin")
-- [ ] Missing just style ("2x3x4 bin")
-- [ ] Impossible values ("50 units wide")
+- [X] Completely off-topic request
+- [X] Missing all required params ("make me a bin")
+- [X] Missing just height ("2x3 solid bin")
+- [X] Missing just style ("2x3x4 bin")
+- [X] Impossible values ("50 units wide")
 
 ### Edge cases
-- [ ] 1x1xN (smallest footprint)
-- [ ] Large bins (5x5+)
-- [ ] Half-height units (height: 1.5, 2.5)
-- [ ] divided with max divisions
+- [X] 1x1xN (smallest footprint)
+- [X] Large bins (5x5+)
+- [X] Half-height units (height: 1.5, 2.5)
+- [X] divided with max divisions
 
 ---
 
