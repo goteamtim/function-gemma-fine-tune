@@ -23,9 +23,29 @@ gridfinity-ft/
 ├── schema/
 │   └── gridfinity_tool.py  # single source of truth for the tool schema
 ├── scripts/
+│   ├── prepare_dataset.py  # clean seed data, inject system prompt, split train/val
 │   ├── finetune.py         # QLoRA training via Unsloth
 │   └── validate.py         # OpenSCAD CLI validation + dataset scoring
 └── output/                 # saved model checkpoints
+```
+
+## Preparing the Dataset
+
+Edit the `SYSTEM_PROMPT` constant at the top of `scripts/prepare_dataset.py`,
+then run:
+
+```bash
+python scripts/prepare_dataset.py
+```
+
+This strips comments from `data/examples.jsonl`, injects the system prompt into
+every example that contains the placeholder string, and writes an 80/20 split to
+`data/train.jsonl` and `data/val.jsonl`.
+
+To override defaults:
+
+```bash
+python scripts/prepare_dataset.py data/examples.jsonl data/ --val_split 0.1 --seed 7
 ```
 
 ## Training
@@ -34,7 +54,7 @@ gridfinity-ft/
 python scripts/finetune.py \
   --data data/train.jsonl \
   --val_data data/val.jsonl \
-  --output output/gridfinity-v1 \
+  --output output/gridfinity-finetune-v1 \
   --epochs 3 \
   --lora_rank 16
 ```
