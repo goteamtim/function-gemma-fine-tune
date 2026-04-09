@@ -3,6 +3,7 @@ unsloth
 trl
 transformers
 datasets
+tensorboard
 
 # PyTorch — install separately with the correct CUDA index URL, e.g.:
 # pip install torch --index-url https://download.pytorch.org/whl/cu121

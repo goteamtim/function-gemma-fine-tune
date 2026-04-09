@@ -12,6 +12,7 @@ Usage:
 import argparse
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 
 # -------------------------------------------------------------------
@@ -21,9 +22,41 @@ from pathlib import Path
 # The prompt formatter below follows the standard Gemma IT format.
 # -------------------------------------------------------------------
 
+class LossLogger:
+    """Accumulates per-step train loss and per-epoch eval loss via Trainer callbacks."""
+
+    def __init__(self):
+        self.loss_log: list[dict] = []
+        self.eval_loss: float | None = None
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        if logs and "loss" in logs:
+            entry = {
+                "step": state.global_step,
+                "loss": round(logs["loss"], 6),
+                "learning_rate": logs.get("learning_rate"),
+            }
+            self.loss_log.append(entry)
+            lr = entry["learning_rate"]
+            lr_str = f"  lr={lr:.2e}" if lr is not None else ""
+            print(f"  step {state.global_step:>4}/{state.max_steps}  "
+                  f"loss={entry['loss']:.4f}{lr_str}")
+
+    def on_epoch_end(self, args, state, control, **kwargs):
+        epoch = int(state.epoch)
+        print(f"{'─' * 50}")
+        print(f"  Epoch {epoch} complete  (step {state.global_step}/{state.max_steps})")
+        print(f"{'─' * 50}")
+
+    def on_evaluate(self, args, state, control, metrics=None, **kwargs):
+        if metrics and "eval_loss" in metrics:
+            self.eval_loss = round(metrics["eval_loss"], 6)
+            print(f"  eval_loss={self.eval_loss:.4f}")
+
+
 def load_jsonl(path: str) -> list[dict]:
     with open(path) as f:
-        return [json.loads(line) for line in f if line.strip()]
+        return [json.loads(line) for line in f if line.strip() and not line.lstrip().startswith("//")]
 
 
 def format_example(example: dict, tokenizer) -> str:
@@ -62,7 +95,8 @@ def main():
     parser.add_argument("--model", default="google/functiongemma-270m-it", help="Base model id or path")
     parser.add_argument("--data", default="data/examples.jsonl")
     parser.add_argument("--val_data", default=None, help="Optional held-out validation set")
-    parser.add_argument("--output", default="output/gridfinity-v1")
+    parser.add_argument("--output", default=None,
+                        help="Output dir. Defaults to output/gridfinity_e{epochs}_r{rank}_HHMMSS")
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--lora_rank", type=int, default=16)
@@ -72,9 +106,14 @@ def main():
     parser.add_argument("--max_seq_len", type=int, default=512)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    if args.output is None:
+        args.output = (
+            f"output/gridfinity_e{args.epochs}_r{args.lora_rank}"
+            f"_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        )
 
     # ------------------------------------------------------------------
-    # Unsloth fast loading + 4-bit quantization (RTX 3060 12GB friendly)
+    # Unsloth fast loading + 4-bit quantization
     # ------------------------------------------------------------------
     from unsloth import FastLanguageModel
     import torch
@@ -124,7 +163,37 @@ def main():
     # Trainer
     # ------------------------------------------------------------------
     from trl import SFTTrainer
-    from transformers import TrainingArguments
+    from transformers import TrainingArguments, TrainerCallback
+
+    # Wrap LossLogger as a proper TrainerCallback
+    class _LossLoggerCallback(LossLogger, TrainerCallback):
+        pass
+
+    loss_logger = _LossLoggerCallback()
+
+    tb_log_dir = str(Path("runs") / "tensorboard")
+    os.environ["TENSORBOARD_LOGGING_DIR"] = tb_log_dir
+
+    import math
+    total_steps = math.ceil(len(train_dataset) / (args.batch_size * args.grad_accum)) * args.epochs
+    warmup_steps = max(1, round(total_steps * 0.05))
+
+    print(f"\n{'═' * 50}")
+    print(f"  Training config")
+    print(f"{'═' * 50}")
+    print(f"  model        {args.model}")
+    print(f"  data         {args.data} ({len(train_dataset)} examples)")
+    if val_dataset:
+        print(f"  val_data     {args.val_data} ({len(val_dataset)} examples)")
+    print(f"  output       {args.output}")
+    print(f"  epochs       {args.epochs}")
+    print(f"  lr           {args.lr}")
+    print(f"  lora_rank    {args.lora_rank}  alpha={args.lora_alpha}")
+    print(f"  batch_size   {args.batch_size}  grad_accum={args.grad_accum}")
+    print(f"  total_steps  {total_steps}  warmup={warmup_steps}")
+    print(f"  precision    {'bf16' if torch.cuda.is_bf16_supported() else 'fp16'}")
+    print(f"  tensorboard  {tb_log_dir}")
+    print(f"{'═' * 50}\n")
 
     training_args = TrainingArguments(
         output_dir=args.output,
@@ -133,7 +202,7 @@ def main():
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.05,
+        warmup_steps=warmup_steps,
         fp16=not torch.cuda.is_bf16_supported(),
         bf16=torch.cuda.is_bf16_supported(),
         logging_steps=10,
@@ -141,7 +210,7 @@ def main():
         save_strategy="epoch",
         load_best_model_at_end=True if val_dataset else False,
         seed=args.seed,
-        report_to="none",   # swap to "wandb" if you want tracking
+        report_to="tensorboard",
     )
 
     trainer = SFTTrainer(
@@ -152,9 +221,25 @@ def main():
         dataset_text_field="text",
         max_seq_length=args.max_seq_len,
         args=training_args,
+        callbacks=[loss_logger],
     )
 
-    trainer.train()
+    print("\nStarting training...\n")
+    train_result = trainer.train()
+
+    metrics = train_result.metrics if hasattr(train_result, "metrics") else {}
+    final_train_loss = (
+        round(loss_logger.loss_log[-1]["loss"], 6) if loss_logger.loss_log else None
+    )
+    print(f"\n{'═' * 50}")
+    print(f"  Training complete")
+    print(f"{'═' * 50}")
+    print(f"  final train loss  {final_train_loss}")
+    if loss_logger.eval_loss is not None:
+        print(f"  final eval  loss  {loss_logger.eval_loss}")
+    print(f"  runtime           {metrics.get('train_runtime', 0):.0f}s")
+    print(f"  samples/sec       {metrics.get('train_samples_per_second', 0):.2f}")
+    print(f"{'═' * 50}\n")
 
     # ------------------------------------------------------------------
     # Save
@@ -163,6 +248,39 @@ def main():
     model.save_pretrained(args.output)
     tokenizer.save_pretrained(args.output)
     print(f"\nModel saved to {args.output}")
+
+    # ------------------------------------------------------------------
+    # Training summary JSON  (runs/train_YYYYMMDD_HHMMSS.json)
+    # ------------------------------------------------------------------
+    metrics = train_result.metrics if hasattr(train_result, "metrics") else {}
+    summary = {
+        "run_date": datetime.now().isoformat(),
+        "model": args.model,
+        "data": args.data,
+        "val_data": args.val_data,
+        "hyperparams": {
+            "epochs": args.epochs,
+            "lr": args.lr,
+            "lora_rank": args.lora_rank,
+            "lora_alpha": args.lora_alpha,
+            "batch_size": args.batch_size,
+            "grad_accum": args.grad_accum,
+            "max_seq_len": args.max_seq_len,
+            "seed": args.seed,
+        },
+        "train_runtime_s": round(metrics.get("train_runtime", 0), 2),
+        "train_samples_per_second": round(metrics.get("train_samples_per_second", 0), 4),
+        "final_train_loss": final_train_loss,
+        "final_eval_loss": loss_logger.eval_loss,
+        "loss_log": loss_logger.loss_log,
+        "tensorboard_dir": tb_log_dir,
+    }
+    runs_dir = Path("runs")
+    runs_dir.mkdir(exist_ok=True)
+    train_out = runs_dir / f"train_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    train_out.write_text(json.dumps(summary, indent=2))
+    print(f"Training summary written to {train_out}")
+    print(f"TensorBoard logs: tensorboard --logdir {tb_log_dir}")
 
 
 if __name__ == "__main__":

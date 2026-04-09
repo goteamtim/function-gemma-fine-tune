@@ -1,3 +1,11 @@
 /gridfinity-rebuilt-openscad
 examples.clean.jsonl
 /venv
+/output
+/runs
+.obsidian
+/unsloth_compiled_cache
+*__pycache__/
+*.pyc
+/Fine Tuning Notes.md
+Fine Tuning Notes/Fine Tuning a function calling model.md
