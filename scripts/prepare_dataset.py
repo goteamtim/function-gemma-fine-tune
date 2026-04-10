@@ -60,7 +60,7 @@ def inject_system_prompt(examples: list[dict]) -> list[dict]:
     for ex in examples:
         messages = []
         for msg in ex.get("messages", []):
-            if msg.get("role") == "system" and msg.get("content") == "system_prompt":
+            if msg.get("role") == "developer" and msg.get("content") == "system_prompt":
                 msg = {**msg, "content": SYSTEM_PROMPT}
             messages.append(msg)
         result.append({**ex, "messages": messages})

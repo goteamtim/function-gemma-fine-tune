@@ -12,8 +12,12 @@ Usage:
 import argparse
 import json
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from schema.gridfinity_tool import GRIDFINITY_TOOL  # noqa: E402
 
 # -------------------------------------------------------------------
 # NOTE: FunctionGemma's exact special token format should be verified
@@ -59,22 +63,28 @@ def load_jsonl(path: str) -> list[dict]:
         return [json.loads(line) for line in f if line.strip() and not line.lstrip().startswith("//")]
 
 
+# Tool definition in the format apply_chat_template expects
+_TOOLS = [{"type": "function", "function": GRIDFINITY_TOOL}]
+
+
 def format_example(example: dict, tokenizer) -> str:
     """
     Convert a messages-style example into the model's expected prompt format.
-    Unsloth's apply_chat_template handles this if the tokenizer has a chat template.
-    Falls back to manual formatting if not.
+    Passes the tool schema to apply_chat_template so the model sees the function
+    definition block in every training example — matching inference-time behaviour.
+    Falls back to manual formatting if the tokenizer has no chat template.
     """
     messages = example["messages"]
 
     if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
         return tokenizer.apply_chat_template(
             messages,
+            tools=_TOOLS,
             tokenize=False,
             add_generation_prompt=False
         )
 
-    # Manual fallback - adjust special tokens to match your model's card
+    # Manual fallback — FunctionGemma tool-call format
     parts = []
     for msg in messages:
         role = msg["role"]
@@ -82,7 +92,10 @@ def format_example(example: dict, tokenizer) -> str:
 
         if msg.get("tool_calls"):
             tc = msg["tool_calls"][0]["function"]
-            content = f"<tool_call>{json.dumps({'name': tc['name'], 'arguments': tc['arguments']})}</tool_call>"
+            content = (
+                f"<start_function_call>call:{tc['name']}\n"
+                f"{json.dumps(tc['arguments'])}<end_function_call>"
+            )
 
         parts.append(f"<start_of_turn>{role}\n{content}<end_of_turn>")
 
@@ -97,8 +110,8 @@ def main():
     parser.add_argument("--val_data", default=None, help="Optional held-out validation set")
     parser.add_argument("--output", default=None,
                         help="Output dir. Defaults to output/gridfinity_e{epochs}_r{rank}_HHMMSS")
-    parser.add_argument("--epochs", type=int, default=3)
-    parser.add_argument("--lr", type=float, default=2e-4)
+    parser.add_argument("--epochs", type=int, default=6)
+    parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--lora_rank", type=int, default=16)
     parser.add_argument("--lora_alpha", type=int, default=32)
     parser.add_argument("--batch_size", type=int, default=4)
@@ -215,7 +228,7 @@ def main():
 
     trainer = SFTTrainer(
         model=model,
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
         train_dataset=train_dataset,
         eval_dataset=val_dataset,
         dataset_text_field="text",

@@ -52,8 +52,8 @@ def load_model(model_path: str):
 
 def build_prompt(user_input: str, tokenizer) -> str:
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user",   "content": user_input},
+        {"role": "developer", "content": SYSTEM_PROMPT},
+        {"role": "user",      "content": user_input},
     ]
     # Pass the tool schema so the chat template renders the function declaration
     # block exactly as it appeared during training.
@@ -87,7 +87,7 @@ def run_inference(
 
     generate_kwargs = dict(
         **inputs,
-        max_new_tokens=max_new_tokens,
+        #max_new_tokens=max_new_tokens,
         pad_token_id=tokenizer.eos_token_id,
     )
     if temperature is not None:
