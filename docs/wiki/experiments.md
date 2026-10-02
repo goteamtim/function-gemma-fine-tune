@@ -68,3 +68,12 @@ scripts/rescore_eval_v1.sh 4bit hand_e6         # one model, 4-bit
 ```
 
 bf16 takes ~0.7 s per example (~2.5 min per model); 4-bit takes ~4–5 s per example (~15 min per model) on the RTX 3060.
+
+## Rendering status (2026-10-02)
+
+No tool call has ever been turned into a bin. Training and eval only compare the model's arguments with the expected ones as text. What was found:
+
+- **`scripts/validate.py` reports PASS for anything**, even `"style": "banana"`. With the default relative `GRIDFINITY_REPO`, OpenSCAD can't find the library from the temp file in `/tmp`, renders nothing, and still exits 0 for a PNG export.
+- **No pipeline calls it.** `dataset_gen/generate.py` uses `dataset_gen/validator.py`, which only checks schema ranges.
+- **The installed OpenSCAD (2021.01) is too old for gridfinity-rebuilt v2.0.0.** The library's own `gridfinity-rebuilt-bins.scad` fails with a parser error at line 125.
+- **The SCAD from `tool_call_to_scad` crashes when the library is found**: `Assertion 'is_grid_element($_grid_element)' failed` inside `cut_compartment_auto(cgs(), ...)`. This may be the OpenSCAD version too; it can't be told apart until a newer OpenSCAD is installed.
