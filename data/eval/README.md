@@ -29,7 +29,8 @@ questions a label.
 **Dimensions**
 - `AxB`, `A by B`, `A x B` → `width = A`, `depth = B`
 - Heights are in height units unless written in mm. `6u` means 6 units
-- mm heights convert with the rule in the tool schema: `round(mm / 7 * 2) / 2`
+- mm heights are the height **without** the stacking lip, converted with the rule in the tool
+  schema: `round(mm / 7 * 2) / 2` (see D8 in `docs/wiki/decisions.md`)
   (e.g. 50mm → 7.0, 38mm → 5.5). Rows tagged `mm_rounding` need this rule; rows tagged
   only `mm` are exact multiples of 7mm
 - mm widths and depths only appear as exact multiples of 42mm

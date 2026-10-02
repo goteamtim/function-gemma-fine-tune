@@ -1,25 +1,32 @@
 """
-Validate generated .scad files using the OpenSCAD CLI.
-Used both during dataset construction (filter bad examples) and
-as the eval metric during/after fine-tuning.
+Render tool calls into Gridfinity bins with the OpenSCAD CLI, and check they work.
 
 Usage:
-    python scripts/validate.py --scad_dir output/scad_files
-    python scripts/validate.py --file output/scad_files/example.scad
+    python scripts/validate.py --args '{"width":2,"depth":1,"height":4,"style":"solid"}'
+    python scripts/validate.py --args '{"width":2,"depth":1,"height":4,"style":"solid"}' --stl bin.stl
+    python scripts/validate.py --dataset data/eval/eval_v1.jsonl
 
-Expects OpenSCAD to be installed and on PATH.
-On Ubuntu: sudo apt install openscad
+gridfinity-rebuilt-openscad v2.0.0 needs a recent OpenSCAD; the 2021.01 release
+can't parse it. Download a snapshot AppImage from https://files.openscad.org/snapshots/
+to tools/OpenSCAD.AppImage, or point $OPENSCAD at another recent build.
 """
 
 import argparse
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
-# Path to your local gridfinity-rebuilt-openscad v2.0.0 repo
-GRIDFINITY_REPO = os.environ.get("GRIDFINITY_REPO", "./gridfinity-rebuilt-openscad")
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from inference import validate_args  # noqa: E402
+
+# Absolute, because OpenSCAD resolves include paths relative to the .scad file (a temp file)
+GRIDFINITY_REPO = os.environ.get("GRIDFINITY_REPO", str(_REPO_ROOT / "gridfinity-rebuilt-openscad"))
+_APPIMAGE = _REPO_ROOT / "tools" / "OpenSCAD.AppImage"
+OPENSCAD = os.environ.get("OPENSCAD", str(_APPIMAGE) if _APPIMAGE.exists() else "openscad")
 
 
 def tool_call_to_scad(arguments: dict) -> str:
@@ -76,46 +83,54 @@ bin_render(bin1) {{
     return scad
 
 
-def validate_scad(scad_content: str, timeout: int = 30) -> tuple[bool, str]:
+def validate_scad(scad_content: str, timeout: int = 120, stl_path: str | None = None) -> tuple[bool, str]:
     """
-    Run OpenSCAD CLI to check if the .scad content renders without errors.
-    Returns (success: bool, message: str).
+    Render the .scad content to an STL and check it worked.
+    Returns (success: bool, message: str). Keeps the STL at stl_path if given.
+
+    A render only passes with exit code 0, no ERROR or WARNING lines (a missing include
+    is only a WARNING, and the bin silently renders empty), and a non-empty STL.
     """
     with tempfile.NamedTemporaryFile(suffix=".scad", mode="w", delete=False) as f:
         f.write(scad_content)
         scad_path = f.name
 
-    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
-        png_path = f.name
+    out_path = stl_path or scad_path[:-len(".scad")] + ".stl"
 
     try:
         result = subprocess.run(
-            ["openscad", "--render", "-o", png_path, scad_path],
+            [OPENSCAD, "--backend", "Manifold", "-o", out_path, scad_path],
             capture_output=True,
             text=True,
             timeout=timeout
         )
+        problems = [line for line in result.stderr.splitlines() if line.startswith(("ERROR", "WARNING"))]
 
-        if result.returncode == 0:
-            return True, "OK"
-        else:
-            error = result.stderr.strip()
-            return False, error
+        if result.returncode != 0:
+            return False, result.stderr.strip()
+        if problems:
+            return False, "\n".join(problems)
+        if not os.path.exists(out_path) or os.path.getsize(out_path) == 0:
+            return False, "OpenSCAD produced no geometry"
+        return True, "OK"
 
     except subprocess.TimeoutExpired:
         return False, f"Timeout after {timeout}s"
     except FileNotFoundError:
-        return False, "openscad not found on PATH"
+        return False, f"OpenSCAD not found: {OPENSCAD}"
     finally:
         os.unlink(scad_path)
-        if os.path.exists(png_path):
-            os.unlink(png_path)
+        if stl_path is None and os.path.exists(out_path):
+            os.unlink(out_path)
 
 
-def validate_tool_call(arguments: dict) -> tuple[bool, str]:
-    """Convenience wrapper: dict of args → validate."""
+def validate_tool_call(arguments: dict, stl_path: str | None = None) -> tuple[bool, str]:
+    """Check the args against the tool schema, then render them."""
+    ok, msg = validate_args(arguments)
+    if not ok:
+        return False, msg
     scad = tool_call_to_scad(arguments)
-    return validate_scad(scad)
+    return validate_scad(scad, stl_path=stl_path)
 
 
 def score_dataset(jsonl_path: str) -> dict:
@@ -165,6 +180,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", help="Score an entire JSONL dataset")
     parser.add_argument("--args", help="JSON string of tool call args to validate inline")
+    parser.add_argument("--stl", help="With --args: keep the rendered STL at this path")
     args = parser.parse_args()
 
     if args.dataset:
@@ -173,5 +189,5 @@ if __name__ == "__main__":
 
     elif args.args:
         tool_args = json.loads(args.args)
-        ok, msg = validate_tool_call(tool_args)
+        ok, msg = validate_tool_call(tool_args, stl_path=args.stl)
         print(f"{'PASS' if ok else 'FAIL'}: {msg}")

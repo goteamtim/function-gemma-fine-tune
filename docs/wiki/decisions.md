@@ -76,3 +76,17 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 **Why.** Training, eval, Hugging Face upload and demo all use one set of weights, and merging is exact. The cost is negligible: the base model needs 536 MB in bf16, and 4-bit only saved ~130 MB, because the 167.8M embedding weights aren't quantized anyway.
 
 **Status.** Not yet run. Confirm before training v6.
+
+---
+
+## D8 — mm in a request means height without the stacking lip (2026-10-02)
+
+**Decision.** Convert mm heights with the schema's rule, `round(mm / 7 * 2) / 2`, treating the mm as the bin's height **without** the stacking lip. "28mm tall" is height 4, which prints 31.55 mm tall overall.
+
+**Why.** It matches the library (`fromGridfinityUnits(u) = u * 7`, lip excluded) and the tool schema the models were trained with, and keeps every eval_v1 label and past result valid.
+
+**Rejected.** Treating mm as the overall printed height: more natural for a user holding a ruler, but it would relabel every mm row in eval_v1 and change the schema text the models see.
+
+**Consequence.** A request for "a 30mm tall bin" prints about 35 mm tall (height 4.5 → 7 × 4.5 + 3.55). The demo should show the overall height so this is visible.
+
+**Revisit if** user testing shows people expect overall height.

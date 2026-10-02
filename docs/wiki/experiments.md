@@ -71,9 +71,19 @@ bf16 takes ~0.7 s per example (~2.5 min per model); 4-bit takes ~4–5 s per exa
 
 ## Rendering status (2026-10-02)
 
-No tool call has ever been turned into a bin. Training and eval only compare the model's arguments with the expected ones as text. What was found:
+Until 2026-10-02, no tool call had ever been turned into a bin; training and eval only compare arguments as text. What was wrong, and what's fixed:
 
-- **`scripts/validate.py` reports PASS for anything**, even `"style": "banana"`. With the default relative `GRIDFINITY_REPO`, OpenSCAD can't find the library from the temp file in `/tmp`, renders nothing, and still exits 0 for a PNG export.
-- **No pipeline calls it.** `dataset_gen/generate.py` uses `dataset_gen/validator.py`, which only checks schema ranges.
-- **The installed OpenSCAD (2021.01) is too old for gridfinity-rebuilt v2.0.0.** The library's own `gridfinity-rebuilt-bins.scad` fails with a parser error at line 125.
-- **The SCAD from `tool_call_to_scad` crashes when the library is found**: `Assertion 'is_grid_element($_grid_element)' failed` inside `cut_compartment_auto(cgs(), ...)`. This may be the OpenSCAD version too; it can't be told apart until a newer OpenSCAD is installed.
+| Problem | Status |
+| --- | --- |
+| `validate.py` passed anything, even `"style": "banana"`: with a relative library path, OpenSCAD 2021.01 rendered nothing and still exited 0 for a PNG | **Fixed.** Absolute library path, STL export, fails on a non-zero exit, `ERROR`/`WARNING` lines, or an empty STL; args are checked against the schema first |
+| OpenSCAD 2021.01 can't parse gridfinity-rebuilt v2.0.0 (parser error in the library's own `gridfinity-rebuilt-bins.scad`) | **Fixed.** OpenSCAD 2026.10.01 snapshot AppImage in `tools/` (gitignored), Manifold backend: 0.3–0.6 s per bin |
+| `tool_call_to_scad` output crashed in `cut_compartment_auto` | **Was the old OpenSCAD.** Renders correctly on 2026.10.01 |
+| No pipeline renders anything (`generate.py` uses `dataset_gen/validator.py`, schema checks only) | Open |
+| **"divided" with no counts renders exactly like "solid"**: divisions default to 1 × 1, one compartment (identical STL) | Open; affects the 33 `divided_nocounts` eval rows |
+
+**Measured geometry** (`tests/test_validate.py`, all 15 pass): footprint `42 × n − 0.5` mm, overall height `7 × units + 3.55` mm. Magnets, screws, label tab, scoop and division counts each change the geometry; explicit `false` flags render identically to omitted ones.
+
+```bash
+.venv/bin/python -m pytest tests/ -v
+.venv/bin/python scripts/validate.py --args '{"width":2,"depth":1,"height":4,"style":"scoop"}' --stl bin.stl
+```
