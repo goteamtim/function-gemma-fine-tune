@@ -31,7 +31,6 @@ MODELS=(
 for entry in "${MODELS[@]}"; do
   IFS="|" read -r name path prompt <<< "$entry"
   if [[ $# -gt 0 && ! " $* " =~ " $name " ]]; then continue; fi
-  if [[ "$PRECISION" == "4bit" && "$name" == "base" ]]; then continue; fi
   echo "=== $name ($path, $prompt, $PRECISION)"
   .venv/bin/python scripts/inference.py --model "$path" --eval "$EVAL" \
     --system-prompt "$prompt" --precision "$PRECISION" --out "$OUT/$name.json" \
