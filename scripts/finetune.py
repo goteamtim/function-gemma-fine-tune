@@ -105,7 +105,11 @@ def format_example(example: dict, tokenizer) -> str:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="google/functiongemma-270m-it", help="Base model id or path")
+    parser.add_argument("--model", default=None,
+                        help="Base model id or path. Defaults to the unsloth copy of FunctionGemma 270M "
+                             "for --precision (the pre-quantized one for 4bit, as the April runs used)")
+    parser.add_argument("--precision", choices=["bf16", "4bit"], default="bf16",
+                        help="Precision of the frozen base: bf16 = LoRA (default, D7), 4bit = QLoRA")
     parser.add_argument("--data", default="data/examples.jsonl")
     parser.add_argument("--val_data", default=None, help="Optional held-out validation set")
     parser.add_argument("--output", default=None,
@@ -119,6 +123,9 @@ def main():
     parser.add_argument("--max_seq_len", type=int, default=512)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    if args.model is None:
+        args.model = {"bf16": "unsloth/functiongemma-270m-it",
+                      "4bit": "unsloth/functiongemma-270m-it-unsloth-bnb-4bit"}[args.precision]
     if args.output is None:
         args.output = (
             f"output/gridfinity_e{args.epochs}_r{args.lora_rank}"
@@ -126,7 +133,7 @@ def main():
         )
 
     # ------------------------------------------------------------------
-    # Unsloth fast loading + 4-bit quantization
+    # Unsloth fast loading; the base is 4-bit only for QLoRA
     # ------------------------------------------------------------------
     from unsloth import FastLanguageModel
     import torch
@@ -135,7 +142,7 @@ def main():
         model_name=args.model,
         max_seq_length=args.max_seq_len,
         dtype=None,           # auto-detect
-        load_in_4bit=True,
+        load_in_4bit=args.precision == "4bit",
     )
 
     model = FastLanguageModel.get_peft_model(
@@ -204,7 +211,8 @@ def main():
     print(f"  lora_rank    {args.lora_rank}  alpha={args.lora_alpha}")
     print(f"  batch_size   {args.batch_size}  grad_accum={args.grad_accum}")
     print(f"  total_steps  {total_steps}  warmup={warmup_steps}")
-    print(f"  precision    {'bf16' if torch.cuda.is_bf16_supported() else 'fp16'}")
+    print(f"  base         {args.precision}")
+    print(f"  compute      {'bf16' if torch.cuda.is_bf16_supported() else 'fp16'}")
     print(f"  tensorboard  {tb_log_dir}")
     print(f"{'═' * 50}\n")
 
@@ -269,6 +277,8 @@ def main():
     summary = {
         "run_date": datetime.now().isoformat(),
         "model": args.model,
+        "precision": args.precision,
+        "output": args.output,
         "data": args.data,
         "val_data": args.val_data,
         "hyperparams": {

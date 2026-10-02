@@ -69,13 +69,13 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 
 ---
 
-## D7 — v6 trains plain LoRA in bf16, not QLoRA (proposed, 2026-10-02)
+## D7 — Train plain LoRA in bf16, not QLoRA (2026-10-02)
 
-**Proposal.** `load_in_4bit=False` in `scripts/finetune.py`, with the same LoRA rank and target modules.
+**Decision.** `scripts/finetune.py --precision bf16` (now the default): the base stays in bf16 (`unsloth/functiongemma-270m-it`), with the same LoRA rank and target modules. `--precision 4bit` reproduces the April QLoRA setup on the pre-quantized base.
 
 **Why.** Training, eval, Hugging Face upload and demo all use one set of weights, and merging is exact. The cost is negligible: the base model needs 536 MB in bf16, and 4-bit only saved ~130 MB, because the 167.8M embedding weights aren't quantized anyway.
 
-**Status.** Not yet run. Confirm before training v6.
+**Status.** Approved by Tim on 2026-10-02. First test: retrain the hand and v5 data in both precisions, changing nothing else (see [experiments](experiments.md#d7-test-bf16-lora-vs-qlora-on-the-same-data)).
 
 ---
 
@@ -110,3 +110,25 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 **Rejected.** Divisions along the width only (`width × 1`), and leaving 1 × 1.
 
 **Caveat.** 15 of the 23 `divided_counts` eval rows ask for exactly one per grid square, so same-bin now overstates division handling for models that never write counts (see [experiments](experiments.md#known-eval-weakness-fix-in-eval_v2)).
+
+---
+
+## D10 — Never pick checkpoints with eval data (2026-10-02)
+
+**Decision.** `--val_data` (which turns on `load_best_model_at_end`, keeping the epoch with the lowest validation loss) only ever points at a split of the training data, such as `data/val.jsonl`. Never at the golden set or `data/eval/`.
+
+**Why.** hand_e6 was trained with `--val_data data/golden_examples.jsonl` (`runs/train_20260409_074734.json`), so its saved checkpoint was the epoch that did best on the golden set at the time (50 examples). Most of those are now in eval_v1. That's mild leakage: the model was picked partly for how well it does on test questions, which can inflate its eval_v1 score.
+
+**Check.** The D7 reruns of the hand data use no validation set and keep the final epoch, which shows how much of hand_e6's 52.5% depended on that selection.
+
+---
+
+## D11 — Train on a pinned stack: `requirements-train.txt` (2026-10-02)
+
+**Decision.** Training runs in `.venv-april`, built from `requirements-train.txt`: unsloth 2026.4.4, unsloth-zoo 2026.4.4, PEFT 0.18.1, torch 2.10.0, torchao 0.17.0, bitsandbytes 0.49.2, TRL 0.24.0, transformers 5.5.0. Inference and eval stay in `.venv` (current versions), where every result so far was scored.
+
+**Why.** The first D7 run used `.venv` (unsloth 2026.9.14, PEFT 0.21.2, torch 2.12.1) and **diverged**: loss rose 5.72 → 15.2 → 26.4 over 6 epochs on the hand data, where April's run fell 3.52 → 0.099. On the pinned stack, the same command reproduces April's loss curve digit for digit (3.515, 1.611, 0.6028, 0.1894, …, 0.09882). The original `requirements.txt` had no versions, so the April environment had to be rebuilt from the framework versions saved in each checkpoint's `README.md` and the wheels left in uv's cache.
+
+**Also.** Unsloth writes generated trainer code to `unsloth_compiled_cache/` in the working directory. After switching versions, delete it so it's regenerated.
+
+**Revisit if** a newer stack is needed. Then find which package causes the divergence (unsloth, PEFT or torch), by changing one at a time against this baseline.

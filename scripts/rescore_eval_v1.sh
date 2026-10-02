@@ -26,6 +26,11 @@ MODELS=(
   "synthetic_v3|output/synthetic_v3|placeholder"
   "synthetic_v4|output/synthetic_v4|canonical"
   "synthetic_v5|output/synthetic_v5|canonical"
+  # D7: same data, base precision is the only difference; hand runs keep the final epoch
+  "hand_4bit_rerun|output/hand_4bit_rerun|placeholder"
+  "hand_bf16|output/hand_bf16|placeholder"
+  "v5data_4bit_rerun|output/v5data_4bit_rerun|canonical"
+  "v5data_bf16|output/v5data_bf16|canonical"
 )
 
 for entry in "${MODELS[@]}"; do
