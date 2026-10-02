@@ -1,6 +1,7 @@
 import json
 import random
 import time
+from datetime import datetime
 from pathlib import Path
 from sampler import sample_params, edge_case_params
 from prompts import build_prompt, REJECTION_EXAMPLES
@@ -9,7 +10,8 @@ from validator import validate
 
 # Always write relative to the repo root (two levels up from this script)
 _REPO_ROOT = Path(__file__).parent.parent
-OUTPUT_FILE = _REPO_ROOT / "data" / "synthetic.jsonl"
+_RUN_TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+OUTPUT_FILE = _REPO_ROOT / "data" / f"synthetic_{_RUN_TIMESTAMP}.jsonl"
 
 # One rejection example is injected every N tool-call examples
 REJECTION_RATIO = 5

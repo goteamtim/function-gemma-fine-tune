@@ -36,21 +36,22 @@ REJECTION_EXAMPLES = [
      "assistant": "Width must be between 1 and 10 grid units. Please choose a smaller width."},
     {"user": "I need a 2x2 bin that is 100 units tall, solid",
      "assistant": "Height must be between 1 and 20 units. Please choose a shorter height."},
+    # Missing single required param
+    {"user": "make me a 2x3 solid bin",
+     "assistant": "I need the height to generate a bin. Example: '2 wide, 3 deep, 4 tall, solid'."},
+    {"user": "I need a 3 wide, 4 deep, 5 tall bin",
+     "assistant": "I need the style (solid, scoop, or divided) to generate a bin. Example: '3 wide, 4 deep, 5 tall, solid'."},
+    {"user": "make me a narrow bin for pens",
+     "assistant": "I need the width, depth, height, and style to generate a bin. For example: '2 wide, 1 deep, 6 units tall, with a scoop'."},
 ]
 
 
 def build_prompt(params, n=3):
-    # Build a human-readable hint about optional features that are set
-    optional_hints = []
-    if params.get("magnet_holes"):
-        optional_hints.append("magnet holes in the base")
-    if params.get("screw_holes"):
-        optional_hints.append("screw holes in the base")
-    if params.get("label_tab"):
-        optional_hints.append("a front label tab")
-    optional_str = (
-        f" It also has: {', '.join(optional_hints)}." if optional_hints else ""
-    )
+    style_aliases = {
+        "solid": ["solid", "flat", "flat bottom"],
+        "scoop": ["scoop", "scooped", "with a scoop"],
+        "divided": ["divided", "with compartments", "with sections"],
+    }
 
     style_hint = {
         "solid": "flat bottom",
@@ -58,14 +59,51 @@ def build_prompt(params, n=3):
         "divided": "multiple internal compartments",
     }[params["style"]]
 
-    divisions_str = ""
+    height_mm = params["height"] * 7
+
+    # Divisions spec and constraint
+    has_divisions = "divisions_x" in params or "divisions_y" in params
     if params["style"] == "divided":
-        divisions_str = (
-            f" It is divided into {params['divisions_x']} columns and "
-            f"{params['divisions_y']} rows of compartments."
+        if has_divisions:
+            dx = params.get("divisions_x", "?")
+            dy = params.get("divisions_y", "?")
+            divisions_spec = f" Divided into {dx} columns and {dy} rows."
+            divisions_constraint = (
+                f"- Divisions: {dx} across and {dy} deep — some requests should cite these counts "
+                f"(e.g. '{dx} across and {dy} deep', '{dx} by {dy} cells'), others may just say 'divided'."
+            )
+        else:
+            divisions_spec = ""
+            divisions_constraint = (
+                "- Divisions: NOT specified — do NOT include any division counts. "
+                "Just say 'divided', 'with compartments', or 'with sections'."
+            )
+    else:
+        divisions_spec = ""
+        divisions_constraint = "- Divisions: N/A"
+
+    # Optional features spec and constraint
+    optional_hints = []
+    if params.get("magnet_holes"):
+        optional_hints.append("magnet holes")
+    if params.get("screw_holes"):
+        optional_hints.append("screw holes")
+    if params.get("label_tab"):
+        optional_hints.append("label tab")
+
+    if optional_hints:
+        optional_spec = f" Optional: {', '.join(optional_hints)}."
+        optional_constraint = (
+            f"- Optional features: {', '.join(optional_hints)} — MUST be mentioned naturally "
+            f"(e.g. 'with magnets', 'screw holes', 'label tab'). Do NOT add any other optional features."
+        )
+    else:
+        optional_spec = ""
+        optional_constraint = (
+            "- Optional features: NONE — do NOT mention magnet holes, screw holes, or label tab in any request."
         )
 
-    height_mm = params["height"] * 7
+    aliases_str = " / ".join(style_aliases[params["style"]])
 
     return f"""You are generating diverse natural-language user requests for a Gridfinity bin generator.
 
@@ -73,22 +111,25 @@ The target bin has these exact specifications:
 - Width: {params['width']} grid units ({params['width'] * 42}mm)
 - Depth: {params['depth']} grid units ({params['depth'] * 42}mm)
 - Height: {params['height']} height units (~{height_mm:.0f}mm)
-- Interior style: {params['style']} ({style_hint}){divisions_str}{optional_str}
+- Interior style: {params['style']} ({style_hint}){divisions_spec}{optional_spec}
 
 Generate {n} diverse user requests that would all result in this exact configuration.
 
 REQUIRED — each of the {n} requests must use a DIFFERENT phrasing style, cycling through this list twice:
-  (a) Terse shorthand: Example: "Make a {params['width']}x{params['depth']} bin, {params['height']} tall, {params['style']}" — short, direct, no filler
+  (a) Terse shorthand: "Make a {params['width']}x{params['depth']} bin, {params['height']} tall, {params['style']}" — short, direct, no filler
   (b) Comma-list format: "X wide, Y deep, Z tall, style" — dimensions as a plain list
   (c) Natural sentence: a full sentence describing the bin, possibly with a use case (e.g. "for screws", "for my desk")
-  (d) Approximate/mm: uses mm measurements or approximate language ("about 50mm tall", "roughly 84mm wide")
+  (d) Approximate/mm: uses mm measurements or approximate language ("about {height_mm:.0f}mm tall", "roughly {params['width'] * 42}mm wide")
+
+HARD CONSTRAINTS — every single request MUST obey:
+{optional_constraint}
+{divisions_constraint}
 
 Additional variation rules:
 - Vary the imperative verb: "make", "create", "build", "give me", "I need", "I want", "please generate", "need a", etc.
-- Style can be named as: {params['style']} / {"solid bottom" if params["style"] == "solid" else "scooped" if params["style"] == "scoop" else "divided"} / {"flat" if params["style"] == "solid" else "with a scoop" if params["style"] == "scoop" else "with compartments"}
+- Style can be named as: {aliases_str}
 - Occasionally include realistic spacing quirks around 'x' (e.g. "3x2", "3 x2", "3 x 2", "3by2")
-- Optional features (if any) can appear as: "with magnets", "magnet holes", "screw holes", "label tab", "all extras", or listed at the end
-- Do NOT say "magnet_holes=true" or use any parameter names — describe features naturally
+- Do NOT use parameter names like "magnet_holes=true" — describe features naturally
 - All {n} requests must unambiguously specify width, depth, height, and style
 
 Return ONLY a JSON array of {n} strings, no other text.

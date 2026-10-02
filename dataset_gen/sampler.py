@@ -13,13 +13,17 @@ def sample_params():
     }
 
     # Only include optional booleans when True — False is the default / absent
+    # 20% probability keeps them as the minority, preventing the model from treating them as defaults
     for key in ("magnet_holes", "screw_holes", "label_tab"):
-        if random.choice([True, False]):
+        if random.random() < 0.2:
             params[key] = True
 
     if style == "divided":
-        params["divisions_x"] = random.randint(1, 8)
-        params["divisions_y"] = random.randint(1, 8)
+        # ~60% of divided bins have explicit division counts; ~40% omit them so the model
+        # learns to exclude divisions_x/divisions_y when the user doesn't specify
+        if random.random() < 0.6:
+            params["divisions_x"] = random.randint(1, 8)
+            params["divisions_y"] = random.randint(1, 8)
 
     return params
 
