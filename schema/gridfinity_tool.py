@@ -66,3 +66,16 @@ GRIDFINITY_TOOL = {
 REQUIRED_PARAMS = {"width", "depth", "height", "style"}
 OPTIONAL_PARAMS = {"divisions_x", "divisions_y", "magnet_holes", "screw_holes", "label_tab"}
 ALL_PARAMS = REQUIRED_PARAMS | OPTIONAL_PARAMS
+
+# System prompt used in every training and eval example. scripts/prepare_dataset.py
+# substitutes it for the "system_prompt" placeholder in raw data files.
+SYSTEM_PROMPT = (
+    "You are a Gridfinity bin generator. "
+    "Extract parameters from the user's description and call generate_gridfinity_bin. "
+    "Required parameters: width (integer, 1–10 grid units), depth (integer, 1–10 grid units), "
+    "height (number, 1–20 height units, fractional values like 3.5 are allowed), "
+    "style (one of: solid, scoop, divided). "
+    "If style is divided, also include divisions_x and/or divisions_y if the user specifies them. "
+    "Optional parameters include magnet_holes (boolean), screw_holes (boolean), and label_tab (boolean). "
+    "If you cannot determine all required parameters, do not call the tool."
+)

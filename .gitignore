@@ -9,3 +9,4 @@ examples.clean.jsonl
 *.pyc
 /Fine Tuning Notes.md
 Fine Tuning Notes/Fine Tuning a function calling model.md
+/.venv

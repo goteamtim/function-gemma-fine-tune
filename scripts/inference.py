@@ -11,6 +11,9 @@ Usage:
     # Score held-out eval set and write results
     python scripts/inference.py --model output/gridfinity-finetune-v1 --eval data/val.jsonl --out runs/run_001.json
 
+    # Score a checkpoint trained on raw data files (developer message was the literal placeholder)
+    python scripts/inference.py --model output/synthetic_v2 --eval data/eval/eval_v1.jsonl --system-prompt placeholder
+
     # Eval with sampling (non-deterministic)
     python scripts/inference.py --model output/gridfinity-finetune-v1 --eval data/val.jsonl --temperature 0.2
 """
@@ -25,20 +28,50 @@ from pathlib import Path
 
 # Single source of truth for the tool schema
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from schema.gridfinity_tool import GRIDFINITY_TOOL, REQUIRED_PARAMS, OPTIONAL_PARAMS  # noqa: E402
+from schema.gridfinity_tool import GRIDFINITY_TOOL, REQUIRED_PARAMS, OPTIONAL_PARAMS, SYSTEM_PROMPT  # noqa: E402
 
-SYSTEM_PROMPT = (
-    "You are a Gridfinity bin generator. Extract parameters from the user's description "
-    "and call generate_gridfinity_bin. If you cannot determine the required parameters "
-    "(width, depth, height, style), do not call the tool."
-)
+# A model should be scored with the developer message it was trained on.
+#   canonical   — SYSTEM_PROMPT, injected by prepare_dataset.py (train.jsonl / val.jsonl)
+#   placeholder — the literal "system_prompt" string; finetune.py does not substitute it, so
+#                 checkpoints trained directly on examples.jsonl / synthetic*.jsonl saw this
+#   legacy      — the short prompt inference.py used before 2026-10; reproduces old runs/
+SYSTEM_PROMPTS = {
+    "canonical": SYSTEM_PROMPT,
+    "placeholder": "system_prompt",
+    "legacy": (
+        "You are a Gridfinity bin generator. Extract parameters from the user's description "
+        "and call generate_gridfinity_bin. If you cannot determine the required parameters "
+        "(width, depth, height, style), do not call the tool."
+    ),
+}
 
 # Type and constraint info derived from schema — used for coercion and validation
 _PROP = GRIDFINITY_TOOL["parameters"]["properties"]
 _PARAM_TYPES = {name: props["type"] for name, props in _PROP.items()}
 
 
-def load_model(model_path: str):
+# Ungated copy of google/functiongemma-270m-it; the adapters were trained on its 4-bit variant
+BASE_MODEL = "unsloth/functiongemma-270m-it"
+
+
+def load_model(model_path: str, precision: str = "bf16"):
+    """
+    bf16 — merge the LoRA adapter into the 16-bit base weights (how the model would ship).
+           A path without adapter_config.json is loaded as a full model, e.g. BASE_MODEL.
+    4bit — unsloth 4-bit base + unmerged adapter, as used for runs/ before 2026-10.
+    """
+    if precision == "bf16":
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        tokenizer = AutoTokenizer.from_pretrained(model_path)
+        if (Path(model_path) / "adapter_config.json").exists():
+            from peft import PeftModel
+            base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.bfloat16)
+            model = PeftModel.from_pretrained(base, model_path).merge_and_unload()
+        else:
+            model = AutoModelForCausalLM.from_pretrained(model_path, dtype=torch.bfloat16)
+        return model.to("cuda").eval(), tokenizer
+
     from unsloth import FastLanguageModel
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=model_path,
@@ -50,9 +83,9 @@ def load_model(model_path: str):
     return model, tokenizer
 
 
-def build_prompt(user_input: str, tokenizer) -> str:
+def build_prompt(user_input: str, tokenizer, system_prompt: str = SYSTEM_PROMPT) -> str:
     messages = [
-        {"role": "developer", "content": SYSTEM_PROMPT},
+        {"role": "developer", "content": system_prompt},
         {"role": "user",      "content": user_input},
     ]
     # Pass the tool schema so the chat template renders the function declaration
@@ -67,7 +100,7 @@ def build_prompt(user_input: str, tokenizer) -> str:
         )
     # Manual fallback
     return (
-        f"<start_of_turn>system\n{SYSTEM_PROMPT}<end_of_turn>\n"
+        f"<start_of_turn>system\n{system_prompt}<end_of_turn>\n"
         f"<start_of_turn>user\n{user_input}<end_of_turn>\n"
         f"<start_of_turn>model\n"
     )
@@ -79,15 +112,22 @@ def run_inference(
     user_input: str,
     max_new_tokens: int = 256,
     temperature: float | None = None,
+    system_prompt: str = SYSTEM_PROMPT,
 ) -> tuple[str, float]:
     """Returns (raw_output, elapsed_seconds). Greedy by default for reproducibility."""
     import torch
-    prompt = build_prompt(user_input, tokenizer)
+    prompt = build_prompt(user_input, tokenizer, system_prompt)
     inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
 
+    # Stop at end of turn, or where the model would wait for the tool's response; without
+    # this the model keeps generating after <end_function_call> until max_new_tokens.
+    stop_ids = [tokenizer.eos_token_id] + tokenizer.convert_tokens_to_ids(
+        ["<end_of_turn>", "<start_function_response>"]
+    )
     generate_kwargs = dict(
         **inputs,
-        #max_new_tokens=max_new_tokens,
+        max_new_tokens=max_new_tokens,
+        eos_token_id=stop_ids,
         pad_token_id=tokenizer.eos_token_id,
     )
     if temperature is not None:
@@ -258,6 +298,28 @@ def _score_match(predicted: dict | None, gt: dict | None) -> str:
         return "correct_rejection" if predicted is None else "false_positive"
 
 
+def _rendered_form(args: dict) -> dict:
+    """
+    The bin tool_call_to_scad() would actually build from these args: omitted booleans
+    are False, and divisions default to 1 and only matter when style is "divided".
+    Two calls with the same rendered form produce the same .scad file.
+    """
+    rendered = {k: args.get(k) for k in REQUIRED_PARAMS}
+    for flag in ("magnet_holes", "screw_holes", "label_tab"):
+        rendered[flag] = bool(args.get(flag, False))
+    if args.get("style") == "divided":
+        rendered["divisions_x"] = args.get("divisions_x", 1)
+        rendered["divisions_y"] = args.get("divisions_y", 1)
+    return rendered
+
+
+def _same_bin(predicted: dict | None, gt: dict | None) -> bool:
+    """True if both are tool calls that render the same bin, or both are rejections."""
+    if predicted is None or gt is None:
+        return predicted is None and gt is None
+    return _rendered_form(predicted) == _rendered_form(gt)
+
+
 def _update_param_stats(stats: dict, predicted: dict, gt: dict) -> None:
     """Accumulate per-param correct/total counts for all params present in gt."""
     for param in gt:
@@ -268,7 +330,7 @@ def _update_param_stats(stats: dict, predicted: dict, gt: dict) -> None:
             stats[param]["correct"] += 1
 
 
-def interactive_mode(model, tokenizer, temperature: float | None):
+def interactive_mode(model, tokenizer, temperature: float | None, system_prompt: str):
     print("\nGridfinity inference — type a description, 'quit' to exit\n")
     while True:
         try:
@@ -280,7 +342,8 @@ def interactive_mode(model, tokenizer, temperature: float | None):
         if not user_input:
             continue
 
-        raw, elapsed = run_inference(model, tokenizer, user_input, temperature=temperature)
+        raw, elapsed = run_inference(model, tokenizer, user_input, temperature=temperature,
+                                     system_prompt=system_prompt)
         print(f"\nRaw output:\n  {raw}")
         print(f"Latency: {elapsed * 1000:.0f}ms")
 
@@ -301,6 +364,8 @@ def eval_mode(
     out_path: str | None,
     model_path: str,
     temperature: float | None,
+    system_prompt_name: str = "canonical",
+    precision: str = "bf16",
 ):
     """Run inference over val.jsonl, compare against ground truth, compute metrics."""
     examples = []
@@ -317,9 +382,11 @@ def eval_mode(
     # Pass rate counts exact matches and correct rejections only (strict).
     # required_match is visible in the breakdown but not inflating the headline number.
     CORRECT_MATCHES = {"exact", "correct_rejection"}
+    system_prompt = SYSTEM_PROMPTS[system_prompt_name]
 
     results = []
     correct = 0
+    same_bin = 0
     param_stats: dict[str, dict] = {}
     latencies: list[float] = []
 
@@ -331,13 +398,16 @@ def eval_mode(
         if assistant.get("tool_calls"):
             gt_tool_call = assistant["tool_calls"][0]["function"]["arguments"]
 
-        raw, elapsed = run_inference(model, tokenizer, user_msg, temperature=temperature)
+        raw, elapsed = run_inference(model, tokenizer, user_msg, temperature=temperature,
+                                     system_prompt=system_prompt)
         latencies.append(elapsed)
         predicted_args = parse_tool_call(raw)
         match = _score_match(predicted_args, gt_tool_call)
 
         if match in CORRECT_MATCHES:
             correct += 1
+        if _same_bin(predicted_args, gt_tool_call):
+            same_bin += 1
 
         # Accumulate per-param stats when both sides produced a tool call
         if gt_tool_call is not None and predicted_args is not None:
@@ -350,6 +420,7 @@ def eval_mode(
             "predicted_args": predicted_args,
             "gt_args": gt_tool_call,
             "match": match,
+            "same_bin": _same_bin(predicted_args, gt_tool_call),
             "latency_ms": round(elapsed * 1000, 1),
         })
 
@@ -361,6 +432,7 @@ def eval_mode(
 
     total = len(examples)
     pass_rate = correct / total if total > 0 else 0.0
+    same_bin_rate = same_bin / total if total > 0 else 0.0
     total_time = sum(latencies)
     mean_latency_ms = (total_time / total * 1000) if total > 0 else 0.0
 
@@ -378,9 +450,13 @@ def eval_mode(
         "val_path": val_path,
         "model_path": model_path,
         "temperature": temperature,
+        "system_prompt": system_prompt_name,
+        "precision": precision,
         "total_examples": total,
         "correct": correct,
         "pass_rate": round(pass_rate, 4),
+        "same_bin": same_bin,
+        "same_bin_rate": round(same_bin_rate, 4),
         "breakdown": {k: sum(1 for r in results if r.get("match") == k) for k in ALL_MATCH_TYPES},
         "param_accuracy": param_accuracy,
         "total_time_s": round(total_time, 2),
@@ -390,6 +466,7 @@ def eval_mode(
 
     print(f"\n{'=' * 55}")
     print(f"Pass rate:  {pass_rate:.1%}  ({correct}/{total})  [strict: exact + correct_rejection]")
+    print(f"Same bin:   {same_bin_rate:.1%}  ({same_bin}/{total})  [renders identically, or correct rejection]")
     print(f"Breakdown:  {summary['breakdown']}")
     print(f"Latency:    {mean_latency_ms:.0f}ms avg  /  {total_time:.1f}s total")
     if param_accuracy:
@@ -417,17 +494,23 @@ if __name__ == "__main__":
     parser.add_argument("--out",         help="Path to write eval results JSON. Defaults to runs/run_YYYYMMDD_HHMMSS.json")
     parser.add_argument("--temperature", type=float, default=None,
                         help="Sampling temperature. Omit for greedy (default, reproducible).")
+    parser.add_argument("--system-prompt", choices=SYSTEM_PROMPTS, default="canonical",
+                        help="Developer message to prompt with; match what the model was trained on.")
+    parser.add_argument("--precision", choices=["bf16", "4bit"], default="bf16",
+                        help="bf16: adapter merged into 16-bit base (default). 4bit: unsloth QLoRA path.")
     args = parser.parse_args()
 
     print(f"Loading model from {args.model}...")
-    model, tokenizer = load_model(args.model)
+    model, tokenizer = load_model(args.model, args.precision)
     print("Model loaded.\n")
 
     if args.eval:
         out_path = args.out or f"runs/run_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-        eval_mode(model, tokenizer, args.eval, out_path, args.model, args.temperature)
+        eval_mode(model, tokenizer, args.eval, out_path, args.model, args.temperature, args.system_prompt,
+                  args.precision)
     elif args.prompt:
-        raw, elapsed = run_inference(model, tokenizer, args.prompt, temperature=args.temperature)
+        raw, elapsed = run_inference(model, tokenizer, args.prompt, temperature=args.temperature,
+                                     system_prompt=SYSTEM_PROMPTS[args.system_prompt])
         print(f"Raw output:\n  {raw}")
         print(f"Latency: {elapsed * 1000:.0f}ms")
         tool_args = parse_tool_call(raw)
@@ -438,4 +521,4 @@ if __name__ == "__main__":
         else:
             print("No tool call detected.")
     else:
-        interactive_mode(model, tokenizer, args.temperature)
+        interactive_mode(model, tokenizer, args.temperature, SYSTEM_PROMPTS[args.system_prompt])

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Score every checkpoint (and the untuned base model) on the frozen eval set.
+# Each model is prompted with the developer message it was trained on:
+#   placeholder — trained directly on examples.jsonl / synthetic*.jsonl, where the developer
+#                 message is the literal "system_prompt" (finetune.py does not substitute it)
+#   canonical   — trained on train.jsonl from prepare_dataset.py
+#
+# Usage: scripts/rescore_eval_v1.sh [bf16|4bit] [model-name ...]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+PRECISION="${1:-bf16}"
+shift || true
+EVAL=data/eval/eval_v1.jsonl
+OUT=results/eval_v1/$PRECISION
+mkdir -p "$OUT"
+
+# name|model path|system prompt
+MODELS=(
+  "base|unsloth/functiongemma-270m-it|canonical"
+  "hand_v1|output/gridfinity-finetune-v1|placeholder"
+  "hand_v1b|output/gridfinity-v1|placeholder"
+  "hand_e6|output/gridfinity_e6_r16_20260409_074005|placeholder"
+  "synthetic_v1|output/synthetic|placeholder"
+  "synthetic_v2|output/synthetic_v2|placeholder"
+  "synthetic_v3|output/synthetic_v3|placeholder"
+  "synthetic_v4|output/synthetic_v4|canonical"
+  "synthetic_v5|output/synthetic_v5|canonical"
+)
+
+for entry in "${MODELS[@]}"; do
+  IFS="|" read -r name path prompt <<< "$entry"
+  if [[ $# -gt 0 && ! " $* " =~ " $name " ]]; then continue; fi
+  if [[ "$PRECISION" == "4bit" && "$name" == "base" ]]; then continue; fi
+  echo "=== $name ($path, $prompt, $PRECISION)"
+  .venv/bin/python scripts/inference.py --model "$path" --eval "$EVAL" \
+    --system-prompt "$prompt" --precision "$PRECISION" --out "$OUT/$name.json" \
+    | grep -E "^(Pass rate|Same bin|Latency)"
+done

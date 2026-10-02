@@ -9,7 +9,7 @@ Usage:
 Steps performed:
   1. Strip comment lines (starting with //) and blank lines from the seed file.
   2. Replace the exact placeholder string "system_prompt" in every system
-     message with SYSTEM_PROMPT defined below.  Edit that constant and rerun
+     message with SYSTEM_PROMPT from schema/gridfinity_tool.py.  Edit that constant and rerun
      to regenerate all training data with an updated system prompt — no need
      to touch individual examples.
   3. Shuffle with a fixed random seed and write an 80/20 train/val split to
@@ -19,23 +19,12 @@ Steps performed:
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
 
-# ---------------------------------------------------------------------------
-# Edit this constant and rerun the script to update the system prompt across
-# all training examples in one pass.
-# ---------------------------------------------------------------------------
-SYSTEM_PROMPT = (
-    "You are a Gridfinity bin generator. "
-    "Extract parameters from the user's description and call generate_gridfinity_bin. "
-    "Required parameters: width (integer, 1–10 grid units), depth (integer, 1–10 grid units), "
-    "height (number, 1–20 height units, fractional values like 3.5 are allowed), "
-    "style (one of: solid, scoop, divided). "
-    "If style is divided, also include divisions_x and/or divisions_y if the user specifies them. "
-    "Optional parameters include magnet_holes (boolean), screw_holes (boolean), and label_tab (boolean). "
-    "If you cannot determine all required parameters, do not call the tool."
-)
-# ---------------------------------------------------------------------------
+# Single source of truth for the system prompt
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from schema.gridfinity_tool import SYSTEM_PROMPT  # noqa: E402
 
 
 def load_examples(input_path: Path) -> list[dict]:
