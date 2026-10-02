@@ -71,6 +71,27 @@ scripts/rescore_eval_v1.sh 4bit hand_e6         # one model, 4-bit
 
 bf16 takes ~0.7 s per example (~2.5 min per model); 4-bit takes ~4–5 s per example (~15 min per model) on the RTX 3060.
 
+## D7 test: bf16 LoRA vs QLoRA on the same data (2026-10-02)
+
+Retrained the hand data and the v5 data with nothing changed except the base precision, on the pinned April stack (D11). The hand reruns have no validation set and keep the final epoch (D10). Each model is scored the way it was trained.
+
+| Data | QLoRA → 4-bit | QLoRA → merged into bf16 | **LoRA in bf16** |
+| --- | --- | --- | --- |
+| hand (`examples.jsonl`) | 52.5% (46–59%), 4.7 s | 36.0% (30–43%) | **50.0% (43–57%), 0.8 s** |
+| v5 synthetic (`train.jsonl`) | 23.0% (18–29%), 6.0 s | 28.5% (23–35%) | **34.5% (28–41%), 0.9 s** |
+
+Same-bin rate (95% CI), mean latency per example. QLoRA → 4-bit is the rerun; it matches the April checkpoint exactly on v5 (23.0%) and on hand (52.5%, 173/200 identical outputs).
+
+**Findings**
+
+- **bf16 LoRA is the best shippable model for both datasets.** On hand data it ties QLoRA in 4-bit (overlapping intervals) at a sixth of the latency. On v5 data it beats both QLoRA options.
+- **Merging a QLoRA adapter is the worst option for the hand data** (36.0%), which is what an export would have shipped.
+- **The golden-set selection (D10) didn't inflate hand_e6:** the final-epoch rerun scores the same 52.5%.
+- **Reproducible:** the April stack reproduces the old training losses exactly (hand 0.098823, v5 0.04006 / eval 0.045342).
+- **v5's data problems survive the precision fix.** In bf16, v5 data still gets height wrong 54% of the time, now mostly too high (4 → 6 ×10, 3 → 5 ×9, 5 → 7 ×7), and scores 0% on `divided_nocounts`. It does better than hand data on mm (17% vs 3%) and half heights (80% vs 40%).
+
+**Runs:** `output/hand_4bit_rerun`, `output/hand_bf16`, `output/v5data_4bit_rerun`, `output/v5data_bf16`; logs in `runs/train_20261002_*.json`.
+
 ## Rendering status (2026-10-02)
 
 Until 2026-10-02, no tool call had ever been turned into a bin; training and eval only compare arguments as text. What was wrong, and what's fixed:
