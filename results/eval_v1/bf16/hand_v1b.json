@@ -8,8 +8,8 @@
   "total_examples": 200,
   "correct": 29,
   "pass_rate": 0.145,
-  "same_bin": 29,
-  "same_bin_rate": 0.145,
+  "same_bin": 30,
+  "same_bin_rate": 0.15,
   "breakdown": {
     "exact": 25,
     "required_match": 6,
@@ -695,7 +695,7 @@
         "divisions_y": 2
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 680.1
     },
     {

@@ -20,7 +20,7 @@ Two headline numbers come out of these:
 - **Strict pass rate** = (`exact` + `correct_rejection`) / total
 - **Same-bin rate** = the call renders the same bin as the expected one, or it's a correct rejection ([`_rendered_form`, inference.py:301](../../../scripts/inference.py#L301)). `{"magnet_holes": false}` and an omitted `magnet_holes` build the same bin; strict scoring calls that a miss, same-bin doesn't.
 
-Same-bin is what a user cares about: did they get the bin they asked for? The gap between the two numbers is informative too. synthetic_v4 scores 17.5% strict but 27.0% same-bin because it often adds division counts to solid and scoop bins, where they have no effect.
+Same-bin is what a user cares about: did they get the bin they asked for? The gap between the two numbers is informative too. synthetic_v4 scores 17.5% strict but 27.5% same-bin because it often adds division counts to solid and scoop bins, where they have no effect.
 
 ## Trap 1: a moving eval set
 
@@ -43,14 +43,14 @@ So every old number measured the model on a prompt it had never seen. `--system-
 
 ## Trap 4: scoring different weights than were trained
 
-A QLoRA adapter scored with merged bf16 weights is a different model. See [quantization-and-lora](quantization-and-lora.md). hand_e6 is 50.0% one way and 31.5% the other.
+A QLoRA adapter scored with merged bf16 weights is a different model. See [quantization-and-lora](quantization-and-lora.md). hand_e6 is 52.5% one way and 36.0% the other.
 
 ## How sure is a number? Confidence intervals
 
 With 200 examples, a model that's "really" 30% will score anywhere from about 24% to 36% on a given draw of 200 questions. [`scripts/summarize_results.py`](../../../scripts/summarize_results.py#L18) reports a 95% **Wilson interval** for each model. Rule of thumb:
 
-- If two models' intervals overlap a lot, you can't claim either is better. In bf16, hand_e6 (25–38%), synthetic_v3 (24–36%) and synthetic_v5 (23–36%) are a tie
-- If they don't overlap, the difference is real. hand_e6 at 50.0% in 4-bit (43–57%) is clearly above every bf16 score
+- If two models' intervals overlap a lot, you can't claim either is better. In bf16, hand_e6 (30–43%), synthetic_v3 (24–36%) and synthetic_v5 (23–35%) are a tie
+- If they don't overlap, the difference is real. hand_e6 at 52.5% in 4-bit (46–59%) is clearly above every bf16 score
 
 On the old 50-example set, the interval was about ±14 points, so most of the v1 → v5 story there was within noise.
 

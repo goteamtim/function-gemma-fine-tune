@@ -8,8 +8,8 @@
   "total_examples": 200,
   "correct": 50,
   "pass_rate": 0.25,
-  "same_bin": 50,
-  "same_bin_rate": 0.25,
+  "same_bin": 56,
+  "same_bin_rate": 0.28,
   "breakdown": {
     "exact": 39,
     "required_match": 21,
@@ -658,7 +658,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 657.7
     },
     {
@@ -680,7 +680,7 @@
         "divisions_y": 2
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 660.0
     },
     {
@@ -724,7 +724,7 @@
         "divisions_y": 2
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 656.1
     },
     {
@@ -770,7 +770,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 673.0
     },
     {
@@ -791,7 +791,7 @@
         "divisions_x": 4
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 661.0
     },
     {
@@ -3206,7 +3206,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 681.6
     },
     {

@@ -38,22 +38,24 @@ Scored at the time with the short legacy prompt, in 4-bit, on whichever golden s
 
 | Model | 4-bit same-bin (as trained) | bf16 same-bin | bf16 strict | bf16 95% CI |
 | --- | --- | --- | --- | --- |
-| base (no fine-tune) | 14.0% (10–19%) | 11.5% | 11.5% | 8–17% |
-| hand_v1 | 4.5% (2–8%) | 12.0% | 12.0% | 8–17% |
-| hand_v1b | 2.5% (1–6%) | 14.5% | 14.5% | 10–20% |
-| **hand_e6** | **50.0%** (43–57%) | 31.5% | 31.5% | 25–38% |
-| synthetic_v1 | 12.0% (8–17%) | 16.5% | 16.5% | 12–22% |
-| synthetic_v2 | 14.0% (10–19%) | 25.0% | 25.0% | 20–31% |
+| base (no fine-tune) | 14.0% (10–19%) | 12.0% | 11.5% | 8–17% |
+| hand_v1 | 4.5% (2–8%) | 13.5% | 12.0% | 9–19% |
+| hand_v1b | 2.5% (1–6%) | 15.0% | 14.5% | 11–21% |
+| **hand_e6** | **52.5%** (46–59%) | 36.0% | 31.5% | 30–43% |
+| synthetic_v1 | 12.5% (9–18%) | 18.0% | 16.5% | 13–24% |
+| synthetic_v2 | 14.0% (10–19%) | 28.0% | 25.0% | 22–35% |
 | synthetic_v3 | 14.0% (10–19%) | 29.5% | 29.5% | 24–36% |
-| synthetic_v4 | 13.5% (9–19%) | 27.0% | 17.5% | 21–34% |
-| synthetic_v5 | 23.0% (18–29%) | 29.0% | 22.5% | 23–36% |
+| synthetic_v4 | 13.5% (9–19%) | 27.5% | 17.5% | 22–34% |
+| synthetic_v5 | 23.0% (18–29%) | 28.5% | 22.5% | 23–35% |
+
+Same-bin follows the division rule in [D9](decisions.md); results were recomputed from the saved predictions when it changed.
 
 **Findings**
 
-- **Hand-written data is the best so far.** hand_e6 in 4-bit (50.0%, 43–57%) is clearly above every other model in either precision, and its old 50% holds up on the frozen set.
+- **Hand-written data is the best so far.** hand_e6 in 4-bit (52.5%, 46–59%) is clearly above every other model in either precision, and its old 50% holds up on the frozen set.
 - **Every other checkpoint does better merged into bf16 than in 4-bit**, often by a lot (synthetic_v3: 14.0% → 29.5%). hand_e6 is the only exception. Why it differs isn't known yet (see [quantization-and-lora](concepts/quantization-and-lora.md#the-merge-mismatch)).
 - **The old April scores were 4-bit scores**, and they line up with the 4-bit column here (e.g. synthetic_v3: 10% then, 14.0% now). So the old v1 → v5 story was told in the precision where the synthetic models are weakest.
-- **v3–v5's data changes didn't beat hand_e6.** Their best scores (bf16: 29.5%, 27.0%, 29.0%) have overlapping intervals.
+- **v3–v5's data changes didn't beat hand_e6.** Their best scores (bf16: 29.5%, 27.5%, 28.5%) have overlapping intervals.
 - **Gaps in every model, either precision:** mm heights (0–7%), `mm_rounding` (0%), division counts (0–13%).
 - **v4/v5 have a +0.5 height bias.** In v4 bf16: 3 → 3.5 (24×), 4 → 4.5 (17×), 5 → 5.5 (15×). Likely cause: `dataset_gen/sampler.py:11` samples height uniformly from 1–20 in 0.5 steps, so half of all labels end in .5, while real requests are mostly whole numbers from 2 to 6.
 - **v5 sometimes copies mm into height:** "56mm" → 56.0, "21mm" → 21.0.
@@ -79,11 +81,15 @@ Until 2026-10-02, no tool call had ever been turned into a bin; training and eva
 | OpenSCAD 2021.01 can't parse gridfinity-rebuilt v2.0.0 (parser error in the library's own `gridfinity-rebuilt-bins.scad`) | **Fixed.** OpenSCAD 2026.10.01 snapshot AppImage in `tools/` (gitignored), Manifold backend: 0.3–0.6 s per bin |
 | `tool_call_to_scad` output crashed in `cut_compartment_auto` | **Was the old OpenSCAD.** Renders correctly on 2026.10.01 |
 | No pipeline renders anything (`generate.py` uses `dataset_gen/validator.py`, schema checks only) | Open |
-| **"divided" with no counts renders exactly like "solid"**: divisions default to 1 × 1, one compartment (identical STL) | Open; affects the 33 `divided_nocounts` eval rows |
+| **"divided" with no counts rendered exactly like "solid"**: divisions defaulted to 1 × 1, one compartment (identical STL) | **Fixed** ([D9](decisions.md)): one compartment per grid square |
 
-**Measured geometry** (`tests/test_validate.py`, all 15 pass): footprint `42 × n − 0.5` mm, overall height `7 × units + 3.55` mm. Magnets, screws, label tab, scoop and division counts each change the geometry; explicit `false` flags render identically to omitted ones.
+**Measured geometry** (`tests/test_validate.py`, all 21 pass): footprint `42 × n − 0.5` mm, overall height `7 × units + 3.55` mm. Magnets, screws, label tab, scoop and division counts each change the geometry; explicit `false` flags render identically to omitted ones.
 
 ```bash
 .venv/bin/python -m pytest tests/ -v
 .venv/bin/python scripts/validate.py --args '{"width":2,"depth":1,"height":4,"style":"scoop"}' --stl bin.stl
 ```
+
+## Known eval weakness (fix in eval_v2)
+
+In 15 of the 23 `divided_counts` rows, the requested counts equal one compartment per grid square (e.g. "4x3, 4 across and 3 deep"). Under D9, a model that never writes division counts still gets the same bin on those rows. hand_e6 (4-bit) wrote counts on only 5 of the 23. Strict scoring still catches it, but same-bin overstates division handling. eval_v2 should add rows whose counts differ from the grid.

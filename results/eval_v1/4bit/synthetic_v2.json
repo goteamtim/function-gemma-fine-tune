@@ -843,7 +843,7 @@
         "style": "divided"
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 5467.9
     },
     {
@@ -1272,7 +1272,7 @@
         "style": "divided"
       },
       "match": "required_match",
-      "same_bin": true,
+      "same_bin": false,
       "latency_ms": 5470.2
     },
     {

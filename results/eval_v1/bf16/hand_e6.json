@@ -8,8 +8,8 @@
   "total_examples": 200,
   "correct": 63,
   "pass_rate": 0.315,
-  "same_bin": 63,
-  "same_bin_rate": 0.315,
+  "same_bin": 72,
+  "same_bin_rate": 0.36,
   "breakdown": {
     "exact": 52,
     "required_match": 32,
@@ -659,7 +659,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 689.5
     },
     {
@@ -681,7 +681,7 @@
         "divisions_y": 2
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 686.2
     },
     {
@@ -725,7 +725,7 @@
         "divisions_y": 2
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 678.9
     },
     {
@@ -772,7 +772,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 680.1
     },
     {
@@ -815,7 +815,7 @@
         "divisions_y": 6
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 669.1
     },
     {
@@ -997,7 +997,7 @@
         "style": "divided"
       },
       "match": "wrong_args",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 654.0
     },
     {
@@ -2132,7 +2132,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 663.6
     },
     {
@@ -3208,7 +3208,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 691.3
     },
     {
@@ -3273,7 +3273,7 @@
         "divisions_y": 8
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 679.2
     },
     {

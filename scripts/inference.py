@@ -28,7 +28,9 @@ from pathlib import Path
 
 # Single source of truth for the tool schema
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from schema.gridfinity_tool import GRIDFINITY_TOOL, REQUIRED_PARAMS, OPTIONAL_PARAMS, SYSTEM_PROMPT  # noqa: E402
+from schema.gridfinity_tool import (  # noqa: E402
+    GRIDFINITY_TOOL, REQUIRED_PARAMS, OPTIONAL_PARAMS, SYSTEM_PROMPT, effective_divisions,
+)
 
 # A model should be scored with the developer message it was trained on.
 #   canonical   — SYSTEM_PROMPT, injected by prepare_dataset.py (train.jsonl / val.jsonl)
@@ -301,23 +303,23 @@ def _score_match(predicted: dict | None, gt: dict | None) -> str:
 def _rendered_form(args: dict) -> dict:
     """
     The bin tool_call_to_scad() would actually build from these args: omitted booleans
-    are False, and divisions default to 1 and only matter when style is "divided".
-    Two calls with the same rendered form produce the same .scad file.
+    are False, and divisions follow effective_divisions(). Two calls with the same
+    rendered form produce the same .scad file.
     """
-    rendered = {k: args.get(k) for k in REQUIRED_PARAMS}
+    rendered = {k: args.get(k) for k in ("width", "depth", "height")}
+    # style only matters through the scoop and the divisions
+    rendered["scoop"] = args.get("style") == "scoop"
+    rendered["divisions"] = effective_divisions(args)
     for flag in ("magnet_holes", "screw_holes", "label_tab"):
         rendered[flag] = bool(args.get(flag, False))
-    if args.get("style") == "divided":
-        rendered["divisions_x"] = args.get("divisions_x", 1)
-        rendered["divisions_y"] = args.get("divisions_y", 1)
     return rendered
 
 
 def _same_bin(predicted: dict | None, gt: dict | None) -> bool:
-    """True if both are tool calls that render the same bin, or both are rejections."""
+    """True if both are valid tool calls that render the same bin, or both are rejections."""
     if predicted is None or gt is None:
         return predicted is None and gt is None
-    return _rendered_form(predicted) == _rendered_form(gt)
+    return validate_args(predicted)[0] and _rendered_form(predicted) == _rendered_form(gt)
 
 
 def _update_param_stats(stats: dict, predicted: dict, gt: dict) -> None:

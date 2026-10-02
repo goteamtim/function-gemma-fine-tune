@@ -1,6 +1,6 @@
 # Quantization, LoRA and QLoRA
 
-Why the same adapter can score 50% one way and 31.5% another, and why v6 should train plain LoRA in bf16. Every number here comes from this repo; the commands are at the bottom.
+Why the same adapter can score 52.5% one way and 36.0% another, and why v6 should train plain LoRA in bf16. Every number here comes from this repo; the commands are at the bottom.
 
 ## A model is a big table of numbers
 
@@ -86,15 +86,15 @@ The difference from what was trained is exactly `W − round4(W)`, the rounding 
 
 | Model | 4-bit (as trained) | bf16 merged |
 | --- | --- | --- |
-| base (no adapter) | 14.0% | 11.5% |
-| hand_v1 | 4.5% | **12.0%** |
-| hand_v1b | 2.5% | **14.5%** |
-| hand_e6 | **50.0%** | 31.5% |
-| synthetic_v1 | 12.0% | **16.5%** |
-| synthetic_v2 | 14.0% | **25.0%** |
+| base (no adapter) | **14.0%** | 12.0% |
+| hand_v1 | 4.5% | **13.5%** |
+| hand_v1b | 2.5% | **15.0%** |
+| hand_e6 | **52.5%** | 36.0% |
+| synthetic_v1 | 12.5% | **18.0%** |
+| synthetic_v2 | 14.0% | **28.0%** |
 | synthetic_v3 | 14.0% | **29.5%** |
-| synthetic_v4 | 13.5% | **27.0%** |
-| synthetic_v5 | 23.0% | **29.0%** |
+| synthetic_v4 | 13.5% | **27.5%** |
+| synthetic_v5 | 23.0% | **28.5%** |
 
 - **The swing is large.** For hand_e6 and synthetic_v5, the raw outputs differ on 122 and 187 of the 200 prompts.
 - **7 of 8 adapters do better merged into bf16**, even though bf16 isn't what they trained against. synthetic_v5's height accuracy jumps from 27% to 63%.

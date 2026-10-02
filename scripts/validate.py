@@ -22,6 +22,8 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from inference import validate_args  # noqa: E402
+sys.path.insert(0, str(_REPO_ROOT))
+from schema.gridfinity_tool import effective_divisions  # noqa: E402
 
 # Absolute, because OpenSCAD resolves include paths relative to the .scad file (a temp file)
 GRIDFINITY_REPO = os.environ.get("GRIDFINITY_REPO", str(_REPO_ROOT / "gridfinity-rebuilt-openscad"))
@@ -39,9 +41,7 @@ def tool_call_to_scad(arguments: dict) -> str:
     height = arguments["height"]
     style = arguments["style"]
 
-    # Divisions only used when style is "divided"
-    divx = arguments.get("divisions_x", 1) if style == "divided" else 1
-    divy = arguments.get("divisions_y", 1) if style == "divided" else 1
+    divx, divy = effective_divisions(arguments)
 
     # scoop_percent: 1 for scoop style, 0 otherwise
     scoop_val = 1 if style == "scoop" else 0

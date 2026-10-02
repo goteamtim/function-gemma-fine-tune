@@ -79,3 +79,32 @@ def test_explicit_false_matches_omitted(tmp_path):
     plain = digest(render(tmp_path, BIN))
     falses = {**BIN, "magnet_holes": False, "screw_holes": False, "label_tab": False}
     assert digest(render(tmp_path, falses)) == plain
+
+
+def test_divided_without_counts_is_one_compartment_per_grid_square(tmp_path):
+    two_by_two = {"width": 2, "depth": 2, "height": 3, "style": "divided"}
+    no_counts = digest(render(tmp_path, two_by_two))
+    assert no_counts == digest(render(tmp_path, {**two_by_two, "divisions_x": 2, "divisions_y": 2}))
+    assert no_counts != digest(render(tmp_path, {**two_by_two, "style": "solid"}))
+
+
+def test_divided_with_one_count_leaves_other_axis_whole(tmp_path):
+    bin_3x3 = {"width": 3, "depth": 3, "height": 3, "style": "divided", "divisions_x": 3}
+    assert digest(render(tmp_path, bin_3x3)) == digest(render(tmp_path, {**bin_3x3, "divisions_y": 1}))
+
+
+@pytest.mark.parametrize("predicted,gt,same", [
+    ({"width": 2, "depth": 2, "height": 3, "style": "divided"},
+     {"width": 2, "depth": 2, "height": 3, "style": "divided", "divisions_x": 2, "divisions_y": 2}, True),
+    ({"width": 2, "depth": 2, "height": 3, "style": "solid"},
+     {"width": 2, "depth": 2, "height": 3, "style": "divided"}, False),
+    ({"width": 2, "depth": 2, "height": 3, "style": "solid"},
+     {"width": 2, "depth": 2, "height": 3, "style": "divided", "divisions_x": 1, "divisions_y": 1}, True),
+    ({"width": 2, "depth": 2, "height": 3, "style": "banana"},
+     {"width": 2, "depth": 2, "height": 3, "style": "solid"}, False),
+])
+def test_same_bin_metric_agrees_with_renderer(tmp_path, predicted, gt, same):
+    from inference import _same_bin
+    assert _same_bin(predicted, gt) is same
+    if validate.validate_args(predicted)[0]:
+        assert (digest(render(tmp_path, predicted)) == digest(render(tmp_path, gt))) is same

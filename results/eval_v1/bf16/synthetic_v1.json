@@ -8,8 +8,8 @@
   "total_examples": 200,
   "correct": 33,
   "pass_rate": 0.165,
-  "same_bin": 33,
-  "same_bin_rate": 0.165,
+  "same_bin": 36,
+  "same_bin_rate": 0.18,
   "breakdown": {
     "exact": 22,
     "required_match": 6,
@@ -656,7 +656,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 688.8
     },
     {
@@ -768,7 +768,7 @@
         "divisions_y": 3
       },
       "match": "required_match",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 680.8
     },
     {
@@ -993,7 +993,7 @@
         "style": "divided"
       },
       "match": "wrong_args",
-      "same_bin": false,
+      "same_bin": true,
       "latency_ms": 695.4
     },
     {

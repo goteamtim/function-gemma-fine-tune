@@ -3,10 +3,10 @@
 | model | prompt | strict pass | same bin | 95% CI (same bin) | height acc | latency |
 |---|---|---|---|---|---|---|
 | base | canonical | 14.0% | 14.0% | 10%–19% | 5% | 5225 ms |
-| hand_e6 | placeholder | 50.0% | 50.0% | 43%–57% | 76% | 4234 ms |
+| hand_e6 | placeholder | 50.0% | 52.5% | 46%–59% | 76% | 4234 ms |
 | hand_v1 | placeholder | 4.5% | 4.5% | 2%–8% | 53% | 6288 ms |
 | hand_v1b | placeholder | 1.5% | 2.5% | 1%–6% | 35% | 8740 ms |
-| synthetic_v1 | placeholder | 11.5% | 12.0% | 8%–17% | 28% | 5038 ms |
+| synthetic_v1 | placeholder | 11.5% | 12.5% | 9%–18% | 28% | 5038 ms |
 | synthetic_v2 | placeholder | 13.0% | 14.0% | 10%–19% | 55% | 4983 ms |
 | synthetic_v3 | placeholder | 14.0% | 14.0% | 10%–19% | 23% | 5416 ms |
 | synthetic_v4 | canonical | 13.5% | 13.5% | 9%–19% | 31% | 6123 ms |
@@ -17,10 +17,10 @@
 | model | reject | mm | mm_rounding | half_height | divided_counts | divided_nocounts | optional | negation | distractor | casual | words | natural |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | base | 100% | 3% | 0% | 0% | 0% | 0% | 0% | 0% | 12% | 0% | 0% | 0% |
-| hand_e6 | 43% | 7% | 0% | 60% | 0% | 73% | 68% | 67% | 50% | 88% | 33% | 46% |
+| hand_e6 | 43% | 7% | 0% | 60% | 22% | 73% | 68% | 67% | 50% | 88% | 33% | 54% |
 | hand_v1 | 21% | 0% | 0% | 0% | 0% | 6% | 0% | 0% | 0% | 0% | 0% | 0% |
 | hand_v1b | 11% | 0% | 0% | 0% | 0% | 0% | 3% | 0% | 0% | 0% | 0% | 8% |
-| synthetic_v1 | 57% | 0% | 0% | 0% | 0% | 0% | 3% | 33% | 25% | 0% | 0% | 0% |
+| synthetic_v1 | 57% | 0% | 0% | 0% | 4% | 0% | 3% | 33% | 25% | 0% | 0% | 0% |
 | synthetic_v2 | 64% | 0% | 0% | 0% | 13% | 3% | 9% | 67% | 25% | 0% | 0% | 0% |
 | synthetic_v3 | 68% | 0% | 0% | 10% | 0% | 3% | 3% | 0% | 12% | 12% | 0% | 0% |
 | synthetic_v4 | 61% | 0% | 0% | 10% | 0% | 0% | 0% | 0% | 12% | 12% | 0% | 8% |

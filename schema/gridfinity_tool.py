@@ -67,6 +67,19 @@ REQUIRED_PARAMS = {"width", "depth", "height", "style"}
 OPTIONAL_PARAMS = {"divisions_x", "divisions_y", "magnet_holes", "screw_holes", "label_tab"}
 ALL_PARAMS = REQUIRED_PARAMS | OPTIONAL_PARAMS
 
+
+def effective_divisions(arguments: dict) -> tuple[int, int]:
+    """
+    Compartment grid a call renders. Not divided: one compartment. Divided with no counts:
+    one compartment per grid square (capped at the schema max of 8). Divided with only one
+    count: that axis as asked, the other left whole.
+    """
+    if arguments.get("style") != "divided":
+        return 1, 1
+    if "divisions_x" not in arguments and "divisions_y" not in arguments:
+        return min(arguments["width"], 8), min(arguments["depth"], 8)
+    return arguments.get("divisions_x", 1), arguments.get("divisions_y", 1)
+
 # System prompt used in every training and eval example. scripts/prepare_dataset.py
 # substitutes it for the "system_prompt" placeholder in raw data files.
 SYSTEM_PROMPT = (

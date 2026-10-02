@@ -63,7 +63,7 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 
 **Decision.** For checkpoints trained with QLoRA, the "as trained" score is 4-bit inference (`--precision 4bit`). bf16-merged scores are also reported.
 
-**Why.** The adapters were trained against the 4-bit base. Merging into bf16 changes the model: hand_e6 goes from 50.0% to 31.5% and synthetic_v5 from 23.0% to 29.0% (see [quantization-and-lora](concepts/quantization-and-lora.md#the-merge-mismatch)).
+**Why.** The adapters were trained against the 4-bit base. Merging into bf16 changes the model: hand_e6 goes from 52.5% to 36.0% and synthetic_v5 from 23.0% to 28.5% (same-bin, D9 rule) (see [quantization-and-lora](concepts/quantization-and-lora.md#the-merge-mismatch)).
 
 **Note.** `inference.py` defaults to `--precision bf16`, because that's how v6 onward will be trained and shipped (D7).
 
@@ -90,3 +90,23 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 **Consequence.** A request for "a 30mm tall bin" prints about 35 mm tall (height 4.5 → 7 × 4.5 + 3.55). The demo should show the overall height so this is visible.
 
 **Revisit if** user testing shows people expect overall height.
+
+---
+
+## D9 — "Divided" with no counts renders one compartment per grid square (2026-10-02)
+
+**Decision.** `effective_divisions()` in `schema/gridfinity_tool.py`, used by both the renderer (`tool_call_to_scad`) and the same-bin metric:
+
+- not divided → 1 × 1
+- divided, no counts → `width × depth` compartments (each capped at the schema max of 8)
+- divided, one count → that axis as asked, the other left whole ("3 columns" on a 3x3 is 3 × 1, not 3 × 3)
+
+**Why.** Before this, divisions defaulted to 1 × 1, so "a 2x2 bin with compartments" rendered byte-for-byte the same as a solid bin: no dividers at all. That affected the 33 `divided_nocounts` eval rows. One compartment per grid square is how Gridfinity bins are usually split.
+
+**Also.** Same-bin now compares exactly what the renderer uses (dimensions, scoop or not, divisions, flags) and requires the prediction to pass the schema. A test renders each case and checks the metric agrees with the geometry (`tests/test_validate.py`).
+
+**Not changed.** The tool schema text the models see, and every eval label. Only rendering and the same-bin score changed; saved results were recomputed without rerunning models.
+
+**Rejected.** Divisions along the width only (`width × 1`), and leaving 1 × 1.
+
+**Caveat.** 15 of the 23 `divided_counts` eval rows ask for exactly one per grid square, so same-bin now overstates division handling for models that never write counts (see [experiments](experiments.md#known-eval-weakness-fix-in-eval_v2)).

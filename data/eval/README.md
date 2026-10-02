@@ -46,7 +46,7 @@ questions a label.
 - Include only the axes the user gives
 - x: across, columns, along the width. y: deep, rows, front to back
 - `N by M` compartments or cells → `divisions_x = N, divisions_y = M`
-- "divided" with no counts → no division keys
+- "divided" with no counts → no division keys (renders one compartment per grid square, D9)
 
 **Optional features**
 - `magnet_holes`, `screw_holes`, `label_tab` are `true` only when asked for; otherwise omitted
@@ -65,6 +65,7 @@ questions a label.
 - **pass_rate** (strict): the predicted arguments equal the expected arguments exactly, or the
   model correctly rejects
 - **same_bin_rate**: the predicted call renders the same bin as the expected one, or the model
-  correctly rejects. This treats an omitted boolean as `false` and omitted divisions as `1`, and
-  ignores divisions when the style isn't divided. Use it to compare against models that spell
+  correctly rejects. It compares what the renderer actually uses: an omitted boolean is `false`,
+  divisions follow `effective_divisions()` in `schema/gridfinity_tool.py` (D9), and style only
+  matters through the scoop and the divisions. Invalid predictions never count. Use it to compare against models that spell
   out defaults (e.g. a frontier model writing `"magnet_holes": false`)
