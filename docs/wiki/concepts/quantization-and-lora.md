@@ -84,13 +84,22 @@ The difference from what was trained is exactly `W − round4(W)`, the rounding 
 
 **What it did on eval_v1** (same-bin rate, 200 examples):
 
-| Model | 4-bit (as trained) | bf16 merged | Raw outputs that differ |
-| --- | --- | --- | --- |
-| hand_e6 | **50.0%** | 31.5% | 122 / 200 |
-| synthetic_v5 | 23.0% | **29.0%** | 187 / 200 |
+| Model | 4-bit (as trained) | bf16 merged |
+| --- | --- | --- |
+| base (no adapter) | 14.0% | 11.5% |
+| hand_v1 | 4.5% | **12.0%** |
+| hand_v1b | 2.5% | **14.5%** |
+| hand_e6 | **50.0%** | 31.5% |
+| synthetic_v1 | 12.0% | **16.5%** |
+| synthetic_v2 | 14.0% | **25.0%** |
+| synthetic_v3 | 14.0% | **29.5%** |
+| synthetic_v4 | 13.5% | **27.0%** |
+| synthetic_v5 | 23.0% | **29.0%** |
 
-- The effect is large and goes **both ways**. hand_e6 loses its optional features in bf16 (68% → 6% on that tag). synthetic_v5's height accuracy jumps from 27% to 63%.
-- Why each adapter reacts differently isn't known yet. Each one learned different compensations, so they break differently when the rounding is removed.
+- **The swing is large.** For hand_e6 and synthetic_v5, the raw outputs differ on 122 and 187 of the 200 prompts.
+- **7 of 8 adapters do better merged into bf16**, even though bf16 isn't what they trained against. synthetic_v5's height accuracy jumps from 27% to 63%.
+- **hand_e6 is the exception.** It loses its optional features in bf16 (68% → 6% on that tag).
+- **Why isn't known yet.** One guess: the 4-bit rounding hurts the model more than the adapter's compensation helps, except for hand_e6, whose adapter came to depend on the rounded weights. Only v6 (trained in bf16, so there's nothing to mismatch) will settle which number to trust.
 - The categories every model fails (mm heights, division counts) stay bad in both modes, so those are data problems, not precision problems.
 
 ## Why v6 should train plain LoRA in bf16

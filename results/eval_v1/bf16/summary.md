@@ -1,0 +1,43 @@
+# Results on data/eval/eval_v1.jsonl (bf16)
+
+| model | prompt | strict pass | same bin | 95% CI (same bin) | height acc | latency |
+|---|---|---|---|---|---|---|
+| base | canonical | 11.5% | 11.5% | 8%–17% | 34% | 808 ms |
+| hand_e6 | placeholder | 31.5% | 31.5% | 25%–38% | 59% | 697 ms |
+| hand_v1 | placeholder | 12.0% | 12.0% | 8%–17% | 52% | 712 ms |
+| hand_v1b | placeholder | 14.5% | 14.5% | 10%–20% | 49% | 768 ms |
+| synthetic_v1 | placeholder | 16.5% | 16.5% | 12%–22% | 34% | 698 ms |
+| synthetic_v2 | placeholder | 25.0% | 25.0% | 20%–31% | 54% | 694 ms |
+| synthetic_v3 | placeholder | 29.5% | 29.5% | 24%–36% | 67% | 863 ms |
+| synthetic_v4 | canonical | 17.5% | 27.0% | 21%–34% | 41% | 789 ms |
+| synthetic_v5 | canonical | 22.5% | 29.0% | 23%–36% | 63% | 759 ms |
+
+## Same-bin rate by tag
+
+| model | reject | mm | mm_rounding | half_height | divided_counts | divided_nocounts | optional | negation | distractor | casual | words | natural |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | 71% | 3% | 0% | 0% | 0% | 3% | 0% | 0% | 12% | 0% | 0% | 0% |
+| hand_e6 | 39% | 7% | 0% | 30% | 0% | 42% | 6% | 33% | 25% | 50% | 17% | 31% |
+| hand_v1 | 18% | 0% | 0% | 20% | 0% | 15% | 0% | 67% | 12% | 12% | 0% | 15% |
+| hand_v1b | 14% | 0% | 0% | 0% | 0% | 18% | 0% | 67% | 25% | 0% | 0% | 15% |
+| synthetic_v1 | 39% | 0% | 0% | 30% | 0% | 12% | 0% | 67% | 12% | 12% | 17% | 15% |
+| synthetic_v2 | 39% | 3% | 0% | 40% | 0% | 24% | 0% | 67% | 25% | 38% | 17% | 23% |
+| synthetic_v3 | 43% | 0% | 0% | 20% | 9% | 6% | 18% | 33% | 12% | 62% | 17% | 54% |
+| synthetic_v4 | 50% | 3% | 0% | 60% | 9% | 0% | 0% | 0% | 25% | 50% | 17% | 38% |
+| synthetic_v5 | 61% | 3% | 0% | 70% | 13% | 3% | 3% | 33% | 12% | 38% | 17% | 54% |
+
+_n per tag: reject 28, mm 29, mm_rounding 7, half_height 10, divided_counts 23, divided_nocounts 33, optional 34, negation 3, distractor 8, casual 8, words 6, natural 13_
+
+## Breakdown
+
+| model | exact | required_match | wrong_args | missed_tool_call | correct_rejection | false_positive |
+|---|---|---|---|---|---|---|
+| base | 3 | 1 | 121 | 47 | 20 | 8 |
+| hand_e6 | 52 | 32 | 88 | 0 | 11 | 17 |
+| hand_v1 | 19 | 9 | 144 | 0 | 5 | 23 |
+| hand_v1b | 25 | 6 | 141 | 0 | 4 | 24 |
+| synthetic_v1 | 22 | 6 | 144 | 0 | 11 | 17 |
+| synthetic_v2 | 39 | 21 | 112 | 0 | 11 | 17 |
+| synthetic_v3 | 47 | 39 | 86 | 0 | 12 | 16 |
+| synthetic_v4 | 21 | 31 | 96 | 24 | 14 | 14 |
+| synthetic_v5 | 28 | 27 | 93 | 24 | 17 | 11 |

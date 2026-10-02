@@ -1,0 +1,3177 @@
+{
+  "run_date": "2026-10-02T10:59:51.858427",
+  "val_path": "data/eval/eval_v1.jsonl",
+  "model_path": "unsloth/functiongemma-270m-it",
+  "temperature": null,
+  "system_prompt": "canonical",
+  "precision": "4bit",
+  "total_examples": 200,
+  "correct": 28,
+  "pass_rate": 0.14,
+  "same_bin": 28,
+  "same_bin_rate": 0.14,
+  "breakdown": {
+    "exact": 0,
+    "required_match": 0,
+    "wrong_args": 19,
+    "missed_tool_call": 153,
+    "correct_rejection": 28,
+    "false_positive": 0
+  },
+  "param_accuracy": {
+    "depth": {
+      "correct": 3,
+      "total": 19,
+      "accuracy": 0.1579
+    },
+    "divisions_x": {
+      "correct": 5,
+      "total": 8,
+      "accuracy": 0.625
+    },
+    "divisions_y": {
+      "correct": 4,
+      "total": 7,
+      "accuracy": 0.5714
+    },
+    "height": {
+      "correct": 1,
+      "total": 19,
+      "accuracy": 0.0526
+    },
+    "label_tab": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 1.0
+    },
+    "magnet_holes": {
+      "correct": 2,
+      "total": 3,
+      "accuracy": 0.6667
+    },
+    "screw_holes": {
+      "correct": 0,
+      "total": 3,
+      "accuracy": 0.0
+    },
+    "style": {
+      "correct": 9,
+      "total": 19,
+      "accuracy": 0.4737
+    },
+    "width": {
+      "correct": 3,
+      "total": 19,
+      "accuracy": 0.1579
+    }
+  },
+  "total_time_s": 1045.09,
+  "mean_latency_ms": 5225.4,
+  "results": [
+    {
+      "index": 0,
+      "user": "Can you recommend a good 3D printer?",
+      "raw_output": "I am sorry, I cannot assist with recommending specific product recommendations. My current capabilities are focused on generating gridfinity bin data using specific parameters. I can provide general information about gridfinity, but I cannot provide expert product recommendations.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 17464.6
+    },
+    {
+      "index": 1,
+      "user": "What filament should I use for gridfinity?",
+      "raw_output": "I cannot provide specific filament recommendations for gridfinity. My current set of available parameters is for generating gridfinity storage bin data. I can assist with generating a similar data using a different tool, but I cannot provide specialized filament recommendations.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 8112.5
+    },
+    {
+      "index": 2,
+      "user": "How do I assemble a gridfinity bin?",
+      "raw_output": "I cannot directly provide specific instructions for assembling a gridfinity bin. My capabilities are limited to generating gridfinity-based data using the specified parameters. I can assist with generating a gridfinity storage bin using the specified parameters, but I cannot provide advanced technical assembly instructions or build a specific bin.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 6758.8
+    },
+    {
+      "index": 3,
+      "user": "convert 42mm to inches",
+      "raw_output": "I cannot directly convert millimeters to inches. The available function `generate_gridfinity_bin` requires specific numerical inputs for depth, height, and style. Could you please provide the specific numerical depth, height, and style for the bin in inches?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 6118.3
+    },
+    {
+      "index": 4,
+      "user": "Make a 4 wide, 2 deep, solid bin",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2665.0
+    },
+    {
+      "index": 5,
+      "user": "I want a scoop bin for my desk",
+      "raw_output": "I need the dimensions of your desk to generate the bin. Could you please provide the dimensions of your desk so I can generate the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 3401.4
+    },
+    {
+      "index": 6,
+      "user": "Build me a 15x3 bin, 4 tall, solid",
+      "raw_output": "I need the description to generate the bin. Could you please provide the description for the 15x3 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2903.4
+    },
+    {
+      "index": 7,
+      "user": "Make a 2x2, 22 tall, solid",
+      "raw_output": "I cannot directly generate a 2x2, 22 tall, solid gridfinity bin using the provided parameters. The available parameters, such as depth (2) and height (20) are for gridfinity bin generation, and I cannot generate code for structural data or function specific parameters for bin construction.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 7672.5
+    },
+    {
+      "index": 8,
+      "user": "2x3, 4 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4,divisions_x:2,divisions_y:2,label_tab:true,style:<escape>scoop<escape>,width:1,height:3,style:<escape>divided<escape>}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 3.0,
+        "divisions_x": 2,
+        "divisions_y": 2,
+        "label_tab": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6846.1
+    },
+    {
+      "index": 9,
+      "user": "Make a 5x1 bin, 6 tall, flat",
+      "raw_output": "I need the dimensions of the gridfinity bin to generate the bin. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 1,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3109.7
+    },
+    {
+      "index": 10,
+      "user": "1 wide, 4 deep, 2 tall, solid",
+      "raw_output": "I need the width (1 unit) to generate the bin. Could you please provide the width (1 unit) for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 4,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3251.3
+    },
+    {
+      "index": 11,
+      "user": "4 wide, 3 deep, 5 tall, flat bottom",
+      "raw_output": "I cannot generate a specific gridfinity bin for you. The available tool is designed for generating gridfinity storage bin data using gridfinity-rebuilt-openscad. It can handle specific parameters for dimensions like depth, width, height, and style, but it cannot generate a custom, specific gridfinity bin for a specific input.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 8044.2
+    },
+    {
+      "index": 12,
+      "user": "I need a solid bin for organizing my cables, 3 wide, 2 deep, 3 tall",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2739.2
+    },
+    {
+      "index": 13,
+      "user": "Create a storage bin that's 2 units wide, 5 deep, and 4 tall with a flat base",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:7,style:<escape>scoop<escape>,width:2,5,42}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 7.0,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4223.6
+    },
+    {
+      "index": 14,
+      "user": "Make a 2x2 bin, about 56mm tall, solid",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 8,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2696.0
+    },
+    {
+      "index": 15,
+      "user": "Give me a 3x4 flat bin, roughly 35mm high",
+      "raw_output": "I need the dimensions of the grid to generate the bin. Could you please provide the dimensions of the grid in millimeters (mm) for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 4,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3829.2
+    },
+    {
+      "index": 16,
+      "user": "6x2 bin, 3 tall, solid, label tab",
+      "raw_output": "I need the specific dimensions of the 6x2 bin to generate the bin. Could you please provide the dimensions of the 6x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 3,
+        "style": "solid",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3731.5
+    },
+    {
+      "index": 17,
+      "user": "3 wide, 3 deep, 4 tall, solid, screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4,divisions_x:3,divisions_y:3,label_tab:true,style:<escape>scoop<escape>,width:1,height:7,style:<escape>divided<escape>}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 7.0,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "label_tab": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 4,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6760.5
+    },
+    {
+      "index": 18,
+      "user": "I need a 4x4 bin, 5 tall, flat, with magnet holes and a label tab",
+      "raw_output": "I need the specific dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 5,
+        "style": "solid",
+        "magnet_holes": true,
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3007.7
+    },
+    {
+      "index": 19,
+      "user": "1x1 bin, 1 tall, solid",
+      "raw_output": "I need the dimensions of the 1x1 bin to generate the bin. Could you please provide the dimensions of the 1x1 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 1,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3810.2
+    },
+    {
+      "index": 20,
+      "user": "3x2, 4 tall, scoop",
+      "raw_output": "I cannot generate a specific gridfinity bin for you. The available tool is designed for generating gridfinity storage bin data, not for generating code for code bin generation. I recommend consulting the Gridfinity's documentation for specific details on code bin generation and specific parameters for code bin generation.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6715.0
+    },
+    {
+      "index": 21,
+      "user": "Make a 2x1 bin, 5 tall, scooped",
+      "raw_output": "I need the dimensions of the bin to generate the bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2658.2
+    },
+    {
+      "index": 22,
+      "user": "4 wide, 1 deep, 3 tall, scoop",
+      "raw_output": "I cannot generate a specific gridfinity bin for you. The available tool is designed for generating gridfinity storage bin data using gridfinity-rebuilt-openscad. It can handle specific parameters for dimensions, depth, and style, but it cannot generate a new bin for specific structural data. You need to provide me with the specific parameters for the bin structure to use it.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 8952.4
+    },
+    {
+      "index": 23,
+      "user": "2 wide, 3 deep, 2.5 tall, with a scoop",
+      "raw_output": "I need the width (1 unit) to generate the gridfinity bin. Could you please provide the width (1 unit) for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 2.5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3448.0
+    },
+    {
+      "index": 24,
+      "user": "I want a scooped bin for easy access to small parts, 5 wide, 2 deep, 4 tall",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2682.9
+    },
+    {
+      "index": 25,
+      "user": "Can you build a 3 by 4 scoop bin, 3 units high?",
+      "raw_output": "I need the specific dimensions of the gridfinity bin to generate the bin. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3243.2
+    },
+    {
+      "index": 26,
+      "user": "Make a 1x3 bin, about 21mm tall, with a scoop",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2613.6
+    },
+    {
+      "index": 27,
+      "user": "I need a scooped bin roughly 42mm tall, 4 wide by 1 deep",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 6,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2700.4
+    },
+    {
+      "index": 28,
+      "user": "5x3 bin, 4 tall, scoop, screw holes",
+      "raw_output": "I cannot generate a specific gridfinity bin with the provided parameters. The `generate_gridfinity_bin` tool requires specific parameters for depth, height, and style to be used. Please provide these additional parameters for the tool.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5655.3
+    },
+    {
+      "index": 29,
+      "user": "2 wide, 2 deep, 6 tall, scoop, magnet holes",
+      "raw_output": "I cannot generate a specific gridfinity bin with the provided parameters. The `generate_gridfinity_bin` tool requires specific parameters for each function call, including depth, height, and style. Please provide these specific parameters for each function call to proceed.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 6,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5954.1
+    },
+    {
+      "index": 30,
+      "user": "6x1, 2.5 tall, scoop",
+      "raw_output": "I cannot generate a specific gridfinity bin for 6x1, 2.5 tall, scoop. The available tool is for generating gridfinity storage bin data, not for generating a specific bin for 6x1, 2.5 tall, scoop.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 1,
+        "height": 2.5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6271.9
+    },
+    {
+      "index": 31,
+      "user": "4x3 bin, 3 tall, divided, 4 across and 3 deep",
+      "raw_output": "I need the dimensions of the 4x3 bin to generate the gridfinity bin. Could you please provide the dimensions for the 4x3 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 4,
+        "divisions_y": 3
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4018.4
+    },
+    {
+      "index": 32,
+      "user": "Make a 3x2, 4 tall, divided into 3 by 2 cells",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:2,divisions_y:2,height:3,style:<escape>divided<escape>,width:1,height=7,label_tab:true,style=<escape>divided<escape>,depth:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 2,
+        "divisions_y": 2,
+        "height": 3.0,
+        "style": "divided",
+        "width": 1,
+        "height=7,label_tab": true,
+        "style=<escape>divided<escape>,depth": 1
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7151.7
+    },
+    {
+      "index": 33,
+      "user": "2 wide, 4 deep, 5 tall, divided, 2 columns and 4 rows",
+      "raw_output": "I cannot generate a function for this request. The provided description indicates that \"2 wide, 4 deep, 5 tall, divided, 2 columns and 4 rows\" is a descriptive, but specific, description of the structure of the bin.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 5,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 4
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6012.8
+    },
+    {
+      "index": 34,
+      "user": "I need a 6x2 bin, 3 tall, divided with 6 sections across and 2 deep",
+      "raw_output": "I need the specific dimensions of the grid to generate the bin. Could you please provide the dimensions of the grid in millimeters (mm) for each of the 6x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 6,
+        "divisions_y": 2
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4625.8
+    },
+    {
+      "index": 35,
+      "user": "5x5 bin, 4 tall, divided into 5 by 5, with screw holes and label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:5,divisions_y:5,height:5,style:<escape>scoop<escape>,width:1,label_tab:true,style:<escape>divided<escape>,height:1,cap_width:42,cap_height:42,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 5,
+        "divisions_y": 5,
+        "height": 1.0,
+        "style": "divided",
+        "width": 1,
+        "label_tab": true,
+        "cap_width": 42,
+        "cap_height": 42
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 5,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 5,
+        "divisions_y": 5,
+        "screw_holes": true,
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 9583.0
+    },
+    {
+      "index": 36,
+      "user": "3x3, 2 tall, divided into 3 columns and 3 rows",
+      "raw_output": "I cannot generate a gridfinity bin for you. The available tool is for generating gridfinity storage bin data, not for generating a bin for structural analysis or data storage. I recommend seeking assistance with generating a structured data bin for structural analysis.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 2,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5566.6
+    },
+    {
+      "index": 37,
+      "user": "Make a 4x1 bin, 6 tall, divided, 4 sections along the width",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:6,height:4,label_tab:true,style:<escape>scoop<escape>,width:1,height=7,style=<escape>divided<escape>,metcodes:true,mettype:true,magnet_holes:true,screw_holes:true,screw_holes:true,width:42}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 6,
+        "height": 4.0,
+        "label_tab": true,
+        "style": "scoop",
+        "width": 42,
+        "height=7,style=<escape>divided<escape>,metcodes": true,
+        "mettype": true,
+        "magnet_holes": true,
+        "screw_holes": true
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 6,
+        "style": "divided",
+        "divisions_x": 4
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 10070.6
+    },
+    {
+      "index": 38,
+      "user": "2x6, 4 tall, divided, 2 across and 6 deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:2,divisions_y:2,height:6,style:<escape>divided<escape>,width:1,height:4,label_tab:true,style:<escape>divided<escape>,cap_holes:false,screw_holes:false,width:1,3.5,height:7}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 2,
+        "divisions_y": 2,
+        "height": 4.0,
+        "style": "divided",
+        "width": 1,
+        "label_tab": true,
+        "cap_holes": false,
+        "screw_holes": false,
+        "3.5,height": 7
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 6,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 6
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 9332.1
+    },
+    {
+      "index": 39,
+      "user": "4x2, 5 tall, divided",
+      "raw_output": "I cannot generate a function for this request. The available tool requires parameters for depth, height, and style, and I cannot provide those specific parameters for a 4x2 grid of 5 tall, divided cells.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5459.2
+    },
+    {
+      "index": 40,
+      "user": "Make a 3x3 bin, 3 tall, with sections",
+      "raw_output": "I need the specific dimensions (height, width, depth, and number of divisions) for the \"3x3 bin\" in grid units to generate the bin. Could you please provide those dimensions?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4782.3
+    },
+    {
+      "index": 41,
+      "user": "2 wide, 4 deep, 4 tall, divided",
+      "raw_output": "I cannot generate a specific gridfinity bin for you. The available tool is for generating gridfinity storage bin data, and it can handle specific parameters for specific data, but it cannot generate a general-purpose bin for any other request. I recommend consulting the Gridfinity bin data documentation for specific parameters for specific requests.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 7222.5
+    },
+    {
+      "index": 42,
+      "user": "5 wide, 3 deep, 2 tall, with compartments",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for the specified dimensions. The available tool requires specific parameters for each dimension (depth, width, height, and style) to be used.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 2,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4604.4
+    },
+    {
+      "index": 43,
+      "user": "I need a divided bin for sorting small parts, 4 wide, 2 deep, 3 tall",
+      "raw_output": "I need the width (in grid units) of the bin to generate the bin. Could you please provide the width of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3191.8
+    },
+    {
+      "index": 44,
+      "user": "Build a 3x1 bin, 5 tall, with compartments for my tools",
+      "raw_output": "I need the description to generate the gridfinity bin. Could you please provide the description for the 3x1 bin so I can generate the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3663.7
+    },
+    {
+      "index": 45,
+      "user": "6x4 bin, 3 tall, divided, magnet holes",
+      "raw_output": "I cannot generate a specific gridfinity bin for you. The available tool is designed for generating gridfinity storage bin data using gridfinity-rebuilt-openscad. It can handle specific parameters for gridfinity bin construction, but it cannot generate a new bin for specific structural or structural data. I recommend consulting the Gridfinity documentation for specific parameters for structural data.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 4,
+        "height": 3,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 8318.5
+    },
+    {
+      "index": 46,
+      "user": "I want a 2x5 divided bin for small parts, 2 tall, with a label tab",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 2,
+        "style": "divided",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3168.2
+    },
+    {
+      "index": 47,
+      "user": "1x1, 4 tall, with compartments",
+      "raw_output": "I cannot generate a function for this request. The available tool is for generating gridfinity bin storage, not for generating function code. I can only use the `generate_gridfinity_bin` tool for that.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4988.6
+    },
+    {
+      "index": 48,
+      "user": "Make me a 3x2 bin, about 28mm tall, solid",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2624.5
+    },
+    {
+      "index": 49,
+      "user": "I need a 2x4 bin roughly 21mm high, scooped",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2854.2
+    },
+    {
+      "index": 50,
+      "user": "Give me a 5x3 bin, approximately 35mm tall, solid, screw holes",
+      "raw_output": "I cannot directly generate a 5x3 bin with screw holes. The available tool is for generating gridfinity storage bin data, not for generating a 5x3 bin with screw holes. I can, however, provide the necessary parameters for a specific bin if you provide them.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 5,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6866.6
+    },
+    {
+      "index": 51,
+      "user": "Build a 4x2 bin, around 42mm tall, divided",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2838.0
+    },
+    {
+      "index": 52,
+      "user": "Create a 1x3 bin, about 14mm high, scoop, magnet holes",
+      "raw_output": "I cannot directly create a 1x3 bin with magnet holes. The available tool is for generating gridfinity storage bin data, not for generating a 1x3 bin with magnet holes. I can, however, provide the necessary parameters for generating the bin structure:\n\n- Depth: 1\n- Height: 3\n- Width: 42mm\n- Style: \"scoop\"\n- Text: \"scoop\"\n\nWould you like to proceed with generating this bin structure?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 2,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 11806.7
+    },
+    {
+      "index": 53,
+      "user": "I'm organizing my workshop and need a storage bin for small nuts and bolts, 4 wide, 2 deep, 3 units tall, solid style",
+      "raw_output": "I can certainly assist with generating the gridfinity bin. To generate the bin, I need the specific dimensions of the bin in grid units. Could you please provide the dimensions for the bin in grid units (42mm, 20mm, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3 units, 3",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 29833.8
+    },
+    {
+      "index": 54,
+      "user": "Could you help me design a bin for my 3D printer parts? I need it 2 wide, 3 deep, 5 tall, with a scoop front",
+      "raw_output": "I would be happy to assist with designing your bin. To generate the necessary parameters for the bin, could you please specify the depth in units (e.g., 5.0 for 5.0) and the number of divisions along the X and Y axes for each axis?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6771.9
+    },
+    {
+      "index": 55,
+      "user": "I want to clean up my desk with a divided bin for pens and pencils, make it 3 wide, 1 deep, 6 tall",
+      "raw_output": "I need the dimensions of the desk to generate the bin. Could you please provide the dimensions of the desk so I can calculate the necessary gridfinity bin dimensions?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3716.6
+    },
+    {
+      "index": 56,
+      "user": "Please generate a bin for my toolbox organizer, 2 units wide, 4 deep, 4 tall, flat bottom",
+      "raw_output": "I need the description to generate the bin. Could you please provide the description for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2566.6
+    },
+    {
+      "index": 57,
+      "user": "I need a Gridfinity bin to sort my resistors, 3 wide, 2 deep, 3 tall, with compartments and magnet holes",
+      "raw_output": "I need the specific dimensions of the resistors in grid units to generate the bin. Could you please provide the width, depth, and height of the resistors?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3692.3
+    },
+    {
+      "index": 58,
+      "user": "3x2 bin, 4 tall, solid, screw holes",
+      "raw_output": "I cannot generate a 3x2 bin with screw holes. The requested function can generate a 3x2 bin with screw holes, but it requires additional parameters for the bin's dimensions and dimensions for the \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-coded\" \"hard-",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 29644.5
+    },
+    {
+      "index": 59,
+      "user": "I need a 4x4 bin, 3 tall, scoop, with screw holes in the base",
+      "raw_output": "I need the specific dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2940.2
+    },
+    {
+      "index": 60,
+      "user": "Give me a 2 wide, 5 deep bin, 5 tall, solid, screws in the base",
+      "raw_output": "I need the description to generate the bin. Could you please provide the description for this 2 wide, 5 deep bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 5,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3424.4
+    },
+    {
+      "index": 61,
+      "user": "Build a 1x3 bin, 4 tall, divided, screw holes only",
+      "raw_output": "I cannot directly build a 1x3 bin with screws. I can only generate gridfinity bin data. I can provide the specified dimensions and depth for a 42mm bin.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 4,
+        "style": "divided",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4469.5
+    },
+    {
+      "index": 62,
+      "user": "I want a 4x3 bin, 5 tall, divided for parts sorting",
+      "raw_output": "I need the specific dimensions of the gridfinity bin to generate the function. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3230.3
+    },
+    {
+      "index": 63,
+      "user": "Make a 2x2 bin, 3 tall, with compartments",
+      "raw_output": "I need the description to generate the bin. Could you please provide the description for the 2x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2728.7
+    },
+    {
+      "index": 64,
+      "user": "Build a 5x2 bin, 4 tall, divided style, label tab",
+      "raw_output": "I need the description to generate the gridfinity bin. Could you please provide the description for the 5x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 4,
+        "style": "divided",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2934.8
+    },
+    {
+      "index": 65,
+      "user": "I need something roughly 3 units wide by 2 deep, about 4 tall, solid",
+      "raw_output": "I need the specific dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2932.2
+    },
+    {
+      "index": 66,
+      "user": "Give me around a 2x5 bin, approximately 3 high, scooped",
+      "raw_output": "I need the dimensions of the gridfinity bin to generate the bin. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3329.9
+    },
+    {
+      "index": 67,
+      "user": "Make something about 4 wide and 3 deep, 5 units tall, divided, magnet holes",
+      "raw_output": "I cannot directly generate a specific numerical gridfinity bin using this tool. The available tool only provides specific parameters for the bin's structure, dimensions, and style. I can only use the provided parameters to generate the gridfinity bin.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 5,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5519.6
+    },
+    {
+      "index": 68,
+      "user": "I need a 3x2 bin, three and a half units tall, solid",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2870.7
+    },
+    {
+      "index": 69,
+      "user": "Give me a 4x1 bin, two and a half tall, scoop, label tab",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 2.5,
+        "style": "scoop",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2636.7
+    },
+    {
+      "index": 70,
+      "user": "3x3 bin 5 tall scoop",
+      "raw_output": "I need the dimensions of the 3x3 bin to generate the bin. Could you please provide the 3x3 bin dimensions (length in mm and width in units) for the 3x3 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5080.1
+    },
+    {
+      "index": 71,
+      "user": "1x2, 3 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:3,divisions_x:1,divisions_y:1,label_tab:true,style:<escape>scoop<escape>,width:1,height:1,style:<escape>scoop<escape>,width:1,height:1,style:<escape>scoop<escape>,depth:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 1.0,
+        "divisions_x": 1,
+        "divisions_y": 1,
+        "label_tab": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 9290.4
+    },
+    {
+      "index": 72,
+      "user": "2x2 6 tall divided",
+      "raw_output": "I need the dimensions of the 2x2 gridfinity bin to generate the bin. Could you please provide the dimensions of the 2x2 gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4030.8
+    },
+    {
+      "index": 73,
+      "user": "7x2 bin, 3 tall, flat",
+      "raw_output": "I need the specific dimensions of the 7x2 bin to generate the bin. Could you please provide the dimensions of the 7x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 7,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3656.9
+    },
+    {
+      "index": 74,
+      "user": "1x1 scoop 2 tall",
+      "raw_output": "I need the dimensions of the 1x1 scoop to generate the bin. Could you please provide the dimensions of the 1x1 scoop?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 2,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3856.9
+    },
+    {
+      "index": 75,
+      "user": "4x4, 6u, solid",
+      "raw_output": "I cannot generate a specific gridfinity bin for 4x4, 6u, solid. The available tool is for generating gridfinity storage bin data, not for generating code for codebin generation. I can, however, provide the necessary parameters for the tool to use.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6461.0
+    },
+    {
+      "index": 76,
+      "user": "3x1 bin, 3.5 tall, scoop",
+      "raw_output": "I need the specific dimensions of the 3x1 bin to generate the bin. Could you please provide the 3.5 dimensions for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 3.5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3666.3
+    },
+    {
+      "index": 77,
+      "user": "2x4, height 5, solid",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units for the 2x4 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3411.9
+    },
+    {
+      "index": 78,
+      "user": "5x2 bin, 2 tall, divided",
+      "raw_output": "I need the specific dimensions of the 5x2 bin to generate the bin. Could you please provide the dimensions of the 5x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 2,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3614.1
+    },
+    {
+      "index": 79,
+      "user": "8x1, 4 tall, scoop",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for 8x1, 4 tall, scoop. The available tool is for generating gridfinity storage bin data, not for generating specific numerical gridfinity bin parameters for 8x1, 4 tall, scoop.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 8,
+        "depth": 1,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6529.4
+    },
+    {
+      "index": 80,
+      "user": "2 x 2 bin, 3 tall, solid",
+      "raw_output": "I need the specific dimensions of the 2 x 2 bin to generate the gridfinity bin. Could you please provide the dimensions for the 2 x 2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4095.4
+    },
+    {
+      "index": 81,
+      "user": "6x3 9 tall solid",
+      "raw_output": "I need the dimensions of the 6x3 grid to generate the bin. Could you please provide the 9 dimensions for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 3,
+        "height": 9,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3332.3
+    },
+    {
+      "index": 82,
+      "user": "1x5, 4 tall, scooped",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for the specified dimensions (1x5, 4 tall, scooped). The available tool is for generating gridfinity storage bin data, not for generating specific numerical gridfinity bin structures.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 5,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5312.9
+    },
+    {
+      "index": 83,
+      "user": "3by3 bin, 2 tall, flat",
+      "raw_output": "I need the dimensions of the 3 by 3 bin to generate the gridfinity bin. Could you please provide the dimensions of the 3 by 3 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4304.9
+    },
+    {
+      "index": 84,
+      "user": "10x10, 3 tall, solid",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for 10x10. The available tool is for generating gridfinity storage bin data, not for generating specific numerical gridfinity bin parameters for 10x10.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 10,
+        "depth": 10,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5401.9
+    },
+    {
+      "index": 85,
+      "user": "2x1 bin, 12 tall, solid",
+      "raw_output": "I need the specific dimensions of the 2x1 bin to generate the bin. Could you please provide the 12 height units (mm) for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 12,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4028.5
+    },
+    {
+      "index": 86,
+      "user": "Make a 7x3 bin, 4 tall, with a scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:4,divisions_y:3,height:3,style:<escape>scoop<escape>,width:1,height=7,label_tab:true,style=<escape>scoop<escape>,width:1,depth=10}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 4,
+        "divisions_y": 3,
+        "height": 3.0,
+        "style": "scoop",
+        "width": 1,
+        "height=7,label_tab": true,
+        "style=<escape>scoop<escape>,width": 1
+      },
+      "gt_args": {
+        "width": 7,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7851.2
+    },
+    {
+      "index": 87,
+      "user": "A 2x2 scoop bin, 5.5 tall",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 5.5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2934.9
+    },
+    {
+      "index": 88,
+      "user": "2 wide, 2 deep, 3 tall, scoop",
+      "raw_output": "I need the width, depth, and height of the bin in grid units to generate the bin. Could you please provide these details?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3178.0
+    },
+    {
+      "index": 89,
+      "user": "width 3, depth 5, height 4, divided",
+      "raw_output": "I need the width in grid units (1 unit = 42mm) to proceed with the function call. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 5,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3906.4
+    },
+    {
+      "index": 90,
+      "user": "1 wide, 1 deep, 6 tall, solid",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for the specified dimensions. The available tool requires parameters for depth, height, width, and style. Could you please specify the desired depth (in mm) and style for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5362.2
+    },
+    {
+      "index": 91,
+      "user": "4 wide, 2 deep, 2.5 tall, scoop",
+      "raw_output": "I need the width (1 unit) to generate the gridfinity bin. Could you please provide the width (1 unit) for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 2.5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3421.4
+    },
+    {
+      "index": 92,
+      "user": "5 wide, 4 deep, 3 tall, solid, magnets",
+      "raw_output": "I cannot generate a function for this request. The available tool requires parameters for all specified fields, and I cannot generate function code for specific, hard-coded parameters. I recommend consulting the Gridfinity-rebuilt-openscad library for specific parameters for the bin's functionality.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 4,
+        "height": 3,
+        "style": "solid",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6785.1
+    },
+    {
+      "index": 93,
+      "user": "3 wide, 6 deep, 4 tall, divided",
+      "raw_output": "I need the width (in grid units) to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 6,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2860.5
+    },
+    {
+      "index": 94,
+      "user": "6 wide, 1 deep, 5 tall, scoop, label tab",
+      "raw_output": "I cannot generate a function for this request. The available tool requires specific parameters for all the requested fields, and I cannot provide a function for this task. I am unable to generate the requested gridfinity bin using the provided parameters.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 1,
+        "height": 5,
+        "style": "scoop",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5408.0
+    },
+    {
+      "index": 95,
+      "user": "2 wide, 3 deep, 7 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:1,style:<escape>scoop<escape>,width:1,divisions_x:1,divisions_y:1,label_tab:true,style:<escape>scoop<escape>,height:3,width:42,cap_holes:false,screw_holes:false,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 3.0,
+        "style": "scoop",
+        "width": 1,
+        "divisions_x": 1,
+        "divisions_y": 1,
+        "label_tab": true,
+        "cap_holes": false,
+        "screw_holes": false
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 7,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 10423.6
+    },
+    {
+      "index": 96,
+      "user": "w=4 d=3 h=3 style=scoop",
+      "raw_output": "I need the width (1) and depth (1) in the \"style\" parameter to proceed. Could you please provide the width and depth for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3868.1
+    },
+    {
+      "index": 97,
+      "user": "1 wide, 2 deep, 1.5 tall, solid",
+      "raw_output": "I need the width, depth, and height of the bin in grid units to generate the bin. Could you please provide these details?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 1.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3279.8
+    },
+    {
+      "index": 98,
+      "user": "Can you make me a 2 by 3 bin that's 4 units tall with a scoop?",
+      "raw_output": "I need the dimensions of the grid to generate the bin. Could you please provide the dimensions of the grid (length in units) for the 2 by 3 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4240.8
+    },
+    {
+      "index": 99,
+      "user": "I'd like a solid bin, 3 grid units wide and 2 deep, standing 6 units tall.",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2685.8
+    },
+    {
+      "index": 100,
+      "user": "Please make a bin with compartments that's 4 wide, 4 deep and 3 tall.",
+      "raw_output": "<start_function_call>;\nI need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3077.8
+    },
+    {
+      "index": 101,
+      "user": "I'm looking for a scoop-front bin that is 1 unit wide, 2 units deep, and 3 units tall.",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3025.8
+    },
+    {
+      "index": 102,
+      "user": "Could I get a flat-bottomed 5 by 3 bin, 2 units high?",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2924.2
+    },
+    {
+      "index": 103,
+      "user": "Generate a divided bin, 3 across, 3 deep, 5 high, split into 3 by 3 compartments.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:7,divisions_x:3,divisions_y:3,label_tab:true,style:<escape>scoop<escape>,width:1,height=1,style=<escape>divided<escape>,cap_holes:false,screw_holes:false,style:<escape>divided<escape>,width:10}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 7.0,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "label_tab": true,
+        "style": "divided",
+        "width": 10,
+        "height=1,style=<escape>divided<escape>,cap_holes": false,
+        "screw_holes": false
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 5,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 9553.7
+    },
+    {
+      "index": 104,
+      "user": "My drill bits need a home: 4 wide, 1 deep, 4 tall, solid please.",
+      "raw_output": "I cannot directly generate a specific home gridfinity bin for \"drill bits\" with the available parameters. The `generate_gridfinity_bin` tool requires specific parameters for depth, width, height, and style.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5128.0
+    },
+    {
+      "index": 105,
+      "user": "We need a scooped bin for the SD cards, 1x1 and 3 tall.",
+      "raw_output": "I need the dimensions of the SD card in grid units (mm) to generate the bin. Could you please provide those dimensions?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3652.3
+    },
+    {
+      "index": 106,
+      "user": "Make a bin for my hex keys that's 5 wide, 2 deep, 2 tall, flat bottom, with a label tab.",
+      "raw_output": "I need the width in grid units (1 unit) to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 2,
+        "style": "solid",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3534.8
+    },
+    {
+      "index": 107,
+      "user": "Build a solid 2x2 that's 10 units tall for my screwdrivers.",
+      "raw_output": "I cannot directly build a solid 2x2 structure with the available parameters. I can only generate gridfinity bin data. I can provide the specified dimensions and style for the bin, but I cannot generate the structural code or structural analysis for building a concrete structure.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 10,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6674.9
+    },
+    {
+      "index": 108,
+      "user": "I want something to hold loose screws: 2 wide by 2 deep, 3 tall, with a scoop and magnets in the base.",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2835.6
+    },
+    {
+      "index": 109,
+      "user": "Could you design a 3 by 2 bin with dividers, 4 units tall?",
+      "raw_output": "I need the description to generate the gridfinity bin. Could you please provide the description for the 3 by 2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3236.2
+    },
+    {
+      "index": 110,
+      "user": "For my soldering station I need a 6 wide by 2 deep bin, 5 tall, flat.",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2711.1
+    },
+    {
+      "index": 111,
+      "user": "two by three, four tall, scoop",
+      "raw_output": "I cannot generate a function for this request. The available tool requires parameters for depth, height, and style, and I cannot provide those specific parameters for \"two by three\" and \"four tall, scoop\" structures.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5638.9
+    },
+    {
+      "index": 112,
+      "user": "Make a three wide, one deep bin, five tall, solid",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2772.5
+    },
+    {
+      "index": 113,
+      "user": "one by one, six units tall, with compartments",
+      "raw_output": "I need the specific description to generate the gridfinity bin. Could you please provide the description for each of the six units so I can generate the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3868.3
+    },
+    {
+      "index": 114,
+      "user": "four by two, three and a half tall, solid",
+      "raw_output": "I need the specific dimensions (height, width, depth, and height in mm) to generate the gridfinity bin. Could you please provide those dimensions for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4201.9
+    },
+    {
+      "index": 115,
+      "user": "I need a bin two units wide, two deep and two tall, scooped",
+      "raw_output": "I need the width, depth, and height of the bin to generate the bin. Could you please provide these details?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 2,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2942.2
+    },
+    {
+      "index": 116,
+      "user": "six by three bin, four tall, divided into three across and three deep",
+      "raw_output": "I need the specific dimensions (depth, height, width in grid units) to generate the gridfinity bin. Could you please provide the depth, height, and width in grid units for the \"six by three bin\" structure?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 3,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5778.6
+    },
+    {
+      "index": 117,
+      "user": "2x3 bin, 28mm tall, solid",
+      "raw_output": "I need the dimensions of the 2x3 bin to generate the gridfinity bin. Could you please provide the 28mm tall dimensions for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3939.9
+    },
+    {
+      "index": 118,
+      "user": "84mm wide, 126mm deep, 4 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:126,height:4,style:<escape>scoop<escape>,width:84,height:126,label_tab:true,style:<escape>scoop<escape>,width:42,depth:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 126.0,
+        "style": "scoop",
+        "width": 42,
+        "label_tab": true
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7401.4
+    },
+    {
+      "index": 119,
+      "user": "1x2 bin, 42mm tall, with a scoop",
+      "raw_output": "I need the dimensions of the 1x2 bin to generate the bin. Could you please provide the dimensions of the 1x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 6,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3712.1
+    },
+    {
+      "index": 120,
+      "user": "a 3x3 divided bin about 21mm high",
+      "raw_output": "I need the depth in grid units (1 unit = 42mm) to generate the bin. Could you please provide the depth in grid units (1 unit = 42mm)?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4694.7
+    },
+    {
+      "index": 121,
+      "user": "168mm x 84mm bin, 3 units tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:168,divisions_x:3,divisions_y:3,style:<escape>scoop<escape>,width:1,height:168,style:<escape>divided<escape>,height:1,label_tab:true,style:<escape>divided<escape>,width:1,depth:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 1.0,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "style": "divided",
+        "width": 1,
+        "label_tab": true
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 10073.9
+    },
+    {
+      "index": 122,
+      "user": "2x2, 35mm tall, flat",
+      "raw_output": "I cannot generate a function for this request. The available tool requires parameters for depth, height, and style, and I cannot provide those specific parameters for a 2x2 grid of 35mm tall, flat, and 35mm width.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6193.5
+    },
+    {
+      "index": 123,
+      "user": "Make a 4x1 bin roughly 49mm tall, scooped",
+      "raw_output": "I need the dimensions of the bin to generate the bin. Could you please provide the dimensions of the bin in grid units (mm) so I can generate the coordinates for the \"scooped\" part?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 7,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4795.1
+    },
+    {
+      "index": 124,
+      "user": "1x1 bin, 70mm tall, solid",
+      "raw_output": "I need the dimensions of the 1x1 bin to generate the bin. Could you please provide the 1x1 bin dimensions (length in mm) so I can generate the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 10,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5176.2
+    },
+    {
+      "index": 125,
+      "user": "3x2 with compartments, 14mm tall",
+      "raw_output": "I cannot generate a function for this request. The available tool requires parameters for depth, height, and style, and I cannot provide those specific parameters for a 3x2 grid bin with compartments.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 2,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4792.0
+    },
+    {
+      "index": 126,
+      "user": "5x2 bin, 31.5mm tall, solid",
+      "raw_output": "I need the dimensions of the 5x2 bin to generate the bin. Could you please provide the 5x2 bin dimensions?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 4.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3375.5
+    },
+    {
+      "index": 127,
+      "user": "A 42mm by 42mm bin, 4 units tall, scoop",
+      "raw_output": "I need the height in millimeters to generate the gridfinity bin. Could you please provide the height in millimeters?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2658.9
+    },
+    {
+      "index": 128,
+      "user": "2x4 bin, 56mm, solid",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 8,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2637.3
+    },
+    {
+      "index": 129,
+      "user": "2x2 bin, 50mm tall, solid",
+      "raw_output": "I need the dimensions of the 2x2 bin to generate the bin. Could you please provide the 25mm dimensions for the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 7.0,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3637.4
+    },
+    {
+      "index": 130,
+      "user": "3x1 bin, about 38mm tall, scoop",
+      "raw_output": "I need the dimensions of the 3x1 bin to generate the bin. Could you please provide the dimensions of the 3x1 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 5.5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3967.3
+    },
+    {
+      "index": 131,
+      "user": "1x3, around 30mm high, solid",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for the specified dimensions (1x3, 30mm high, solid). The `generate_gridfinity_bin` tool requires specific parameters for depth, height, and style to be defined.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 4.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6019.2
+    },
+    {
+      "index": 132,
+      "user": "4x2 bin, roughly 20mm tall, divided",
+      "raw_output": "I need the dimensions of the 4x2 bin to generate the bin. Could you please provide the dimensions of the 4x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3.0,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3775.5
+    },
+    {
+      "index": 133,
+      "user": "2x1 bin, 60mm tall, scoop",
+      "raw_output": "I need the specific dimensions of the 2x1 bin to generate the bin. Could you please provide the 2x1 bin dimensions (length in mm) for the 60mm tall bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 8.5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5077.8
+    },
+    {
+      "index": 134,
+      "user": "3x3 bin about 25mm high, flat",
+      "raw_output": "I need the width in grid units (1 unit = 42mm) to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3710.7
+    },
+    {
+      "index": 135,
+      "user": "5x1, 45mm tall, solid",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for 5x1, 45mm tall, solid. The available tool is for generating gridfinity storage bin data, not for generating specific numerical bin data. I can, however, provide the specified dimensions in grid units:\n\n*   **Dimensions:** 5 grid units (1 unit)\n*   **Dimensions:** 45 mm tall\n*   **Height:** 45 mm<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 1,
+        "height": 6.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 11413.6
+    },
+    {
+      "index": 136,
+      "user": "2x3 bin 4 tal scoop",
+      "raw_output": "I need the dimensions of the 4-tal bin to generate the bin. Could you please provide the dimensions of the 4-tal bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3721.2
+    },
+    {
+      "index": 137,
+      "user": "pls make 3x2 solid 5 high",
+      "raw_output": "I need the description to generate the gridfinity bin. Could you please provide the description for the 3x2 solid bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3142.7
+    },
+    {
+      "index": 138,
+      "user": "need a 1x4 w/ scoop, 3 tall",
+      "raw_output": "I cannot directly generate a 1x4 w/ scoop, 3 tall bin using the provided parameters. The available parameters only provide specific dimensions for the bin structure (depth, height, width, and grid units). I can only generate function-based gridfinity bin parameters.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 7261.4
+    },
+    {
+      "index": 139,
+      "user": "4X4 BIN 2 TALL SOLID",
+      "raw_output": "I need the specific dimensions of the 4X4 bin to generate the function. Could you please provide the dimensions of the 4X4 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3876.2
+    },
+    {
+      "index": 140,
+      "user": "gimme a 2x2 divded bin 4 tall",
+      "raw_output": "I need the dimensions of the gridfinity bin to generate the bin. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3204.4
+    },
+    {
+      "index": 141,
+      "user": "3x1 bin 6 tall, flat bottomed",
+      "raw_output": "I need the specific dimensions of the 3x1 bin to generate the bin. Could you please provide the 3x1 bin dimensions?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3529.1
+    },
+    {
+      "index": 142,
+      "user": "yo can u do a 5x3 scoop bin, 3 tall",
+      "raw_output": "I need the dimensions of the gridfinity bin to generate the bin. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3147.2
+    },
+    {
+      "index": 143,
+      "user": "2x5 bin. 4 tall. compartments. magnets.",
+      "raw_output": "I need the specific dimensions of the 2x5 bin to generate the gridfinity bin. Could you please provide the dimensions for the 2x5 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 4,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3947.3
+    },
+    {
+      "index": 144,
+      "user": "I have about 30 M3 screws to store. Make a 2x2 bin, 3 tall, with a scoop.",
+      "raw_output": "I need the specific dimensions of the M3 screws to generate the gridfinity bin. Could you please provide the dimensions of the M3 screws?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3422.8
+    },
+    {
+      "index": 145,
+      "user": "My drawer is 3 units deep. Make a bin 3 wide, 3 deep, 4 tall, solid.",
+      "raw_output": "I need the dimensions of the drawer to generate the bin. Could you please provide the dimensions of the drawer?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2993.7
+    },
+    {
+      "index": 146,
+      "user": "I printed 12 of these last week and need one more: 2x1, 6 tall, scoop",
+      "raw_output": "I apologize, but I cannot fulfill the request. The available tool is designed for generating gridfinity bin data and does not provide the capability to generate additional function calls for specific, specific, and unrelated tasks such as creating new function calls for \"2x1\" and \"6 tall, scoop\" structures. I recommend seeking assistance with those specific requests.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 6,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 8278.6
+    },
+    {
+      "index": 147,
+      "user": "For my 0.4mm nozzles, a 1x1 bin, 2 tall, divided into 2 by 2",
+      "raw_output": "I cannot directly generate a 1x1 bin with 2 nozzles using the available parameters. The provided function only accepts specific parameters for the `generate_gridfinity_bin` tool.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 2,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 2
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4568.6
+    },
+    {
+      "index": 148,
+      "user": "Our shop has 5 drawers; for the top one I want a 6x4 bin, 2 tall, flat.",
+      "raw_output": "I need the specific dimensions of the drawers to generate the gridfinity bin. Could you please provide the dimensions of the 5 drawers?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 4,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3280.2
+    },
+    {
+      "index": 149,
+      "user": "I need to store M2, M3, M4 and M5 bolts separately: 4x1 bin, 3 tall, divided into 4 across",
+      "raw_output": "I need the specific dimensions of the M2, M3, M4, and M5 bolts to generate the gridfinity bin. Could you please provide the dimensions of the M2, M3, M4, and M5 bolts?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 4
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6123.8
+    },
+    {
+      "index": 150,
+      "user": "My printer bed is 256mm so keep it small: 2x3 bin, 5 tall, scoop",
+      "raw_output": "I need the dimensions of the gridfinity bin to generate the function. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3098.9
+    },
+    {
+      "index": 151,
+      "user": "4x2 bin, 3 tall, divided 4 by 2",
+      "raw_output": "I need the dimensions of the 4x2 bin to generate the bin. Could you please provide the dimensions of the 4x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 4,
+        "divisions_y": 2
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3581.3
+    },
+    {
+      "index": 152,
+      "user": "3x3, 4 tall, divided into 3 columns",
+      "raw_output": "I cannot generate a gridfinity bin for you. The available tool is designed for generating gridfinity storage bin data, not for generating code for code bin generation. I recommend consulting the Gridfinity documentation for specific details on code bin generation and safety.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5923.8
+    },
+    {
+      "index": 153,
+      "user": "2x4 bin, 5 tall, divided into 4 rows",
+      "raw_output": "I need the specific dimensions of the 4x4 grid bin to generate the function. Could you please provide the 4x4 grid bin dimensions?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 5,
+        "style": "divided",
+        "divisions_y": 4
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3762.2
+    },
+    {
+      "index": 154,
+      "user": "6x2, 3 tall, with 3 compartments across",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:3,divisions_y:3,height:3,style:<escape>scoop<escape>,width:1,height:7,label_tab:true,style:<escape>divided<escape>}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 7.0,
+        "style": "divided",
+        "width": 1,
+        "label_tab": true
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7326.1
+    },
+    {
+      "index": 155,
+      "user": "5x3 bin, 2 tall, divided, 5 across and 2 deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:2,height:3,style:<escape>scoop<escape>,width:1,height:7,label_tab:true,style:<escape>divided<escape>,width:1,depth:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "divisions_x": 2,
+        "height": 7.0,
+        "style": "divided",
+        "width": 1,
+        "label_tab": true
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 2,
+        "style": "divided",
+        "divisions_x": 5,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7474.6
+    },
+    {
+      "index": 156,
+      "user": "1x3 bin, 6 tall, divided into 3 sections front to back",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:3,divisions_y:3,height:3,style:<escape>scoop<escape>,width:1,height:1,style:<escape>divided<escape>,label_tab:true,style:<escape>divided<escape>,width:1,depth:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 1.0,
+        "style": "divided",
+        "width": 1,
+        "label_tab": true
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 6,
+        "style": "divided",
+        "divisions_y": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 9533.3
+    },
+    {
+      "index": 157,
+      "user": "4x4, 4 tall, 2x2 compartments",
+      "raw_output": "I cannot generate a function for this request. The available tool is for generating gridfinity bin storage, and it requires specific parameters for dimensions, depth, and height. I can only use the provided parameters to generate the function.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 2
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 6137.7
+    },
+    {
+      "index": 158,
+      "user": "3x2 bin, 3 tall, split into 6 cells, 3 by 2",
+      "raw_output": "I cannot generate a 3x2 bin with 3 cells. The requested parameters are for generating a gridfinity bin, not for generating a 3x2 bin with specific cell and cell arrangement.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 2
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4962.9
+    },
+    {
+      "index": 159,
+      "user": "1x8 bin, 3 tall, divided into 8 rows",
+      "raw_output": "I need the specific dimensions of the 1x8 bin to generate the gridfinity bin. Could you please provide the dimensions of the 1x8 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 8,
+        "height": 3,
+        "style": "divided",
+        "divisions_y": 8
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 3991.6
+    },
+    {
+      "index": 160,
+      "user": "6x6 bin, 4 tall, divided 3 by 3, magnets",
+      "raw_output": "I need the specific dimensions of the 6x6 grid bin to generate the bin. Could you please provide the dimensions for the 6x6 grid bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 6,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4044.8
+    },
+    {
+      "index": 161,
+      "user": "3x4, 3 tall, with dividers",
+      "raw_output": "I cannot directly generate a gridfinity bin for you. My current tool is designed for generating gridfinity storage bin data, not for generating code for codebin generation. I can, however, provide the necessary parameters for your request.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 4,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5537.7
+    },
+    {
+      "index": 162,
+      "user": "2x1 bin, 5 tall, sectioned",
+      "raw_output": "I need the specific dimensions of the 2x1 bin to generate the bin. Could you please provide the 2x1 bin dimensions (length in mm) for the 5 tall sections?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5508.9
+    },
+    {
+      "index": 163,
+      "user": "1x2, 4 tall, divided, label tab",
+      "raw_output": "I cannot generate a function for this request. The available tool is for generating Gridfinity storage bin data, not for generating function code. I can only use the `generate_gridfinity_bin` tool for that.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 4,
+        "style": "divided",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5502.4
+    },
+    {
+      "index": 164,
+      "user": "5x2, 6 tall, compartments, screw holes",
+      "raw_output": "I cannot generate a specific numerical gridfinity bin for the specified dimensions (5x2, 6 tall, compartments, screw holes). The available tool is for generating a Gridfinity storage bin, and it can handle the specified parameters, but it does not allow for the generation of specific numerical gridfinity bin structures.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 6,
+        "style": "divided",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 8275.7
+    },
+    {
+      "index": 165,
+      "user": "2x2, 3 tall, solid, magnets and screws",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:3,divisions_x:2,divisions_y:3,label_tab:true,style:<escape>scoop<escape>,width:1,height:7,style:<escape>divided<escape>}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 7.0,
+        "divisions_x": 2,
+        "divisions_y": 3,
+        "label_tab": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "solid",
+        "magnet_holes": true,
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7321.5
+    },
+    {
+      "index": 166,
+      "user": "3x1 bin, 4 tall, scoop, magnetic base",
+      "raw_output": "I need the specific dimensions of the 3x1 bin to generate the bin. Could you please provide the dimensions for the 3x1 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 4,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4231.8
+    },
+    {
+      "index": 167,
+      "user": "4x2, 5 tall, flat, with screw mounting holes",
+      "raw_output": "I cannot generate a function for this request. The available tool is for generating Gridfinity storage bin data, not for generating function code. I can only use the provided parameters for data analysis.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 5,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4659.5
+    },
+    {
+      "index": 168,
+      "user": "1x1 bin, 3 tall, scoop, magnets, screw holes and a label tab",
+      "raw_output": "I cannot generate a 1x1 bin with 3 tall, scoop, magnets, screw holes, and a label tab. The requested function can generate a gridfinity bin but requires additional parameters for specific details.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 3,
+        "style": "scoop",
+        "magnet_holes": true,
+        "screw_holes": true,
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5443.5
+    },
+    {
+      "index": 169,
+      "user": "2x3, 2 tall, solid, with a spot for a label",
+      "raw_output": "I cannot directly generate a code for a 2x3 grid bin using the provided parameters. The `generate_gridfinity_bin` tool requires specific parameters for depth, height, and style to be defined.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 2,
+        "style": "solid",
+        "label_tab": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5370.5
+    },
+    {
+      "index": 170,
+      "user": "5x5, 3 tall, scoop, magnet holes",
+      "raw_output": "I cannot generate a function for this request. The available tool requires parameters for depth, height, and style, and I cannot provide those specific parameters for a 5x5 grid bin with magnet holes.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 5,
+        "height": 3,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5064.6
+    },
+    {
+      "index": 171,
+      "user": "3x2, 6 tall, divided 3 by 2, label tab and magnets",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:3,divisions_y:3,height:7,label_tab:true,style:<escape>divided<escape>,width:1,height=1,metrically_separated_by_2_x_and_y_with_magnons.I will add a front label tab.<escape>,style:<escape>scoop<escape>,width:1,height=1,with_magnet_holes:true,magnet_holes:true,screw_holes:true,style:<escape>scoop<escape>}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 7.0,
+        "label_tab": true,
+        "style": "scoop",
+        "width": 1,
+        "height=1,metrically_separated_by_2_x_and_y_with_magnons.I will add a front label tab.<escape>,style": "scoop",
+        "height=1,with_magnet_holes": true,
+        "magnet_holes": true,
+        "screw_holes": true
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 6,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 2,
+        "label_tab": true,
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 15159.1
+    },
+    {
+      "index": 172,
+      "user": "2x2 bin, 4 tall, solid, no magnets",
+      "raw_output": "I cannot generate a 2x2 bin with magnets. The requested function can handle the bin with magnets, but it requires additional parameters for the bin's dimensions and dimensions for the X and Y axes.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5344.2
+    },
+    {
+      "index": 173,
+      "user": "3x3, 3 tall, scoop, no label tab, no screw holes",
+      "raw_output": "I cannot generate a function for this request. The provided description indicates that \"no label tab\" and \"no screw holes\" are requested. The function requires these specific parameters to be provided, and I cannot use them.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 5824.3
+    },
+    {
+      "index": 174,
+      "user": "4x1 bin, 5 tall, solid with magnets but no screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:5,divisions_y:1,height:7,style:<escape>scoop<escape>,width:42,label_tab:true,style:<escape>scoop<escape>,height:1,magnet_holes:true,screw_holes:false,width:42,depth:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 5,
+        "divisions_y": 1,
+        "height": 1.0,
+        "style": "scoop",
+        "width": 42,
+        "label_tab": true,
+        "magnet_holes": true,
+        "screw_holes": false
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 5,
+        "style": "solid",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 10153.6
+    },
+    {
+      "index": 175,
+      "user": "1x1, 20 tall, solid",
+      "raw_output": "I cannot generate a function for this request. The provided description indicates that \"1x1, 20 tall, solid\" is a requirement for the `generate_gridfinity_bin` tool. Additionally, I am unable to generate a function for \"20 tall, solid\" with the specified dimensions.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 20,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 7849.1
+    },
+    {
+      "index": 176,
+      "user": "2x2, 1 tall, solid",
+      "raw_output": "I cannot generate a function for this request. The provided description indicates that \"2x2, 1 tall, solid\" is requested. I need additional parameters for the function to be executed.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 1,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4725.2
+    },
+    {
+      "index": 177,
+      "user": "10x1 bin, 2 tall, scoop",
+      "raw_output": "I need the specific dimensions of the 10x1 bin to generate the bin. Could you please provide the dimensions for the 10x1 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 10,
+        "depth": 1,
+        "height": 2,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4371.5
+    },
+    {
+      "index": 178,
+      "user": "3x3, 15 tall, solid",
+      "raw_output": "I need the width (1 unit) in grid units to generate the bin. Could you please provide the width (1 unit) for the 3x3 grid bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 15,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4345.2
+    },
+    {
+      "index": 179,
+      "user": "4x3 bin, 8 tall, scoop",
+      "raw_output": "I need the specific dimensions of the 4x3 bin to generate the gridfinity bin. Could you please provide the dimensions for the 4x3 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 8,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4157.6
+    },
+    {
+      "index": 180,
+      "user": "What's the best infill percentage for gridfinity bins?",
+      "raw_output": "I can provide the best infill percentage for gridfinity bins using the available parameters. However, I cannot provide specific data on infill percentages without knowing the specific data for gridfinity bins. The `generate_gridfinity_bin` tool requires this information to calculate the percentage. Could you please provide the specific data for gridfinity bins?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 8291.7
+    },
+    {
+      "index": 181,
+      "user": "Who invented Gridfinity?",
+      "raw_output": "I am sorry, but I cannot provide a definitive answer to this question. My capabilities are limited to assisting with gridfinity bin generation using the provided parameters. I can generate a description for the bin if you provide specific parameters for depth, height, and style.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 6546.9
+    },
+    {
+      "index": 182,
+      "user": "Write me a python script to sort a list",
+      "raw_output": "I am sorry, I cannot assist with writing Python scripts. My capabilities are limited to assisting with gridfinity bin generation and data processing using the provided tools. I can generate gridfinity bin data, but I cannot generate custom Python code for code analysis or programming tasks.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 6405.3
+    },
+    {
+      "index": 183,
+      "user": "Recommend a good podcast for my commute",
+      "raw_output": "I am sorry, I cannot assist with recommending podcasts. My current capabilities are limited to generating gridfinity bin data using specific parameters. I can only generate gridfinity storage bin data.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4322.2
+    },
+    {
+      "index": 184,
+      "user": "write me a haiku about filament",
+      "raw_output": "I am sorry, but I cannot directly generate haiku. My current set of parameters is designed for gridfinity bin generation, specifically for grid sizes and depth, and does not include a specific haiku writing function. I can, however, provide a detailed description of how I generate gridfinity bin-based haiku.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 7484.6
+    },
+    {
+      "index": 185,
+      "user": "How many grid units fit on a 220mm bed?",
+      "raw_output": "I need the dimensions of the 220mm bed to calculate the number of grid units. Could you please provide the dimensions of the 220mm bed?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4496.7
+    },
+    {
+      "index": 186,
+      "user": "thanks!",
+      "raw_output": "I have processed your request for generating a Gridfinity bin. However, I need the specific parameters for the `generate_gridfinity_bin` tool to use them. Could you please provide the specific parameters for the `generate_gridfinity_bin` tool?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 6186.7
+    },
+    {
+      "index": 187,
+      "user": "can you make a 2x3 bin, solid?",
+      "raw_output": "I need the dimensions of the grid to generate the bin. Could you please provide the dimensions of the grid in grid units (mm)?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 3306.4
+    },
+    {
+      "index": 188,
+      "user": "4 wide 3 deep 2 tall bin please",
+      "raw_output": "I need the dimensions of the 4 wide 3 deep 2 tall bin to generate the gridfinity bin. Could you please provide the dimensions for this bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 3958.6
+    },
+    {
+      "index": 189,
+      "user": "I need a tall skinny bin for markers",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2873.8
+    },
+    {
+      "index": 190,
+      "user": "a scoop bin, 5 tall",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2877.9
+    },
+    {
+      "index": 191,
+      "user": "Make a 3 wide bin, 4 tall, with compartments",
+      "raw_output": "I need the dimensions of the bin to generate the gridfinity bin. Could you please provide the dimensions of the bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2893.5
+    },
+    {
+      "index": 192,
+      "user": "make a bin",
+      "raw_output": "I can certainly assist with generating a Gridfinity bin. To generate the bin, I need the specific parameters for the bin's dimensions, depth, and height. Could you please provide those details?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 5113.7
+    },
+    {
+      "index": 193,
+      "user": "2x2 with magnets",
+      "raw_output": "I cannot directly generate a function for that. The available tool is for generating gridfinity bin storage data, not for generating function code for numerical calculations or programming. I can, however, provide the necessary parameters for a gridfinity bin with magnets.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 5937.5
+    },
+    {
+      "index": 194,
+      "user": "Make a 12x2 bin, 3 tall, solid",
+      "raw_output": "I need the dimensions of the gridfinity bin to generate the bin. Could you please provide the dimensions of the gridfinity bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 3151.1
+    },
+    {
+      "index": 195,
+      "user": "2x11 bin, 4 tall, scoop",
+      "raw_output": "I need the specific dimensions of the 2x11 bin to generate the gridfinity bin. Could you please provide the 4 tall, 11-unit bin dimensions?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4385.7
+    },
+    {
+      "index": 196,
+      "user": "1x1 bin, 25 tall, solid",
+      "raw_output": "I need the specific dimensions of the 1x1 bin to generate the bin. Could you please provide the 1x1 bin dimensions (length in mm) for the 25 tall, solid bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 5041.1
+    },
+    {
+      "index": 197,
+      "user": "2x2 bin, half a unit tall, solid",
+      "raw_output": "I need the dimensions of the 2x2 bin to generate the bin. Could you please provide the dimensions of the 2x2 bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 3980.5
+    },
+    {
+      "index": 198,
+      "user": "0x3 bin, 4 tall, scoop",
+      "raw_output": "I need the width in grid units to generate the bin. Could you please provide the width in grid units?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2754.6
+    },
+    {
+      "index": 199,
+      "user": "3x3 bin, 210mm tall, solid",
+      "raw_output": "I need the dimensions of the 3x3 bin to generate the bin. Could you please provide the 3x3 bin dimensions (length in mm) for the 210mm bin?<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4975.7
+    }
+  ]
+}

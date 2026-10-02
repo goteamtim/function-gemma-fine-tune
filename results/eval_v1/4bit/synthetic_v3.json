@@ -1,0 +1,4153 @@
+{
+  "run_date": "2026-10-02T13:00:44.211806",
+  "val_path": "data/eval/eval_v1.jsonl",
+  "model_path": "output/synthetic_v3",
+  "temperature": null,
+  "system_prompt": "placeholder",
+  "precision": "4bit",
+  "total_examples": 200,
+  "correct": 28,
+  "pass_rate": 0.14,
+  "same_bin": 28,
+  "same_bin_rate": 0.14,
+  "breakdown": {
+    "exact": 9,
+    "required_match": 21,
+    "wrong_args": 122,
+    "missed_tool_call": 20,
+    "correct_rejection": 19,
+    "false_positive": 9
+  },
+  "param_accuracy": {
+    "depth": {
+      "correct": 139,
+      "total": 152,
+      "accuracy": 0.9145
+    },
+    "divisions_x": {
+      "correct": 12,
+      "total": 20,
+      "accuracy": 0.6
+    },
+    "divisions_y": {
+      "correct": 9,
+      "total": 19,
+      "accuracy": 0.4737
+    },
+    "height": {
+      "correct": 35,
+      "total": 152,
+      "accuracy": 0.2303
+    },
+    "label_tab": {
+      "correct": 12,
+      "total": 12,
+      "accuracy": 1.0
+    },
+    "magnet_holes": {
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    "screw_holes": {
+      "correct": 5,
+      "total": 12,
+      "accuracy": 0.4167
+    },
+    "style": {
+      "correct": 151,
+      "total": 152,
+      "accuracy": 0.9934
+    },
+    "width": {
+      "correct": 140,
+      "total": 152,
+      "accuracy": 0.9211
+    }
+  },
+  "total_time_s": 1083.27,
+  "mean_latency_ms": 5416.4,
+  "results": [
+    {
+      "index": 0,
+      "user": "Can you recommend a good 3D printer?",
+      "raw_output": "I can only generate Gridfinity bins. Please describe the bin you'd like.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 14023.4
+    },
+    {
+      "index": 1,
+      "user": "What filament should I use for gridfinity?",
+      "raw_output": "I need the width, depth, height, and style to generate a bin. For example: '2 wide, 1 deep, 3 units tall, solid'.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 7232.6
+    },
+    {
+      "index": 2,
+      "user": "How do I assemble a gridfinity bin?",
+      "raw_output": "I can only generate Gridfinity bins. Please describe the bin you'd like.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2314.6
+    },
+    {
+      "index": 3,
+      "user": "convert 42mm to inches",
+      "raw_output": "Height must be between 1 and 42 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2446.1
+    },
+    {
+      "index": 4,
+      "user": "Make a 4 wide, 2 deep, solid bin",
+      "raw_output": "Height must be between 1 and 2 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2319.6
+    },
+    {
+      "index": 5,
+      "user": "I want a scoop bin for my desk",
+      "raw_output": "I also need the width, depth, height, and style. For example: '2 wide, 1 deep, 3 units tall, scoop'.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4123.6
+    },
+    {
+      "index": 6,
+      "user": "Build me a 15x3 bin, 4 tall, solid",
+      "raw_output": "Height must be between 1 and 3 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2310.1
+    },
+    {
+      "index": 7,
+      "user": "Make a 2x2, 22 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:22.5,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 22.5,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 4242.2
+    },
+    {
+      "index": 8,
+      "user": "2x3, 4 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5915.4
+    },
+    {
+      "index": 9,
+      "user": "Make a 5x1 bin, 6 tall, flat",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:6.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 6.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 1,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5593.9
+    },
+    {
+      "index": 10,
+      "user": "1 wide, 4 deep, 2 tall, solid",
+      "raw_output": "Height must be between 1 and 2 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 4,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2324.8
+    },
+    {
+      "index": 11,
+      "user": "4 wide, 3 deep, 5 tall, flat bottom",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:5.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5626.3
+    },
+    {
+      "index": 12,
+      "user": "I need a solid bin for organizing my cables, 3 wide, 2 deep, 3 tall",
+      "raw_output": "Height must be between 1 and 3 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2328.3
+    },
+    {
+      "index": 13,
+      "user": "Create a storage bin that's 2 units wide, 5 deep, and 4 tall with a flat base",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,height:4.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5525.1
+    },
+    {
+      "index": 14,
+      "user": "Make a 2x2 bin, about 56mm tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:56.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 56.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 8,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5692.6
+    },
+    {
+      "index": 15,
+      "user": "Give me a 3x4 flat bin, roughly 35mm high",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:35.0,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 35.0,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 4,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4185.0
+    },
+    {
+      "index": 16,
+      "user": "6x2 bin, 3 tall, solid, label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 3,
+        "style": "solid",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5939.5
+    },
+    {
+      "index": 17,
+      "user": "3 wide, 3 deep, 4 tall, solid, screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,screw_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "screw_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 4,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4890.1
+    },
+    {
+      "index": 18,
+      "user": "I need a 4x4 bin, 5 tall, flat, with magnet holes and a label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:5.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 5,
+        "style": "solid",
+        "magnet_holes": true,
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5572.6
+    },
+    {
+      "index": 19,
+      "user": "1x1 bin, 1 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:1,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 1.0,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 1,
+        "style": "solid"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 3793.4
+    },
+    {
+      "index": 20,
+      "user": "3x2, 4 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5655.6
+    },
+    {
+      "index": 21,
+      "user": "Make a 2x1 bin, 5 tall, scooped",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:5.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5700.6
+    },
+    {
+      "index": 22,
+      "user": "4 wide, 1 deep, 3 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5942.6
+    },
+    {
+      "index": 23,
+      "user": "2 wide, 3 deep, 2.5 tall, with a scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:2.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 2.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 2.5,
+        "style": "scoop"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5712.9
+    },
+    {
+      "index": 24,
+      "user": "I want a scooped bin for easy access to small parts, 5 wide, 2 deep, 4 tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5636.8
+    },
+    {
+      "index": 25,
+      "user": "Can you build a 3 by 4 scoop bin, 3 units high?",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5693.5
+    },
+    {
+      "index": 26,
+      "user": "Make a 1x3 bin, about 21mm tall, with a scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5804.1
+    },
+    {
+      "index": 27,
+      "user": "I need a scooped bin roughly 42mm tall, 4 wide by 1 deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 6,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5669.1
+    },
+    {
+      "index": 28,
+      "user": "5x3 bin, 4 tall, scoop, screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6021.3
+    },
+    {
+      "index": 29,
+      "user": "2 wide, 2 deep, 6 tall, scoop, magnet holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:6.0,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 6.0,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 6,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 4960.1
+    },
+    {
+      "index": 30,
+      "user": "6x1, 2.5 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:2.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 2.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 1,
+        "height": 2.5,
+        "style": "scoop"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5644.8
+    },
+    {
+      "index": 31,
+      "user": "4x3 bin, 3 tall, divided, 4 across and 3 deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:4,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 4,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 4,
+        "divisions_y": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6990.9
+    },
+    {
+      "index": 32,
+      "user": "Make a 3x2, 4 tall, divided into 3 by 2 cells",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:3,divisions_y:2,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 3,
+        "divisions_y": 2,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6985.9
+    },
+    {
+      "index": 33,
+      "user": "2 wide, 4 deep, 5 tall, divided, 2 columns and 4 rows",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,divisions_x:3,divisions_y:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 5,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 4
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7476.5
+    },
+    {
+      "index": 34,
+      "user": "I need a 6x2 bin, 3 tall, divided with 6 sections across and 2 deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:6,divisions_y:3,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 6,
+        "divisions_y": 3,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 6,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7116.2
+    },
+    {
+      "index": 35,
+      "user": "5x5 bin, 4 tall, divided into 5 by 5, with screw holes and label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,divisions_x:5,divisions_y:5,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "divisions_x": 5,
+        "divisions_y": 5,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 5,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 5,
+        "divisions_y": 5,
+        "screw_holes": true,
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7003.0
+    },
+    {
+      "index": 36,
+      "user": "3x3, 2 tall, divided into 3 columns and 3 rows",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:2.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 2.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 2,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6992.1
+    },
+    {
+      "index": 37,
+      "user": "Make a 4x1 bin, 6 tall, divided, 4 sections along the width",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:4,divisions_y:6,height:6.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 4,
+        "divisions_y": 6,
+        "height": 6.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 6,
+        "style": "divided",
+        "divisions_x": 4
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7112.5
+    },
+    {
+      "index": 38,
+      "user": "2x6, 4 tall, divided, 2 across and 6 deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:6,divisions_x:4,divisions_y:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 6,
+        "divisions_x": 4,
+        "divisions_y": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 6,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 6
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7479.3
+    },
+    {
+      "index": 39,
+      "user": "4x2, 5 tall, divided",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:4,divisions_y:5,height:5.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 4,
+        "divisions_y": 5,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7122.2
+    },
+    {
+      "index": 40,
+      "user": "Make a 3x3 bin, 3 tall, with sections",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:3.5,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 3.5,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4066.7
+    },
+    {
+      "index": 41,
+      "user": "2 wide, 4 deep, 4 tall, divided",
+      "raw_output": "Height must be between 1 and 4 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2311.4
+    },
+    {
+      "index": 42,
+      "user": "5 wide, 3 deep, 2 tall, with compartments",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 2,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5735.6
+    },
+    {
+      "index": 43,
+      "user": "I need a divided bin for sorting small parts, 4 wide, 2 deep, 3 tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5570.5
+    },
+    {
+      "index": 44,
+      "user": "Build a 3x1 bin, 5 tall, with compartments for my tools",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:5.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5586.4
+    },
+    {
+      "index": 45,
+      "user": "6x4 bin, 3 tall, divided, magnet holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,divisions_x:4,divisions_y:3,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "divisions_x": 4,
+        "divisions_y": 3,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 4,
+        "height": 3,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7302.8
+    },
+    {
+      "index": 46,
+      "user": "I want a 2x5 divided bin for small parts, 2 tall, with a label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 2,
+        "style": "divided",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5714.9
+    },
+    {
+      "index": 47,
+      "user": "1x1, 4 tall, with compartments",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5601.1
+    },
+    {
+      "index": 48,
+      "user": "Make me a 3x2 bin, about 28mm tall, solid",
+      "raw_output": "Height must be between 1 and 20 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2456.5
+    },
+    {
+      "index": 49,
+      "user": "I need a 2x4 bin roughly 21mm high, scooped",
+      "raw_output": "Height must be between 1 and 4 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2312.2
+    },
+    {
+      "index": 50,
+      "user": "Give me a 5x3 bin, approximately 35mm tall, solid, screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,screw_holes:true,style:<escape>solid<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "screw_holes": true,
+        "style": "solid",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 5,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4960.6
+    },
+    {
+      "index": 51,
+      "user": "Build a 4x2 bin, around 42mm tall, divided",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:4,divisions_y:2,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 4,
+        "divisions_y": 2,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7238.5
+    },
+    {
+      "index": 52,
+      "user": "Create a 1x3 bin, about 14mm high, scoop, magnet holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:14.0,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 14.0,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 2,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5440.2
+    },
+    {
+      "index": 53,
+      "user": "I'm organizing my workshop and need a storage bin for small nuts and bolts, 4 wide, 2 deep, 3 units tall, solid style",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5592.9
+    },
+    {
+      "index": 54,
+      "user": "Could you help me design a bin for my 3D printer parts? I need it 2 wide, 3 deep, 5 tall, with a scoop front",
+      "raw_output": "I need the width, depth, and height to generate a bin. For example: '2 wide, 3 deep, 5 tall, scoop front'.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 4173.6
+    },
+    {
+      "index": 55,
+      "user": "I want to clean up my desk with a divided bin for pens and pencils, make it 3 wide, 1 deep, 6 tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:6.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 6.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5541.3
+    },
+    {
+      "index": 56,
+      "user": "Please generate a bin for my toolbox organizer, 2 units wide, 4 deep, 4 tall, flat bottom",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:4.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5635.1
+    },
+    {
+      "index": 57,
+      "user": "I need a Gridfinity bin to sort my resistors, 3 wide, 2 deep, 3 tall, with compartments and magnet holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4789.4
+    },
+    {
+      "index": 58,
+      "user": "3x2 bin, 4 tall, solid, screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:4.5,screw_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 4.5,
+        "screw_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5122.7
+    },
+    {
+      "index": 59,
+      "user": "I need a 4x4 bin, 3 tall, scoop, with screw holes in the base",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:3.5,screw_holes:true,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 3.5,
+        "screw_holes": true,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4990.4
+    },
+    {
+      "index": 60,
+      "user": "Give me a 2 wide, 5 deep bin, 5 tall, solid, screws in the base",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,height:10.0,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "height": 10.0,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 5,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5013.1
+    },
+    {
+      "index": 61,
+      "user": "Build a 1x3 bin, 4 tall, divided, screw holes only",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 4,
+        "style": "divided",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7054.9
+    },
+    {
+      "index": 62,
+      "user": "I want a 4x3 bin, 5 tall, divided for parts sorting",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:5.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7160.0
+    },
+    {
+      "index": 63,
+      "user": "Make a 2x2 bin, 3 tall, with compartments",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5694.7
+    },
+    {
+      "index": 64,
+      "user": "Build a 5x2 bin, 4 tall, divided style, label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:4,divisions_y:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 4,
+        "divisions_y": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 4,
+        "style": "divided",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7437.3
+    },
+    {
+      "index": 65,
+      "user": "I need something roughly 3 units wide by 2 deep, about 4 tall, solid",
+      "raw_output": "Height must be between 1 and 2 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2370.0
+    },
+    {
+      "index": 66,
+      "user": "Give me around a 2x5 bin, approximately 3 high, scooped",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,height:10.0,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "height": 10.0,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4402.3
+    },
+    {
+      "index": 67,
+      "user": "Make something about 4 wide and 3 deep, 5 units tall, divided, magnet holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:5.0,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 5.0,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 5,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 6337.8
+    },
+    {
+      "index": 68,
+      "user": "I need a 3x2 bin, three and a half units tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3.5,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5594.3
+    },
+    {
+      "index": 69,
+      "user": "Give me a 4x1 bin, two and a half tall, scoop, label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:2.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 2.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 2.5,
+        "style": "scoop",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5774.2
+    },
+    {
+      "index": 70,
+      "user": "3x3 bin 5 tall scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:5.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5729.0
+    },
+    {
+      "index": 71,
+      "user": "1x2, 3 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6019.9
+    },
+    {
+      "index": 72,
+      "user": "2x2 6 tall divided",
+      "raw_output": "Height must be between 1 and 20 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2448.6
+    },
+    {
+      "index": 73,
+      "user": "7x2 bin, 3 tall, flat",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:7}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 7
+      },
+      "gt_args": {
+        "width": 7,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5640.2
+    },
+    {
+      "index": 74,
+      "user": "1x1 scoop 2 tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 2,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5895.5
+    },
+    {
+      "index": 75,
+      "user": "4x4, 6u, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:6,style:<escape>solid<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 6.0,
+        "style": "solid",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 3851.0
+    },
+    {
+      "index": 76,
+      "user": "3x1 bin, 3.5 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 3.5,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5731.1
+    },
+    {
+      "index": 77,
+      "user": "2x4, height 5, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:5,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 5.0,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 3835.2
+    },
+    {
+      "index": 78,
+      "user": "5x2 bin, 2 tall, divided",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:3,divisions_y:3,height:1.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 1.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 2,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7059.1
+    },
+    {
+      "index": 79,
+      "user": "8x1, 4 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:8}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 8
+      },
+      "gt_args": {
+        "width": 8,
+        "depth": 1,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6065.2
+    },
+    {
+      "index": 80,
+      "user": "2 x 2 bin, 3 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5587.7
+    },
+    {
+      "index": 81,
+      "user": "6x3 9 tall solid",
+      "raw_output": "Height must be between 1 and 9 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 3,
+        "height": 9,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2312.5
+    },
+    {
+      "index": 82,
+      "user": "1x5, 4 tall, scooped",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 5,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5839.1
+    },
+    {
+      "index": 83,
+      "user": "3by3 bin, 2 tall, flat",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:2.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 2.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5611.2
+    },
+    {
+      "index": 84,
+      "user": "10x10, 3 tall, solid",
+      "raw_output": "Height must be between 1 and 10 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 10,
+        "depth": 10,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2433.9
+    },
+    {
+      "index": 85,
+      "user": "2x1 bin, 12 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:12.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 12.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 12,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5775.2
+    },
+    {
+      "index": 86,
+      "user": "Make a 7x3 bin, 4 tall, with a scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:7}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 7
+      },
+      "gt_args": {
+        "width": 7,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5717.0
+    },
+    {
+      "index": 87,
+      "user": "A 2x2 scoop bin, 5.5 tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:5.5,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 5.5,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 5.5,
+        "style": "scoop"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 4547.9
+    },
+    {
+      "index": 88,
+      "user": "2 wide, 2 deep, 3 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5866.4
+    },
+    {
+      "index": 89,
+      "user": "width 3, depth 5, height 4, divided",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,divisions_x:3,divisions_y:3,height:4.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 4.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 5,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 7035.4
+    },
+    {
+      "index": 90,
+      "user": "1 wide, 1 deep, 6 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:6.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 6.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5656.2
+    },
+    {
+      "index": 91,
+      "user": "4 wide, 2 deep, 2.5 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:2.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 2.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 2.5,
+        "style": "scoop"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5713.5
+    },
+    {
+      "index": 92,
+      "user": "5 wide, 4 deep, 3 tall, solid, magnets",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:3.5,magnet_holes:true,style:<escape>solid<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 3.5,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 4,
+        "height": 3,
+        "style": "solid",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4804.9
+    },
+    {
+      "index": 93,
+      "user": "3 wide, 6 deep, 4 tall, divided",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:6,divisions_x:3,divisions_y:4,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 6,
+        "divisions_x": 3,
+        "divisions_y": 4,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 6,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7464.8
+    },
+    {
+      "index": 94,
+      "user": "6 wide, 1 deep, 5 tall, scoop, label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:5.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 1,
+        "height": 5,
+        "style": "scoop",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5743.6
+    },
+    {
+      "index": 95,
+      "user": "2 wide, 3 deep, 7 tall, solid",
+      "raw_output": "Height must be between 1 and 7 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 7,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2331.6
+    },
+    {
+      "index": 96,
+      "user": "w=4 d=3 h=3 style=scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:3,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 3.0,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 3966.2
+    },
+    {
+      "index": 97,
+      "user": "1 wide, 2 deep, 1.5 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:1.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 1.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 1.5,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5684.1
+    },
+    {
+      "index": 98,
+      "user": "Can you make me a 2 by 3 bin that's 4 units tall with a scoop?",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5757.9
+    },
+    {
+      "index": 99,
+      "user": "I'd like a solid bin, 3 grid units wide and 2 deep, standing 6 units tall.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:6.0,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 6.0,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 4858.0
+    },
+    {
+      "index": 100,
+      "user": "Please make a bin with compartments that's 4 wide, 4 deep and 3 tall.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5605.6
+    },
+    {
+      "index": 101,
+      "user": "I'm looking for a scoop-front bin that is 1 unit wide, 2 units deep, and 3 units tall.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6057.4
+    },
+    {
+      "index": 102,
+      "user": "Could I get a flat-bottomed 5 by 3 bin, 2 units high?",
+      "raw_output": "Height must be between 1 and 3 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2341.7
+    },
+    {
+      "index": 103,
+      "user": "Generate a divided bin, 3 across, 3 deep, 5 high, split into 3 by 3 compartments.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:5.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 5.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 5,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7056.1
+    },
+    {
+      "index": 104,
+      "user": "My drill bits need a home: 4 wide, 1 deep, 4 tall, solid please.",
+      "raw_output": "Height must be between 1 and 4 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2344.0
+    },
+    {
+      "index": 105,
+      "user": "We need a scooped bin for the SD cards, 1x1 and 3 tall.",
+      "raw_output": "Height must be between 1 and 3 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2316.0
+    },
+    {
+      "index": 106,
+      "user": "Make a bin for my hex keys that's 5 wide, 2 deep, 2 tall, flat bottom, with a label tab.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:10.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 2,
+        "style": "solid",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5702.3
+    },
+    {
+      "index": 107,
+      "user": "Build a solid 2x2 that's 10 units tall for my screwdrivers.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:10.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 10,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5677.5
+    },
+    {
+      "index": 108,
+      "user": "I want something to hold loose screws: 2 wide by 2 deep, 3 tall, with a scoop and magnets in the base.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,magnet_holes:true,screw_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "magnet_holes": true,
+        "screw_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5788.6
+    },
+    {
+      "index": 109,
+      "user": "Could you design a 3 by 2 bin with dividers, 4 units tall?",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5912.7
+    },
+    {
+      "index": 110,
+      "user": "For my soldering station I need a 6 wide by 2 deep bin, 5 tall, flat.",
+      "raw_output": "Height must be between 1 and 2 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2345.3
+    },
+    {
+      "index": 111,
+      "user": "two by three, four tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5849.6
+    },
+    {
+      "index": 112,
+      "user": "Make a three wide, one deep bin, five tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,height:10.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5791.5
+    },
+    {
+      "index": 113,
+      "user": "one by one, six units tall, with compartments",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:6,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 6,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 6,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5726.2
+    },
+    {
+      "index": 114,
+      "user": "four by two, three and a half tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:1.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 1.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3.5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5634.1
+    },
+    {
+      "index": 115,
+      "user": "I need a bin two units wide, two deep and two tall, scooped",
+      "raw_output": "Height must be between 1 and 2 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 2,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2287.2
+    },
+    {
+      "index": 116,
+      "user": "six by three bin, four tall, divided into three across and three deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:6,divisions_y:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 6,
+        "divisions_y": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 3,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7077.0
+    },
+    {
+      "index": 117,
+      "user": "2x3 bin, 28mm tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:28.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 28.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6107.4
+    },
+    {
+      "index": 118,
+      "user": "84mm wide, 126mm deep, 4 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:10,height:14.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:8}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 10,
+        "height": 14.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 8
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5976.5
+    },
+    {
+      "index": 119,
+      "user": "1x2 bin, 42mm tall, with a scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 6,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5743.0
+    },
+    {
+      "index": 120,
+      "user": "a 3x3 divided bin about 21mm high",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7234.1
+    },
+    {
+      "index": 121,
+      "user": "168mm x 84mm bin, 3 units tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:10}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 10
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5904.5
+    },
+    {
+      "index": 122,
+      "user": "2x2, 35mm tall, flat",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:35.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 35.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5724.5
+    },
+    {
+      "index": 123,
+      "user": "Make a 4x1 bin roughly 49mm tall, scooped",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 7,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5705.8
+    },
+    {
+      "index": 124,
+      "user": "1x1 bin, 70mm tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:70.0,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 70.0,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 10,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4563.3
+    },
+    {
+      "index": 125,
+      "user": "3x2 with compartments, 14mm tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:14.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 14.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 2,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5772.9
+    },
+    {
+      "index": 126,
+      "user": "5x2 bin, 31.5mm tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:31.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 31.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 4.5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5663.7
+    },
+    {
+      "index": 127,
+      "user": "A 42mm by 42mm bin, 4 units tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:4,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 4.0,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4009.1
+    },
+    {
+      "index": 128,
+      "user": "2x4 bin, 56mm, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:56.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 56.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 8,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5831.4
+    },
+    {
+      "index": 129,
+      "user": "2x2 bin, 50mm tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:50.0,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 50.0,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 7.0,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4355.0
+    },
+    {
+      "index": 130,
+      "user": "3x1 bin, about 38mm tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 5.5,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5901.0
+    },
+    {
+      "index": 131,
+      "user": "1x3, around 30mm high, solid",
+      "raw_output": "Height must be between 1 and 3 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 4.5,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2354.3
+    },
+    {
+      "index": 132,
+      "user": "4x2 bin, roughly 20mm tall, divided",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:4,divisions_y:2,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 4,
+        "divisions_y": 2,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3.0,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7755.8
+    },
+    {
+      "index": 133,
+      "user": "2x1 bin, 60mm tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:60.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 60.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 8.5,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5941.9
+    },
+    {
+      "index": 134,
+      "user": "3x3 bin about 25mm high, flat",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3.5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5762.1
+    },
+    {
+      "index": 135,
+      "user": "5x1, 45mm tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:45.0,style:<escape>solid<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 45.0,
+        "style": "solid",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 1,
+        "height": 6.5,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4320.4
+    },
+    {
+      "index": 136,
+      "user": "2x3 bin 4 tal scoop",
+      "raw_output": "Height must be between 1 and 3 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 4,
+        "style": "scoop"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2336.2
+    },
+    {
+      "index": 137,
+      "user": "pls make 3x2 solid 5 high",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:5.0,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 5.0,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 5,
+        "style": "solid"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 4104.3
+    },
+    {
+      "index": 138,
+      "user": "need a 1x4 w/ scoop, 3 tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 4,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5854.1
+    },
+    {
+      "index": 139,
+      "user": "4X4 BIN 2 TALL SOLID",
+      "raw_output": "Height must be between 1 and 4 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2347.5
+    },
+    {
+      "index": 140,
+      "user": "gimme a 2x2 divded bin 4 tall",
+      "raw_output": "Height must be between 1 and 42 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 4,
+        "style": "divided"
+      },
+      "match": "missed_tool_call",
+      "same_bin": false,
+      "latency_ms": 2441.6
+    },
+    {
+      "index": 141,
+      "user": "3x1 bin 6 tall, flat bottomed",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:6.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 6.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 6,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 6001.2
+    },
+    {
+      "index": 142,
+      "user": "yo can u do a 5x3 scoop bin, 3 tall",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5705.6
+    },
+    {
+      "index": 143,
+      "user": "2x5 bin. 4 tall. compartments. magnets.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,divisions_x:3,divisions_y:3,height:10.0,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 10.0,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 5,
+        "height": 4,
+        "style": "divided",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6442.9
+    },
+    {
+      "index": 144,
+      "user": "I have about 30 M3 screws to store. Make a 2x2 bin, 3 tall, with a scoop.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5662.1
+    },
+    {
+      "index": 145,
+      "user": "My drawer is 3 units deep. Make a bin 3 wide, 3 deep, 4 tall, solid.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5537.3
+    },
+    {
+      "index": 146,
+      "user": "I printed 12 of these last week and need one more: 2x1, 6 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:6.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 6.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 6,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5747.1
+    },
+    {
+      "index": 147,
+      "user": "For my 0.4mm nozzles, a 1x1 bin, 2 tall, divided into 2 by 2",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,divisions_x:2,divisions_y:2,height:2.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "divisions_x": 2,
+        "divisions_y": 2,
+        "height": 2.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 2,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7084.7
+    },
+    {
+      "index": 148,
+      "user": "Our shop has 5 drawers; for the top one I want a 6x4 bin, 2 tall, flat.",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:2.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 2.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 4,
+        "height": 2,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5910.8
+    },
+    {
+      "index": 149,
+      "user": "I need to store M2, M3, M4 and M5 bolts separately: 4x1 bin, 3 tall, divided into 4 across",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:4,divisions_y:4,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 4,
+        "divisions_y": 4,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 4
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7198.9
+    },
+    {
+      "index": 150,
+      "user": "My printer bed is 256mm so keep it small: 2x3 bin, 5 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:5.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 5.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 5,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5769.6
+    },
+    {
+      "index": 151,
+      "user": "4x2 bin, 3 tall, divided 4 by 2",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:4,divisions_y:4,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 4,
+        "divisions_y": 4,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 4,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7232.9
+    },
+    {
+      "index": 152,
+      "user": "3x3, 4 tall, divided into 3 columns",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7153.0
+    },
+    {
+      "index": 153,
+      "user": "2x4 bin, 5 tall, divided into 4 rows",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,divisions_x:4,divisions_y:2,height:5.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "divisions_x": 4,
+        "divisions_y": 2,
+        "height": 5.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 4,
+        "height": 5,
+        "style": "divided",
+        "divisions_y": 4
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 7144.2
+    },
+    {
+      "index": 154,
+      "user": "6x2, 3 tall, with 3 compartments across",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 3
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 6009.6
+    },
+    {
+      "index": 155,
+      "user": "5x3 bin, 2 tall, divided, 5 across and 2 deep",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:2,height:5.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 2,
+        "height": 5.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 3,
+        "height": 2,
+        "style": "divided",
+        "divisions_x": 5,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7151.3
+    },
+    {
+      "index": 156,
+      "user": "1x3 bin, 6 tall, divided into 3 sections front to back",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,divisions_x:3,divisions_y:3,height:6.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 6.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 3,
+        "height": 6,
+        "style": "divided",
+        "divisions_y": 3
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 7125.3
+    },
+    {
+      "index": 157,
+      "user": "4x4, 4 tall, 2x2 compartments",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:2.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 2.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 4,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 2,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5676.2
+    },
+    {
+      "index": 158,
+      "user": "3x2 bin, 3 tall, split into 6 cells, 3 by 2",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 3,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 2
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5552.8
+    },
+    {
+      "index": 159,
+      "user": "1x8 bin, 3 tall, divided into 8 rows",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:8,divisions_x:8,divisions_y:3,height:3.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 8,
+        "divisions_x": 8,
+        "divisions_y": 3,
+        "height": 3.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 8,
+        "height": 3,
+        "style": "divided",
+        "divisions_y": 8
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 7095.5
+    },
+    {
+      "index": 160,
+      "user": "6x6 bin, 4 tall, divided 3 by 3, magnets",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:6,divisions_x:3,divisions_y:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:6}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 6,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 6
+      },
+      "gt_args": {
+        "width": 6,
+        "depth": 6,
+        "height": 4,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7552.5
+    },
+    {
+      "index": 161,
+      "user": "3x4, 3 tall, with dividers",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:3.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 4,
+        "height": 3,
+        "style": "divided"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5740.3
+    },
+    {
+      "index": 162,
+      "user": "2x1 bin, 5 tall, sectioned",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:5.0,style:<escape>divided<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 5.0,
+        "style": "divided",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 1,
+        "height": 5,
+        "style": "divided"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 4164.7
+    },
+    {
+      "index": 163,
+      "user": "1x2, 4 tall, divided, label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:4,divisions_y:4,height:4.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 4,
+        "divisions_y": 4,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 2,
+        "height": 4,
+        "style": "divided",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7202.7
+    },
+    {
+      "index": 164,
+      "user": "5x2, 6 tall, compartments, screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:6.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 6.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 2,
+        "height": 6,
+        "style": "divided",
+        "screw_holes": true
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5780.5
+    },
+    {
+      "index": 165,
+      "user": "2x2, 3 tall, solid, magnets and screws",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 3,
+        "style": "solid",
+        "magnet_holes": true,
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5075.2
+    },
+    {
+      "index": 166,
+      "user": "3x1 bin, 4 tall, scoop, magnetic base",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4.5,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 4.5,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 1,
+        "height": 4,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5062.6
+    },
+    {
+      "index": 167,
+      "user": "4x2, 5 tall, flat, with screw mounting holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:5.5,screw_holes:true,style:<escape>solid<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 5.5,
+        "screw_holes": true,
+        "style": "solid",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 2,
+        "height": 5,
+        "style": "solid",
+        "screw_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4911.4
+    },
+    {
+      "index": 168,
+      "user": "1x1 bin, 3 tall, scoop, magnets, screw holes and a label tab",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:10.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 3,
+        "style": "scoop",
+        "magnet_holes": true,
+        "screw_holes": true,
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6247.7
+    },
+    {
+      "index": 169,
+      "user": "2x3, 2 tall, solid, with a spot for a label",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:2.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 2.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 3,
+        "height": 2,
+        "style": "solid",
+        "label_tab": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5780.2
+    },
+    {
+      "index": 170,
+      "user": "5x5, 3 tall, scoop, magnet holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:5,height:3.5,magnet_holes:true,style:<escape>scoop<escape>,width:5}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 5,
+        "height": 3.5,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 5
+      },
+      "gt_args": {
+        "width": 5,
+        "depth": 5,
+        "height": 3,
+        "style": "scoop",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5126.2
+    },
+    {
+      "index": 171,
+      "user": "3x2, 6 tall, divided 3 by 2, label tab and magnets",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,divisions_x:3,divisions_y:3,height:6.5,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "divisions_x": 3,
+        "divisions_y": 3,
+        "height": 6.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 2,
+        "height": 6,
+        "style": "divided",
+        "divisions_x": 3,
+        "divisions_y": 2,
+        "label_tab": true,
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 7281.2
+    },
+    {
+      "index": 172,
+      "user": "2x2 bin, 4 tall, solid, no magnets",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:4.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 4,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5712.5
+    },
+    {
+      "index": 173,
+      "user": "3x3, 3 tall, scoop, no label tab, no screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:3.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 3,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5701.9
+    },
+    {
+      "index": 174,
+      "user": "4x1 bin, 5 tall, solid with magnets but no screw holes",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:5.5,magnet_holes:true,style:<escape>solid<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 5.5,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 1,
+        "height": 5,
+        "style": "solid",
+        "magnet_holes": true
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 4838.7
+    },
+    {
+      "index": 175,
+      "user": "1x1, 20 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:20,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 20.0,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 1,
+        "depth": 1,
+        "height": 20,
+        "style": "solid"
+      },
+      "match": "exact",
+      "same_bin": true,
+      "latency_ms": 3965.1
+    },
+    {
+      "index": 176,
+      "user": "2x2, 1 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:1.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 1.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": {
+        "width": 2,
+        "depth": 2,
+        "height": 1,
+        "style": "solid"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 6056.3
+    },
+    {
+      "index": 177,
+      "user": "10x1 bin, 2 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:2.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 2.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 1
+      },
+      "gt_args": {
+        "width": 10,
+        "depth": 1,
+        "height": 2,
+        "style": "scoop"
+      },
+      "match": "wrong_args",
+      "same_bin": false,
+      "latency_ms": 5916.7
+    },
+    {
+      "index": 178,
+      "user": "3x3, 15 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:15.0,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 15.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": {
+        "width": 3,
+        "depth": 3,
+        "height": 15,
+        "style": "solid"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5754.3
+    },
+    {
+      "index": 179,
+      "user": "4x3 bin, 8 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:8.0,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:4}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 8.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 4
+      },
+      "gt_args": {
+        "width": 4,
+        "depth": 3,
+        "height": 8,
+        "style": "scoop"
+      },
+      "match": "required_match",
+      "same_bin": false,
+      "latency_ms": 5746.6
+    },
+    {
+      "index": 180,
+      "user": "What's the best infill percentage for gridfinity bins?",
+      "raw_output": "I need the width, depth, height, and style to generate a bin. For example: '2 wide, 1 deep, 1 height, 3 units tall, solid'.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4945.6
+    },
+    {
+      "index": 181,
+      "user": "Who invented Gridfinity?",
+      "raw_output": "I can only generate Gridfinity bins. Please describe the bin you'd like.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2324.5
+    },
+    {
+      "index": 182,
+      "user": "Write me a python script to sort a list",
+      "raw_output": "I can only generate Gridfinity bins. Please describe the bin you'd like.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2305.0
+    },
+    {
+      "index": 183,
+      "user": "Recommend a good podcast for my commute",
+      "raw_output": "I can only generate Gridfinity bins. Please describe the bin you'd like.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2310.1
+    },
+    {
+      "index": 184,
+      "user": "write me a haiku about filament",
+      "raw_output": "I can only generate Gridfinity bins. Please describe the bin you'd like.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2338.5
+    },
+    {
+      "index": 185,
+      "user": "How many grid units fit on a 220mm bed?",
+      "raw_output": "I need the width, depth, height, and style to generate a bin. For example: '2 wide, 1 deep, 10.5 tall, solid'.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4748.8
+    },
+    {
+      "index": 186,
+      "user": "thanks!",
+      "raw_output": "I also need the style. For example: solid, scoop, divided.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2050.8
+    },
+    {
+      "index": 187,
+      "user": "can you make a 2x3 bin, solid?",
+      "raw_output": "Height must be between 1 and 3 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2302.6
+    },
+    {
+      "index": 188,
+      "user": "4 wide 3 deep 2 tall bin please",
+      "raw_output": "Height must be between 1 and 2 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2732.8
+    },
+    {
+      "index": 189,
+      "user": "I need a tall skinny bin for markers",
+      "raw_output": "I also need the style, width, depth, and height. For example: 'scoop', 'divided', 'solid', 'height 10 units', '6 units', 'bin', 'divided', 'bolts', 'screws', 'hooks', 'plates', 'vault', 'bin', 'divided', '6 units', 'height 10 units', 'bin', 'divided', 'bolts', 'screws', 'hooks', 'plates', 'vault', 'bin', 'divided', '6 units', 'height 10 units', 'bin', 'divided', 'bolts', 'screws', 'hooks', 'plates', 'vault', 'bin', 'divided', '6 units', 'height 10 units', 'bin', 'divided', 'bolts', 'screws', 'hooks', 'divided', 'bin', 'divided', '6 units', 'height 10 units', 'bin', 'divided', 'bolts', 'screws', 'hooks', 'divided', 'bin', 'divided', '6 units', 'height 6 units', 'bin', 'divided', 'bolts', 'screws', 'hooks', 'divided', 'bin', 'divided', 'bolts', 'screws",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 32052.9
+    },
+    {
+      "index": 190,
+      "user": "a scoop bin, 5 tall",
+      "raw_output": "Height must be between 1 and 5 units. Please choose a smaller height.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 2297.2
+    },
+    {
+      "index": 191,
+      "user": "Make a 3 wide bin, 4 tall, with compartments",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:4,height:10.0,label_tab:true,magnet_holes:true,style:<escape>divided<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 4,
+        "height": 10.0,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "divided",
+        "width": 3
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 6100.9
+    },
+    {
+      "index": 192,
+      "user": "make a bin",
+      "raw_output": "I need the width, depth, height, and style to generate a bin. For example: '2 wide, 1 deep, 3 units tall, solid'.<end_of_turn>",
+      "predicted_args": null,
+      "gt_args": null,
+      "match": "correct_rejection",
+      "same_bin": true,
+      "latency_ms": 4470.8
+    },
+    {
+      "index": 193,
+      "user": "2x2 with magnets",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:2,magnet_holes:true,screw_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 2.0,
+        "magnet_holes": true,
+        "screw_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 5348.5
+    },
+    {
+      "index": 194,
+      "user": "Make a 12x2 bin, 3 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:3.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:12}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 3.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 12
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 5825.5
+    },
+    {
+      "index": 195,
+      "user": "2x11 bin, 4 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 2
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 5900.6
+    },
+    {
+      "index": 196,
+      "user": "1x1 bin, 25 tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:1,height:25.0,style:<escape>solid<escape>,width:1}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 1,
+        "height": 25.0,
+        "style": "solid",
+        "width": 1
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 4329.1
+    },
+    {
+      "index": 197,
+      "user": "2x2 bin, half a unit tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:2,height:1.5,label_tab:true,magnet_holes:true,style:<escape>solid<escape>,width:2}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 2,
+        "height": 1.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "solid",
+        "width": 2
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 5723.7
+    },
+    {
+      "index": 198,
+      "user": "0x3 bin, 4 tall, scoop",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:4.5,label_tab:true,magnet_holes:true,style:<escape>scoop<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 4.5,
+        "label_tab": true,
+        "magnet_holes": true,
+        "style": "scoop",
+        "width": 3
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 5860.6
+    },
+    {
+      "index": 199,
+      "user": "3x3 bin, 210mm tall, solid",
+      "raw_output": "<start_function_call>call:generate_gridfinity_bin{depth:3,height:210,style:<escape>solid<escape>,width:3}<end_function_call><start_function_response>",
+      "predicted_args": {
+        "depth": 3,
+        "height": 210.0,
+        "style": "solid",
+        "width": 3
+      },
+      "gt_args": null,
+      "match": "false_positive",
+      "same_bin": false,
+      "latency_ms": 4179.0
+    }
+  ]
+}

@@ -38,20 +38,22 @@ Scored at the time with the short legacy prompt, in 4-bit, on whichever golden s
 
 | Model | 4-bit same-bin (as trained) | bf16 same-bin | bf16 strict | bf16 95% CI |
 | --- | --- | --- | --- | --- |
-| base (no fine-tune) | 14.0% | 11.5% | 11.5% | 8–17% |
-| hand_v1 | running | 12.0% | 12.0% | 8–17% |
-| hand_v1b | running | 14.5% | 14.5% | 10–20% |
+| base (no fine-tune) | 14.0% (10–19%) | 11.5% | 11.5% | 8–17% |
+| hand_v1 | 4.5% (2–8%) | 12.0% | 12.0% | 8–17% |
+| hand_v1b | 2.5% (1–6%) | 14.5% | 14.5% | 10–20% |
 | **hand_e6** | **50.0%** (43–57%) | 31.5% | 31.5% | 25–38% |
-| synthetic_v1 | running | 16.5% | 16.5% | 12–22% |
-| synthetic_v2 | running | 25.0% | 25.0% | 20–31% |
-| synthetic_v3 | running | 29.5% | 29.5% | 24–36% |
-| synthetic_v4 | running | 27.0% | 17.5% | 21–34% |
+| synthetic_v1 | 12.0% (8–17%) | 16.5% | 16.5% | 12–22% |
+| synthetic_v2 | 14.0% (10–19%) | 25.0% | 25.0% | 20–31% |
+| synthetic_v3 | 14.0% (10–19%) | 29.5% | 29.5% | 24–36% |
+| synthetic_v4 | 13.5% (9–19%) | 27.0% | 17.5% | 21–34% |
 | synthetic_v5 | 23.0% (18–29%) | 29.0% | 22.5% | 23–36% |
 
-**Findings so far**
+**Findings**
 
-- **Hand-written data is the best so far.** hand_e6 in 4-bit is clearly above everything else, and its old 50% holds up on the frozen set.
-- **v3–v5's data changes didn't beat it.** The synthetic models' bf16 intervals overlap with each other.
+- **Hand-written data is the best so far.** hand_e6 in 4-bit (50.0%, 43–57%) is clearly above every other model in either precision, and its old 50% holds up on the frozen set.
+- **Every other checkpoint does better merged into bf16 than in 4-bit**, often by a lot (synthetic_v3: 14.0% → 29.5%). hand_e6 is the only exception. Why it differs isn't known yet (see [quantization-and-lora](concepts/quantization-and-lora.md#the-merge-mismatch)).
+- **The old April scores were 4-bit scores**, and they line up with the 4-bit column here (e.g. synthetic_v3: 10% then, 14.0% now). So the old v1 → v5 story was told in the precision where the synthetic models are weakest.
+- **v3–v5's data changes didn't beat hand_e6.** Their best scores (bf16: 29.5%, 27.0%, 29.0%) have overlapping intervals.
 - **Gaps in every model, either precision:** mm heights (0–7%), `mm_rounding` (0%), division counts (0–13%).
 - **v4/v5 have a +0.5 height bias.** In v4 bf16: 3 → 3.5 (24×), 4 → 4.5 (17×), 5 → 5.5 (15×). Likely cause: `dataset_gen/sampler.py:11` samples height uniformly from 1–20 in 0.5 steps, so half of all labels end in .5, while real requests are mostly whole numbers from 2 to 6.
 - **v5 sometimes copies mm into height:** "56mm" → 56.0, "21mm" → 21.0.
