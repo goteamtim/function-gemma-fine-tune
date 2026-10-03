@@ -40,6 +40,7 @@ MODELS=(
   "v6_hand|output/v6_hand|canonical"
   "v6_synth|output/v6_synth|canonical"
   "v6_mixed|output/v6_mixed|canonical"
+  "v6_mixed_r64|output/v6_mixed_r64|canonical"
 )
 
 for entry in "${MODELS[@]}"; do

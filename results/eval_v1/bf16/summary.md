@@ -17,6 +17,10 @@
 | synthetic_v4 | canonical | 17.5% | 27.5% | 22%–34% | 41% | 789 ms |
 | synthetic_v5 | canonical | 22.5% | 28.5% | 23%–35% | 63% | 759 ms |
 | v5data_bf16 | canonical | 34.0% | 34.5% | 28%–41% | 46% | 881 ms |
+| v6_hand | canonical | 58.5% | 64.0% | 57%–70% | 82% | 784 ms |
+| v6_mixed | canonical | 78.5% | 81.5% | 76%–86% | 96% | 792 ms |
+| v6_mixed_r64 | canonical | 79.0% | 80.0% | 74%–85% | 95% | 796 ms |
+| v6_synth | canonical | 69.5% | 71.5% | 65%–77% | 93% | 715 ms |
 
 ## Same-bin rate by tag
 
@@ -37,6 +41,10 @@
 | synthetic_v4 | 50% | 3% | 0% | 60% | 9% | 3% | 0% | 0% | 25% | 50% | 17% | 38% |
 | synthetic_v5 | 61% | 3% | 0% | 70% | 13% | 0% | 3% | 33% | 12% | 38% | 17% | 54% |
 | v5data_bf16 | 61% | 17% | 29% | 80% | 13% | 0% | 24% | 33% | 12% | 12% | 0% | 31% |
+| v6_hand | 54% | 7% | 0% | 80% | 61% | 82% | 76% | 33% | 75% | 100% | 83% | 69% |
+| v6_mixed | 54% | 69% | 43% | 90% | 83% | 97% | 94% | 0% | 75% | 88% | 83% | 85% |
+| v6_mixed_r64 | 57% | 66% | 43% | 80% | 83% | 91% | 94% | 0% | 88% | 62% | 83% | 92% |
+| v6_synth | 71% | 55% | 43% | 80% | 70% | 79% | 82% | 33% | 62% | 38% | 67% | 100% |
 
 _n per tag: reject 28, mm 29, mm_rounding 7, half_height 10, divided_counts 23, divided_nocounts 33, optional 34, negation 3, distractor 8, casual 8, words 6, natural 13_
 
@@ -59,3 +67,7 @@ _n per tag: reject 28, mm 29, mm_rounding 7, half_height 10, divided_counts 23, 
 | synthetic_v4 | 21 | 31 | 96 | 24 | 14 | 14 |
 | synthetic_v5 | 28 | 27 | 93 | 24 | 17 | 11 |
 | v5data_bf16 | 51 | 17 | 93 | 11 | 17 | 11 |
+| v6_hand | 102 | 22 | 48 | 0 | 15 | 13 |
+| v6_mixed | 142 | 15 | 10 | 5 | 15 | 13 |
+| v6_mixed_r64 | 142 | 11 | 10 | 9 | 16 | 12 |
+| v6_synth | 119 | 14 | 15 | 24 | 20 | 8 |

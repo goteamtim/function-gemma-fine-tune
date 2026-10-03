@@ -117,6 +117,48 @@ Inference latency is ~0.75 s per example for all of them, since LoRA is merged i
 
 **Runs:** `output/hand_bf16_r8`, `output/hand_bf16_r64`, `output/hand_full_lr1e-5`, `output/hand_full_lr5e-5`.
 
+## v6: fixed synthetic data (2026-10-02)
+
+Full fine-tune, lr 5e-5, bf16, 6 epochs, final epoch, canonical prompt (via `prepare_dataset.py --val_split 0`). Data from the D12 generator: `data/synthetic_v6.jsonl` (1,156 tool calls + 231 rejections).
+
+| Training data | Examples | Same-bin (95% CI) | Strict | Height acc |
+| --- | --- | --- | --- | --- |
+| hand only (`data/v6/hand`) | 244 | 64.0% (57–70%) | 58.5% | – |
+| synthetic v6 only (`data/v6/synth`) | 1,387 | 71.5% (65–77%) | 69.5% | – |
+| **hand + synthetic v6 (`data/v6/mixed`)** | **1,631** | **81.5% (76–86%)** | **78.5%** | **96%** |
+| hand + synthetic v6, LoRA r = 64 | 1,631 | 80.0% (74–85%) | 79.0% | – |
+
+For reference, the same full fine-tune on hand data with the placeholder prompt scored 67.0%, so switching to the canonical prompt changes little (64.0%, overlapping intervals).
+
+**Findings**
+
+- **v6_mixed is the best model: 81.5%**, up from 67.0% (hand only), with non-overlapping intervals. Each data source helps the other: the mix beats either alone.
+- **The fixed synthetic data is now worth having on its own.** v6 synthetic alone (71.5%) beats the hand data alone (64.0%). v5's synthetic data never beat the hand data in any setup.
+- **With more data, LoRA r = 64 catches up to full fine-tuning** (80.0% vs 81.5%, a tie). On 244 examples, full fine-tuning had led 67% to 60%.
+- **Gains by tag (hand full fine-tune → v6_mixed):** mm 0% → 69%, `mm_rounding` 0% → 43%, half heights 40% → 90%, divided without counts 79% → 97%, divided with counts 70% → 83%, optional 82% → 94%, height accuracy 80% → 96%.
+
+**Remaining misses (37 of 200), the v7 targets**
+
+1. **Rejections: 13 false positives.** It calls the tool for out-of-range values (12x2, depth 11, 25 tall) and invents missing values ("can you make a 2x3 bin, solid?" → height 3). The training rejections are ~20 fixed templates, repeated. Out-of-range calls would be caught by schema validation at runtime; invented values are the real problem, because they give a valid but wrong bin.
+2. **Negation: 0/3.** "no magnets" → `magnet_holes: true`. Caused by the D12 consistency filter, which drops any request that mentions a feature not in its label, so "no magnets" never appears in training.
+3. **One-axis divisions.** "3 columns" on a 3x3 → 3 × 3 instead of 3 × 1. The filter left only 49 one-axis examples.
+4. **mm still slips:** "50mm" → height 50.0, "14mm" → 14.0; rounding cases are off by 0.5.
+5. **Feature words in the use case:** "for loose screws" → `screw_holes: true`.
+6. **Over-rejecting terse requests (5 missed calls),** e.g. "4X4 BIN 2 TALL SOLID".
+
+## Choosing the generator LLM (2026-10-02)
+
+Same seed (same bin specs) and the same consistency filter for each model; 15 calls, 120 requested phrasings each, via Ollama on the RTX 3060.
+
+| Model | Requests that pass the filter | Seconds per call | Notes |
+| --- | --- | --- | --- |
+| **llama3.1:8b** | **66%** | **5.0** | Used for v6 |
+| gemma4:12b | 50% | 10.9 | Fails mostly on height and invented screw holes |
+| qwen3.5-65k | 48% (6 calls) | 7.8 | Needs `"think": false`; skips required division counts |
+| qwen3.5:4B | 0% | 2.8 | With thinking on, the answer goes to the `thinking` field and `response` is empty; with it off, output is garbled |
+
+**Takeaway.** None of the installed models beats llama3.1:8b, and newer or larger didn't mean better at following "don't mention X" constraints. The filter makes a weaker generator cost time rather than label quality: a lower pass rate just means more calls. Any new model can be compared the same way before switching.
+
 ## Rendering status (2026-10-02)
 
 Until 2026-10-02, no tool call had ever been turned into a bin; training and eval only compare arguments as text. What was wrong, and what's fixed:
