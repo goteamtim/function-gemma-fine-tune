@@ -22,7 +22,7 @@ Short definitions. Concept pages go deeper.
 | **NF4** | "NormalFloat 4-bit": each weight rounded to one of 16 levels spaced for bell-curve-shaped weights, per block of 64. |
 | **Placeholder prompt** | The literal string `system_prompt` in the raw data files. `prepare_dataset.py` replaces it, but `finetune.py` doesn't, so some checkpoints were trained on it. |
 | **Precision** | How many bits each stored weight gets. Fewer bits = smaller model, more rounding error. |
-| **QLoRA** | LoRA with the frozen base stored in 4-bit to save GPU memory. The adapter learns against the rounded weights. |
+| **QLoRA** | LoRA with the frozen base stored in 4-bit to save GPU memory. The adapter learns against the rounded weights. Saves memory, not time: here it trained no faster and ran ~6× slower than bf16 LoRA. |
 | **Quantization** | Storing weights with fewer bits by rounding them. Changes the model's weights, never its inputs. |
 | **Rank (r)** | The inner dimension of LoRA's `B·A`. Higher rank = bigger adapter, more capacity. |
 | **Rejection** | The model correctly declining to call the tool (off-topic, missing info, out of range). |

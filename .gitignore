@@ -1,14 +1,19 @@
+# Python environments (see CLAUDE.md: .venv for eval, .venv-april for training)
+/.venv
+/.venv-april
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# External tools and libraries, downloaded locally
+/tools
 /gridfinity-rebuilt-openscad
-examples.clean.jsonl
-/venv
+
+# Training outputs: checkpoints (GBs), logs, and unsloth's generated code
 /output
 /runs
-.obsidian
 /unsloth_compiled_cache
-*__pycache__/
-*.pyc
-/Fine Tuning Notes.md
-Fine Tuning Notes/Fine Tuning a function calling model.md
-/.venv
-/tools
-/.venv-april
+
+# Personal notes (Obsidian)
+.obsidian
+/Fine Tuning Notes/

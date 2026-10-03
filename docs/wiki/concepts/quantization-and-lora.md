@@ -112,6 +112,24 @@ Train with `load_in_4bit=False`, so `W` stays bf16 during training. Then:
 
 QLoRA is the right tool when the base model otherwise wouldn't fit on your GPU. At 268M parameters that never applies.
 
+## Lesson: QLoRA saves memory, not time
+
+The natural assumption is that 4-bit is faster because the numbers are smaller. On this project it wasn't, in either training or inference:
+
+| | QLoRA (4-bit base) | LoRA (bf16 base) |
+| --- | --- | --- |
+| Training, hand data (244 examples, 6 epochs) | 239 s | **235 s** |
+| Training, v5 data (1,174 examples, 6 epochs) | 1,208 s | **1,170 s** |
+| Inference, per eval example | 4.7 s (unmerged adapter on 4-bit base) | **0.8 s** (merged) |
+| Same-bin, hand data | 52.5% | 50.0% (a tie) |
+| Same-bin, v5 data | 23.0% | **34.5%** |
+
+**Why 4-bit isn't faster.** The GPU can't multiply 4-bit numbers directly. Before every matrix multiply, each block of weights is unpacked back to bf16 (step 5 in [How 4-bit (NF4) works here](#how-4-bit-nf4-works-here)). That's extra work on every layer, every token. 4-bit wins when the model otherwise **wouldn't fit**, or when memory bandwidth is the bottleneck on a big model. For a 268M-parameter model on a 12 GB card, neither applies.
+
+**Why the merged bf16 model is fastest.** After merging, there's one set of plain bf16 weights: no unpacking, and no separate adapter computation on top.
+
+**The general rule.** Pick QLoRA when the base model doesn't fit on your GPU in 16-bit (7B parameters ≈ 14 GB). Otherwise use plain LoRA, and measure rather than assume. On a small model, quantization costs accuracy and speed and buys nothing.
+
 ## Try it
 
 1. **See one answer change with precision.**
