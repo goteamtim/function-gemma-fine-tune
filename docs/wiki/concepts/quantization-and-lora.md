@@ -56,7 +56,20 @@ Fine-tuning all 268M weights is possible but expensive and easy to overfit with 
 W_effective = W + (alpha / r) · B · A
 ```
 
-`A` and `B` are thin matrices: rank `r` = 16 means their shared inner dimension is 16. Your setup ([`scripts/finetune.py:141-146`](../../../scripts/finetune.py#L141-L146)):
+`A` and `B` are thin matrices: rank `r` = 16 means their shared inner dimension is 16.
+
+**What the rank means.** Take layer 10's `q_proj`, a 1024 × 640 matrix: 655,360 weights. The change `B · A` uses `B` (1024 × r) and `A` (r × 640), and can only be a combination of at most `r` basic patterns. Full fine-tuning gives 655,360 individual knobs; LoRA gives `r` sliders, each moving a whole coordinated pattern of weights.
+
+| Rank | Trained in this matrix | Share of it | Whole model (7 matrices × 18 layers) |
+| --- | --- | --- | --- |
+| r = 8 | 13,312 | 2% | 1.90M |
+| r = 16 | 26,624 | 4% | 3.80M |
+| r = 64 | 106,496 | 16% | 15.19M |
+| full fine-tune | 655,360 | 100% | 268.1M (embeddings too) |
+
+**Does more rank help?** On this task, yes: same-bin went 38% → 50% → 60% for r = 8 → 16 → 64, and full fine-tuning reached 67% (see [experiments](../experiments.md#capacity-sweep-lora-rank-and-full-fine-tuning)). The task needs many separate skills (dimensions, mm conversion, styles, divisions, features, refusing), and 8 or 16 patterns per matrix weren't enough. `alpha / r` was kept at 2 for every rank, so only the number of patterns changed.
+
+Your original setup ([`scripts/finetune.py:141-146`](../../../scripts/finetune.py#L141-L146)):
 
 - `r = 16`, `lora_alpha = 32`, so the correction is scaled by 2
 - applied to all 7 projections in every layer: `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`

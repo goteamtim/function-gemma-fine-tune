@@ -13,6 +13,7 @@ Short definitions. Concept pages go deeper.
 | **Embeddings** | The lookup table that turns each token into a 640-number vector. 167.8M of the model's 268.1M weights; not quantized in the 4-bit model. |
 | **Epoch** | One pass over all the training examples. |
 | **Eval set** | Held-out examples used only for scoring, never for training. Here: `data/eval/eval_v1.jsonl`, frozen. |
+| **Full fine-tuning** | Training every weight (268.1M here) instead of a small adapter. Fits easily on a 12 GB GPU for this model; needs a lower learning rate than LoRA (5e-5 worked, 1e-5 barely trained). |
 | **Grid unit** | Width and depth of a Gridfinity bin, counted in 42 mm baseplate squares (`GRID_DIMENSIONS_MM` in the library's `src/core/standard.scad`). A 2x1 bin takes up an 84 x 42 mm spot on the baseplate (the bin itself is 0.5 mm smaller, for clearance: 83.5 x 41.5 mm measured). |
 | **Height unit** | Gridfinity heights count 7 mm steps: `fromGridfinityUnits(u) = u * 7`. That height **includes** the 7 mm base and **excludes** the stacking lip. Measured: a rendered bin is `7 × units + 3.55` mm tall overall (height 4 → 31.55 mm). mm in a request means height without the lip ([D8](decisions.md)). |
 | **Leakage** | An eval prompt that also appears in training data, so the model can recall the answer instead of working it out. |
@@ -24,7 +25,7 @@ Short definitions. Concept pages go deeper.
 | **Precision** | How many bits each stored weight gets. Fewer bits = smaller model, more rounding error. |
 | **QLoRA** | LoRA with the frozen base stored in 4-bit to save GPU memory. The adapter learns against the rounded weights. Saves memory, not time: here it trained no faster and ran ~6× slower than bf16 LoRA. |
 | **Quantization** | Storing weights with fewer bits by rounding them. Changes the model's weights, never its inputs. |
-| **Rank (r)** | The inner dimension of LoRA's `B·A`. Higher rank = bigger adapter, more capacity. |
+| **Rank (r)** | The inner dimension of LoRA's `B·A`: how many independent patterns of change the adapter can make to each matrix. Here, same-bin went 38% / 50% / 60% for r = 8 / 16 / 64. |
 | **Rejection** | The model correctly declining to call the tool (off-topic, missing info, out of range). |
 | **Same-bin rate** | Share of examples where the predicted call renders the same bin as the expected one, or the model correctly rejects. |
 | **Stacking lip** | The rim at the top of a bin that the next bin stacks into. Adds 3.55 mm to the rendered height (measured), and isn't counted in height units. |

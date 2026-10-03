@@ -153,3 +153,17 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 - **Consistency filter (`text_matches` in `generate.py`):** drop any LLM request that doesn't state the label's width, depth and height (as digits, words or mm), its division counts (next to a division word), or exactly its optional features. Drop counts are printed per reason.
 
 **Not tuned on eval_v1.** The distributions come from what's realistic for Gridfinity bins, not from eval_v1's rows; the eval set stays a held-out test.
+
+---
+
+## D13 — Train v6 with full fine-tuning at lr 5e-5 (2026-10-02)
+
+**Decision.** v6 trains every weight in bf16 (`scripts/finetune.py --full --lr 5e-5`), 6 epochs, final epoch kept.
+
+**Why.** On the hand data it scored 67.0% same-bin (60–73%), against 50.0% (43–57%) for the LoRA r = 16 setup used until now, at the same training time (~3.5 min) and latency (~0.75 s). The intervals don't overlap.
+
+**Rejected.** LoRA r = 64 (60.0%): close, and possibly better with its own learning rate, but not tuned yet. LoRA r = 16: the old default.
+
+**Note.** The capacity sweep contradicted the prediction made before it ran (that r = 64 would land within noise of r = 16). That's why it was run instead of assumed.
+
+**Revisit if** v6 data changes the picture, e.g. full fine-tuning overfits the larger mixed dataset. Then compare against r = 64.

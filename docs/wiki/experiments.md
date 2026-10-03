@@ -92,6 +92,31 @@ Same-bin rate (95% CI), mean latency per example. QLoRA → 4-bit is the rerun; 
 
 **Runs:** `output/hand_4bit_rerun`, `output/hand_bf16`, `output/v5data_4bit_rerun`, `output/v5data_bf16`; logs in `runs/train_20261002_*.json`.
 
+## Capacity sweep: LoRA rank and full fine-tuning (2026-10-02)
+
+Hand data (`examples.jsonl`), bf16, 6 epochs, seed 42, final epoch kept, placeholder prompt. LoRA keeps alpha/r = 2, so only capacity changes. One run per config.
+
+| Config | Trainable params | Final train loss | Same-bin (95% CI) | Strict | Train time |
+| --- | --- | --- | --- | --- | --- |
+| LoRA r = 8, lr 1e-4 | 1.90M | 0.142 | 38.0% (32–45%) | 34.5% | 203 s |
+| LoRA r = 16, lr 1e-4 (hand_bf16) | 3.80M | 0.098 | 50.0% (43–57%) | 47.0% | 235 s |
+| LoRA r = 64, lr 1e-4 | 15.19M | 0.045 | 60.0% (53–67%) | 57.5% | 214 s |
+| Full fine-tune, lr 1e-5 | 268.1M | 0.151 | 42.5% (36–49%) | 38.5% | 222 s |
+| **Full fine-tune, lr 5e-5** | **268.1M** | **0.035** | **67.0% (60–73%)** | **64.0%** | 207 s |
+
+Inference latency is ~0.75 s per example for all of them, since LoRA is merged into the same-size model.
+
+**Findings**
+
+- **More capacity helped, against the prediction.** Before the sweep, the near-zero training loss was read as "capacity isn't the limit" and r = 64 was expected to land within noise of r = 16. Instead, same-bin climbs 38 → 50 → 60 → 67%. Lower training loss went with better eval scores at every step, so the smaller adapters were under-fitting, not memorizing.
+- **Full fine-tuning at 5e-5 is the best model so far**, and its interval doesn't overlap r = 16's.
+- **Learning rate matters as much as capacity.** Full fine-tuning at 1e-5 barely trained (loss 0.151) and scored below r = 16.
+- **Where the gain shows up:** division counts 26% (r = 16) → 70%; optional features 68% → 82%; natural sentences 46% → 77%; height 69% → 80%.
+- **What it doesn't fix:** mm heights stay at 0–3% in every config. The hand data barely covers mm, and no amount of capacity learns what isn't in the data. Rejections stay around 43–54% (13–16 false positives).
+- **Only one seed each**, and LoRA's learning rate wasn't tuned: r = 64 might improve at another lr.
+
+**Runs:** `output/hand_bf16_r8`, `output/hand_bf16_r64`, `output/hand_full_lr1e-5`, `output/hand_full_lr5e-5`.
+
 ## Rendering status (2026-10-02)
 
 Until 2026-10-02, no tool call had ever been turned into a bin; training and eval only compare arguments as text. What was wrong, and what's fixed:
