@@ -20,8 +20,11 @@ def validate(params):
     assert params["style"] in ("solid", "scoop", "divided"), f"invalid style: {params['style']}"
 
     if params["style"] == "divided":
+        # Counts are optional: none, one axis, or both. This used to require both, which
+        # silently dropped every divided bin without counts from the v5 data.
         for div_key in ("divisions_x", "divisions_y"):
-            assert div_key in params, f"missing {div_key} for divided style"
+            if div_key not in params:
+                continue
             lo, hi = _bounds(div_key)
             assert lo <= params[div_key] <= hi, f"{div_key}={params[div_key]} out of range [{lo}, {hi}]"
     else:

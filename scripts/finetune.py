@@ -116,6 +116,8 @@ def main():
                         help="Output dir. Defaults to output/gridfinity_e{epochs}_r{rank}_HHMMSS")
     parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--full", action="store_true",
+                        help="Full fine-tune: train every weight instead of a LoRA adapter (bf16 only)")
     parser.add_argument("--lora_rank", type=int, default=16)
     parser.add_argument("--lora_alpha", type=int, default=32)
     parser.add_argument("--batch_size", type=int, default=4)
@@ -123,6 +125,8 @@ def main():
     parser.add_argument("--max_seq_len", type=int, default=512)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    if args.full and args.precision != "bf16":
+        parser.error("--full needs --precision bf16")
     if args.model is None:
         args.model = {"bf16": "unsloth/functiongemma-270m-it",
                       "4bit": "unsloth/functiongemma-270m-it-unsloth-bnb-4bit"}[args.precision]
@@ -143,19 +147,22 @@ def main():
         max_seq_length=args.max_seq_len,
         dtype=None,           # auto-detect
         load_in_4bit=args.precision == "4bit",
+        full_finetuning=args.full,
     )
 
-    model = FastLanguageModel.get_peft_model(
-        model,
-        r=args.lora_rank,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
-                        "gate_proj", "up_proj", "down_proj"],
-        lora_alpha=args.lora_alpha,
-        lora_dropout=0.05,
-        bias="none",
-        use_gradient_checkpointing=True,
-        random_state=args.seed,
-    )
+    if not args.full:
+        model = FastLanguageModel.get_peft_model(
+            model,
+            r=args.lora_rank,
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
+                            "gate_proj", "up_proj", "down_proj"],
+            lora_alpha=args.lora_alpha,
+            lora_dropout=0.05,
+            bias="none",
+            use_gradient_checkpointing=True,
+            random_state=args.seed,
+        )
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
     # ------------------------------------------------------------------
     # Dataset
@@ -208,7 +215,11 @@ def main():
     print(f"  output       {args.output}")
     print(f"  epochs       {args.epochs}")
     print(f"  lr           {args.lr}")
-    print(f"  lora_rank    {args.lora_rank}  alpha={args.lora_alpha}")
+    if args.full:
+        print(f"  full         all weights")
+    else:
+        print(f"  lora_rank    {args.lora_rank}  alpha={args.lora_alpha}")
+    print(f"  trainable    {trainable:,} params")
     print(f"  batch_size   {args.batch_size}  grad_accum={args.grad_accum}")
     print(f"  total_steps  {total_steps}  warmup={warmup_steps}")
     print(f"  base         {args.precision}")
@@ -278,6 +289,8 @@ def main():
         "run_date": datetime.now().isoformat(),
         "model": args.model,
         "precision": args.precision,
+        "full_finetune": args.full,
+        "trainable_params": trainable,
         "output": args.output,
         "data": args.data,
         "val_data": args.val_data,

@@ -1,3 +1,5 @@
+import random
+
 # ---------------------------------------------------------------------------
 # Hardcoded rejection examples — interleaved at a fixed ratio by generate.py.
 # Two types: completely off-topic, and incomplete bin requests.
@@ -46,7 +48,18 @@ REJECTION_EXAMPLES = [
 ]
 
 
-def build_prompt(params, n=3):
+def mm_for_height(height):
+    """
+    A whole-mm height that converts back to `height` under the schema rule
+    round(mm / 7 * 2) / 2, so mm phrasings aren't all exact multiples of 7.
+    """
+    exact = height * 7
+    candidates = [mm for mm in range(int(exact) - 2, int(exact) + 3)
+                  if mm > 0 and round(mm / 7 * 2) / 2 == height]
+    return random.choice(candidates)
+
+
+def build_prompt(params, n=3, height_mm=None):
     style_aliases = {
         "solid": ["solid", "flat", "flat bottom"],
         "scoop": ["scoop", "scooped", "with a scoop"],
@@ -59,18 +72,36 @@ def build_prompt(params, n=3):
         "divided": "multiple internal compartments",
     }[params["style"]]
 
-    height_mm = params["height"] * 7
+    height_mm = height_mm or mm_for_height(params["height"])
 
     # Divisions spec and constraint
-    has_divisions = "divisions_x" in params or "divisions_y" in params
+    # Every request must state exactly the counts in the label. v5 allowed "others may just
+    # say 'divided'", which labeled those requests with counts the user never gave.
+    has_x, has_y = "divisions_x" in params, "divisions_y" in params
     if params["style"] == "divided":
-        if has_divisions:
-            dx = params.get("divisions_x", "?")
-            dy = params.get("divisions_y", "?")
+        if has_x and has_y:
+            dx, dy = params["divisions_x"], params["divisions_y"]
             divisions_spec = f" Divided into {dx} columns and {dy} rows."
             divisions_constraint = (
-                f"- Divisions: {dx} across and {dy} deep — some requests should cite these counts "
-                f"(e.g. '{dx} across and {dy} deep', '{dx} by {dy} cells'), others may just say 'divided'."
+                f"- Divisions: EVERY request MUST state both counts: {dx} across (columns) and {dy} deep "
+                f"(rows), e.g. '{dx} across and {dy} deep', '{dx} by {dy} compartments', "
+                f"'{dx} columns and {dy} rows'."
+            )
+        elif has_x:
+            dx = params["divisions_x"]
+            divisions_spec = f" Divided into {dx} columns across the width only."
+            divisions_constraint = (
+                f"- Divisions: EVERY request MUST say {dx} compartments across the width, e.g. "
+                f"'{dx} columns', '{dx} sections across', '{dx} slots along the width'. "
+                f"Do NOT give any count front to back."
+            )
+        elif has_y:
+            dy = params["divisions_y"]
+            divisions_spec = f" Divided into {dy} rows front to back only."
+            divisions_constraint = (
+                f"- Divisions: EVERY request MUST say {dy} compartments front to back, e.g. "
+                f"'{dy} rows', '{dy} sections front to back'. Never write '{dy} deep', which reads as the bin's depth. "
+                f"Do NOT give any count across the width."
             )
         else:
             divisions_spec = ""

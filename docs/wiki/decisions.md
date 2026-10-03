@@ -132,3 +132,24 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 **Also.** Unsloth writes generated trainer code to `unsloth_compiled_cache/` in the working directory. After switching versions, delete it so it's regenerated.
 
 **Revisit if** a newer stack is needed. Then find which package causes the divergence (unsloth, PEFT or torch), by changing one at a time against this baseline.
+
+---
+
+## D12 — v6 synthetic data: realistic distributions, and three generator bugs fixed (2026-10-02)
+
+**Bugs found in the v4/v5 generator (`dataset_gen/`).**
+
+1. **Every divided bin without counts was silently dropped.** `validator.py` required both `divisions_x` and `divisions_y` on divided bins, so the ~40% the sampler generated without counts failed validation and were skipped with a warning lost in the progress output. v5's data has 288 divided examples, all with both counts, which explains its 0% on `divided_nocounts`. The hand data has 42 without counts, and the hand models score 64–73% there.
+2. **Labels claimed division counts the request never stated.** The prompt said counts should appear in "some requests", while "others may just say 'divided'", but every request was labeled with the counts. That teaches the model to invent counts.
+3. **Heights were unrealistic.** Uniform from 1–20 in 0.5 steps meant half the labels ended in .5 and most were taller than anyone asks for. v5 models add .5 (4-bit) or overshoot by about 2 (bf16).
+
+**Decision.**
+
+- **Heights:** 70% whole numbers 2–6; 10% 1 or 7–12; 12% halves (1.5–6.5); 8% 13–20 (`sample_height` in `sampler.py`).
+- **Footprints:** weighted toward small bins: 1–3 units make up 54%.
+- **Divided:** 35% no counts, 20% one axis only, 45% both axes. The validator allows all three.
+- **Prompts:** every request must state exactly the counts in its label. The rows-only case never uses "N deep", which reads as the bin's depth.
+- **mm phrasing:** mm heights are any whole mm that converts back to the label under the schema rule (`mm_for_height`), not only multiples of 7.
+- **Consistency filter (`text_matches` in `generate.py`):** drop any LLM request that doesn't state the label's width, depth and height (as digits, words or mm), its division counts (next to a division word), or exactly its optional features. Drop counts are printed per reason.
+
+**Not tuned on eval_v1.** The distributions come from what's realistic for Gridfinity bins, not from eval_v1's rows; the eval set stays a held-out test.

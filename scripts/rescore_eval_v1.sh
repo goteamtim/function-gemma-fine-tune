@@ -31,6 +31,11 @@ MODELS=(
   "hand_bf16|output/hand_bf16|placeholder"
   "v5data_4bit_rerun|output/v5data_4bit_rerun|canonical"
   "v5data_bf16|output/v5data_bf16|canonical"
+  # Capacity sweep on the hand data, bf16 (hand_bf16 above is r=16)
+  "hand_bf16_r8|output/hand_bf16_r8|placeholder"
+  "hand_bf16_r64|output/hand_bf16_r64|placeholder"
+  "hand_full_lr1e-5|output/hand_full_lr1e-5|placeholder"
+  "hand_full_lr5e-5|output/hand_full_lr5e-5|placeholder"
 )
 
 for entry in "${MODELS[@]}"; do
