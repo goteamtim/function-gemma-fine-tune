@@ -104,10 +104,11 @@ def main() -> None:
     rng = random.Random(args.seed)
     rng.shuffle(examples)
 
-    n_val = max(1, round(len(examples) * args.val_split))
+    n_val = round(len(examples) * args.val_split)  # 0 is allowed: train on everything
     val_examples = examples[:n_val]
     train_examples = examples[n_val:]
 
+    output_dir.mkdir(parents=True, exist_ok=True)
     train_path = output_dir / "train.jsonl"
     val_path = output_dir / "val.jsonl"
 

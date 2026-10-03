@@ -36,6 +36,10 @@ MODELS=(
   "hand_bf16_r64|output/hand_bf16_r64|placeholder"
   "hand_full_lr1e-5|output/hand_full_lr1e-5|placeholder"
   "hand_full_lr5e-5|output/hand_full_lr5e-5|placeholder"
+  # v6 (D12, D13): full fine-tune lr 5e-5, canonical prompt via prepare_dataset.py
+  "v6_hand|output/v6_hand|canonical"
+  "v6_synth|output/v6_synth|canonical"
+  "v6_mixed|output/v6_mixed|canonical"
 )
 
 for entry in "${MODELS[@]}"; do
