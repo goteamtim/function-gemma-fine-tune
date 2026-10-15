@@ -1,190 +1,139 @@
-# gridfinity-ft
+# function-gemma-fine-tune
 
-Fine-tuning FunctionGemma ( https://huggingface.co/google/functiongemma-270m-it ) for Gridfinity bin generation via tool calling.
+Fine-tuning [FunctionGemma 270M](https://huggingface.co/google/functiongemma-270m-it) to turn natural-language requests ("2x3 bin, 4 tall, scooped") into `generate_gridfinity_bin` tool calls, and to refuse requests that aren't bin requests or are missing required parameters.
+
+## Results
+
+Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples, bf16). Full tables are in `results/eval_v1/bf16/summary.md`.
+
+| model | same bin | 95% CI | height acc |
+|---|---|---|---|
+| base (untuned) | 12.0% | 8%–17% | 34% |
+| v6_mixed (best) | 81.5% | 76%–86% | 96% |
+
+"Same bin" means the call renders the same bin as the expected one. The run history and the reasoning behind each choice are in `docs/wiki/`.
+
+## Layout
+
+```
+schema/gridfinity_tool.py   tool schema + SYSTEM_PROMPT, the single source of truth
+data/eval/                  frozen benchmark (eval_v1.jsonl); see data/eval/README.md
+data/                       hand-written examples, synthetic sets, train/val splits
+dataset_gen/                synthetic data generator (sampler, LLM prompts, validator)
+scripts/
+  prepare_dataset.py        inject SYSTEM_PROMPT, split train/val
+  finetune.py               training (LoRA / full fine-tune via Unsloth)
+  inference.py              interactive inference and eval scoring
+  validate.py               render a tool call with OpenSCAD to check it makes a bin
+  rescore_eval_v1.sh        score every checkpoint on the frozen eval
+  summarize_results.py      results JSON -> markdown tables
+results/eval_v1/            committed eval results
+docs/wiki/                  decisions, experiments, concepts, glossary
+tests/                      pytest suite
+```
+
+Gitignored, local only: `output/` (checkpoints), `runs/` (logs), `tools/`, `gridfinity-rebuilt-openscad/`, `unsloth_compiled_cache/`, `.venv*`, `Fine Tuning Notes/`.
 
 ## Setup
 
-```bash
-pip install unsloth datasets trl transformers
-pip install torch --index-url https://download.pytorch.org/whl/cu121
-sudo apt install openscad   # for validation
+Two virtualenvs, both built with `uv`:
 
-export GRIDFINITY_REPO=/path/to/gridfinity-rebuilt-openscad
-```
-
-## Structure
-
-```
-gridfinity-ft/
-├── data/
-│   ├── examples.jsonl      # seed examples (edit/expand this)
-│   ├── train.jsonl         # generated after split
-│   └── val.jsonl           # held-out eval set
-├── schema/
-│   └── gridfinity_tool.py  # single source of truth for the tool schema
-├── scripts/
-│   ├── prepare_dataset.py  # clean seed data, inject system prompt, split train/val
-│   ├── finetune.py         # QLoRA training via Unsloth
-│   └── validate.py         # OpenSCAD CLI validation + dataset scoring
-└── output/                 # saved model checkpoints
-```
-
-## Preparing the Dataset
-
-Edit the `SYSTEM_PROMPT` constant at the top of `scripts/prepare_dataset.py`,
-then run:
+- `.venv` for inference, eval and tests.
+- `.venv-april` for **training**, pinned in `requirements-train.txt` (decision D11). Newer unsloth/PEFT/torch diverge on the same data.
 
 ```bash
-python scripts/prepare_dataset.py
+uv venv .venv && uv pip install --python .venv -r requirements.txt   # unpinned; install torch for your CUDA first
+uv venv .venv-april && uv pip install --python .venv-april -r requirements-train.txt
 ```
 
-This strips comments from `data/examples.jsonl`, injects the system prompt into
-every example that contains the placeholder string, and writes an 80/20 split to
-`data/train.jsonl` and `data/val.jsonl`.
+### Rendering dependencies
 
-To override defaults:
+`scripts/validate.py` renders bins with two external pieces, neither of which is tracked in this repo:
+
+1. **The gridfinity library**, v2.0.0, cloned into the repo root (or point `$GRIDFINITY_REPO` at it):
+   ```bash
+   git clone --branch 2.0.0 https://github.com/kennetek/gridfinity-rebuilt-openscad
+   ```
+2. **A recent OpenSCAD.** Put a snapshot AppImage from https://files.openscad.org/snapshots/ at `tools/OpenSCAD.AppImage` (or set `$OPENSCAD`). The system's OpenSCAD 2021.01 can't parse gridfinity-rebuilt v2.0.0, so `apt install openscad` isn't enough.
+
+## Usage
+
+Run from the repo root.
 
 ```bash
-python scripts/prepare_dataset.py data/examples.jsonl data/ --val_split 0.1 --seed 7
+# Try a prompt
+.venv/bin/python scripts/inference.py --model output/<checkpoint> --prompt "2x3 bin, 4 tall, scooped"
+
+# Score one model on the frozen eval
+.venv/bin/python scripts/inference.py --model output/<checkpoint> \
+  --eval data/eval/eval_v1.jsonl --system-prompt <canonical|placeholder> --precision <bf16|4bit>
+
+# Score every checkpoint, then summarize
+scripts/rescore_eval_v1.sh bf16
+.venv/bin/python scripts/summarize_results.py results/eval_v1/bf16
+
+# Render a tool call, or a whole dataset
+.venv/bin/python scripts/validate.py --args '{"width":2,"depth":1,"height":3,"style":"scoop"}'
+.venv/bin/python scripts/validate.py --dataset data/val.jsonl
+
+# Tests
+.venv/bin/python -m pytest tests/
 ```
 
-## Training
+Score each model with the `--system-prompt` and `--precision` it was trained with (decision D3); otherwise the numbers aren't comparable.
+
+### Training
+
+Use the training venv, and unload Ollama models first (`ollama ps`, then `ollama stop <model>`). Ollama holds a model on the GPU for 5 minutes after use, and a full fine-tune ran out of memory next to llama3.1:8b.
 
 ```bash
-python scripts/finetune.py \
-  --data data/train.jsonl \
-  --val_data data/val.jsonl \
-  --output output/gridfinity-finetune-v1 \
-  --epochs 3 \
-  --lora_rank 16
+.venv/bin/python scripts/prepare_dataset.py data/examples.jsonl data/   # writes train.jsonl / val.jsonl
+
+.venv-april/bin/python scripts/finetune.py \
+  --data data/train.jsonl --val_data data/val.jsonl \
+  --output output/<name> --epochs 6 --lora_rank 16
 ```
 
-## Validation
+`finetune.py --help` lists the rest (`--precision bf16|4bit`, `--full` for a full fine-tune, `--lr`, ...). Never pick checkpoints using the eval set (D10).
 
-```bash
-# Score an entire dataset
-python scripts/validate.py --dataset data/val.jsonl
+## Data format
 
-# Validate a single tool call inline
-python scripts/validate.py --args '{"width":2,"depth":1,"height":3,"style":"scoop"}'
-```
+Raw data is JSONL, one `messages` array per line. Three shapes:
 
----
+- **Tool call:** assistant message with `tool_calls` for `generate_gridfinity_bin`.
+- **Rejection:** assistant plain-text reply when required parameters are missing ("make me a bin").
+- **Out of scope:** assistant plain-text reply for a non-bin request ("what time is it").
 
-## Writing Training Examples
-
-All examples live in `data/examples.jsonl` — one JSON object per line.
-
-### Format
-
-Every example is a `messages` array with three possible shapes:
-
-**1. Happy path — tool call produced**
 ```json
-{
-  "messages": [
-    {"role": "system", "content": "You are a Gridfinity bin generator..."},
-    {"role": "user",   "content": "2x3 bin, 4 tall, scooped"},
-    {"role": "assistant", "content": null, "tool_calls": [{
-      "type": "function",
-      "function": {
-        "name": "generate_gridfinity_bin",
-        "arguments": {"width": 2, "depth": 3, "height": 4, "style": "scoop"}
-      }
-    }]}
-  ]
-}
+{"messages": [
+  {"role": "system", "content": "system_prompt"},
+  {"role": "user", "content": "2x3 bin, 4 tall, scooped"},
+  {"role": "assistant", "content": null, "tool_calls": [{"type": "function", "function": {
+    "name": "generate_gridfinity_bin",
+    "arguments": {"width": 2, "depth": 3, "height": 4, "style": "scoop"}}}]}
+]}
 ```
 
-**2. Rejection — missing required params**
-```json
-{
-  "messages": [
-    {"role": "system", "content": "..."},
-    {"role": "user",   "content": "make me a bin"},
-    {"role": "assistant", "content": "I need width, depth, height, and style. Example: '2 wide, 1 deep, 3 units tall, scooped'."}
-  ]
-}
-```
+`prepare_dataset.py` replaces the `system_prompt` placeholder with `SYSTEM_PROMPT` from the schema file.
 
-**3. Out of scope — not a bin request**
-```json
-{
-  "messages": [
-    {"role": "system", "content": "..."},
-    {"role": "user",   "content": "what time is it"},
-    {"role": "assistant", "content": "I can only generate Gridfinity bins. Please describe the bin you'd like."}
-  ]
-}
-```
+## Tool parameters
 
----
+Defined in `schema/gridfinity_tool.py`; that file wins if this table drifts.
 
-## Parameter Reference
+| Param | Type | Required | Notes |
+|---|---|---|---|
+| width | int, 1–10 | yes | Grid units (1 unit = 42mm) |
+| depth | int, 1–10 | yes | Grid units |
+| height | number, 1–20 | yes | Height units (1 unit = 7mm), halves allowed. From mm: `round(mm / 7 * 2) / 2` |
+| style | string | yes | `solid`, `scoop` or `divided` |
+| divisions_x | int, 1–8 | no | Only used when style is `divided` |
+| divisions_y | int, 1–8 | no | Only used when style is `divided` |
+| magnet_holes | bool | no | |
+| screw_holes | bool | no | |
+| label_tab | bool | no | |
 
-| Param        | Type    | Required | Notes                                    |
-|--------------|---------|----------|------------------------------------------|
-| width        | int     | yes      | Grid units (1 unit = 42mm)               |
-| depth        | int     | yes      | Grid units                               |
-| height       | float   | yes      | Height units (1 unit = 7mm). 3–6 typical |
-| style        | string  | yes      | "solid", "scoop", or "divided"           |
-| divisions_x  | int     | no       | Only meaningful when style="divided"     |
-| divisions_y  | int     | no       | Only meaningful when style="divided"     |
-| magnet_holes | bool    | no       | For baseplate attachment                 |
-| screw_holes  | bool    | no       | For baseplate attachment                 |
-| label_tab    | bool    | no       | Front label                              |
+The labeling conventions (mm heights, divided with no counts, and so on) are in `data/eval/README.md` and `docs/wiki/decisions.md`.
 
----
+## Wiki
 
-## What to Write: Coverage Checklist
-
-Work through this when writing examples by hand. Aim for 3–5 examples per row.
-
-### Style coverage
-- [X] solid — various sizes
-- [X] scoop — various sizes
-- [X] divided — with explicit division counts
-- [X] divided — without division counts (model should default to 2x2 or similar)
-
-### Language variation (same output, different phrasing)
-- [X] "2 wide" / "two units wide" / "84mm wide" / "fits two 42mm slots"
-- [X] "3 tall" / "three height units" / "about 21mm tall" / "short"
-- [X] "scooped" / "with a scoop" / "easy grab" / "angled bottom"
-- [X] "divided" / "with compartments" / "split into sections"
-
-### Unit conversion (mm → grid units)
-- [X] Exact: 84mm → 2, 126mm → 3, 168mm → 4
-- [X] Round up: 90mm → 2 or 3 (document your rounding convention in schema)
-- [X] Approximate: "about 10cm wide" → 2
-
-### Optional params
-- [X] magnet_holes alone
-- [X] screw_holes alone
-- [X] label_tab alone
-- [X] all three together
-- [X] magnet + label combo
-
-### Rejections (no tool call)
-- [X] Completely off-topic request
-- [X] Missing all required params ("make me a bin")
-- [X] Missing just height ("2x3 solid bin")
-- [X] Missing just style ("2x3x4 bin")
-- [X] Impossible values ("50 units wide")
-
-### Edge cases
-- [X] 1x1xN (smallest footprint)
-- [X] Large bins (5x5+)
-- [X] Half-height units (height: 1.5, 2.5)
-- [X] divided with max divisions
-
----
-
-## Notes on the Model Card
-
-Before running training, check the FunctionGemma model card ( https://huggingface.co/google/functiongemma-270m-it ) for:
-- Exact special tokens for tool calls (`<tool_call>`, `[TOOL_CALL]`, etc.)
-- Whether `apply_chat_template` is supported (preferred)
-- Any specific prompt formatting requirements
-
-The formatter in `finetune.py` will use `apply_chat_template` automatically
-if the tokenizer supports it, otherwise falls back to manual Gemma IT format.
+`docs/wiki/` holds the decisions (D1–D13), every experiment with its numbers, and concept pages. Start at `docs/wiki/README.md`.
