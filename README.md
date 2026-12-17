@@ -18,7 +18,7 @@ Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples, bf16). F
 ```
 schema/gridfinity_tool.py   tool schema + SYSTEM_PROMPT, the single source of truth
 data/eval/                  frozen benchmark (eval_v1.jsonl); see data/eval/README.md
-data/                       hand-written examples, synthetic sets, train/val splits
+data/                       hand-written examples, synthetic sets, train/val splits; see data/README.md
 dataset_gen/                synthetic data generator (sampler, LLM prompts, validator)
 scripts/
   prepare_dataset.py        inject SYSTEM_PROMPT, split train/val
@@ -32,7 +32,7 @@ docs/wiki/                  decisions, experiments, concepts, glossary
 tests/                      pytest suite
 ```
 
-Gitignored, local only: `output/` (checkpoints), `runs/` (logs), `tools/`, `gridfinity-rebuilt-openscad/`, `unsloth_compiled_cache/`, `.venv*`, `Fine Tuning Notes/`.
+Gitignored, local only: `output/` (checkpoints), `runs/` (logs), `tools/`, `gridfinity-rebuilt-openscad/`, `unsloth_compiled_cache/`, `.venv*`.
 
 ## Setup
 
@@ -42,8 +42,8 @@ Two virtualenvs, both built with `uv`:
 - `.venv-april` for **training**, pinned in `requirements-train.txt` (decision D11). Newer unsloth/PEFT/torch diverge on the same data.
 
 ```bash
-uv venv .venv && uv pip install --python .venv -r requirements.txt   # unpinned; install torch for your CUDA first
-uv venv .venv-april && uv pip install --python .venv-april -r requirements-train.txt
+uv venv .venv --python 3.12 && uv pip install --python .venv -r requirements.txt   # unpinned; install torch for your CUDA first
+uv venv .venv-april --python 3.12 && uv pip install --python .venv-april -r requirements-train.txt
 ```
 
 ### Rendering dependencies

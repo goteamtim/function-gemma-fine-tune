@@ -5,6 +5,7 @@ Rendering checks for scripts/validate.py. Needs a recent OpenSCAD (tools/OpenSCA
 """
 
 import hashlib
+import shutil
 import sys
 from pathlib import Path
 
@@ -12,6 +13,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import validate  # noqa: E402
+
+pytestmark = pytest.mark.skipif(
+    shutil.which(validate.OPENSCAD) is None or not Path(validate.GRIDFINITY_REPO).is_dir(),
+    reason="needs a recent OpenSCAD and gridfinity-rebuilt-openscad (see README)",
+)
 
 BIN = {"width": 2, "depth": 1, "height": 4, "style": "solid"}
 

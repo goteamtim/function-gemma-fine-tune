@@ -3,19 +3,19 @@ Test the fine-tuned Gridfinity model.
 
 Usage:
     # Interactive mode - type prompts and see raw output + parsed tool call
-    python scripts/inference.py --model output/gridfinity-finetune-v1
+    python scripts/inference.py --model output/v6_mixed
 
     # Single prompt
-    python scripts/inference.py --model output/gridfinity-finetune-v1 --prompt "2x3 bin, 4 tall, scooped"
+    python scripts/inference.py --model output/v6_mixed --prompt "2x3 bin, 4 tall, scooped"
 
-    # Score held-out eval set and write results
-    python scripts/inference.py --model output/gridfinity-finetune-v1 --eval data/val.jsonl --out runs/run_001.json
+    # Score on the frozen eval set and write results
+    python scripts/inference.py --model output/v6_mixed --eval data/eval/eval_v1.jsonl --out results/eval_v1/bf16/v6_mixed.json
 
     # Score a checkpoint trained on raw data files (developer message was the literal placeholder)
     python scripts/inference.py --model output/synthetic_v2 --eval data/eval/eval_v1.jsonl --system-prompt placeholder
 
     # Eval with sampling (non-deterministic)
-    python scripts/inference.py --model output/gridfinity-finetune-v1 --eval data/val.jsonl --temperature 0.2
+    python scripts/inference.py --model output/v6_mixed --eval data/eval/eval_v1.jsonl --temperature 0.2
 """
 
 import argparse

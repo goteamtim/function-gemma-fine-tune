@@ -1,6 +1,6 @@
 # Experiments
 
-What each training run used and how it scored. The narrative of v1–v5 is in Tim's notes (`Fine Tuning Notes/`); this page holds the numbers.
+What each training run used and how it scored.
 
 ## Training runs (April 2026)
 

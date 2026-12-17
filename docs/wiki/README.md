@@ -2,7 +2,7 @@
 
 The project's memory: **why** things are the way they are, **what** each experiment showed, and **how** the underlying ML works, explained with this project's own code and numbers.
 
-Tim's notes (`Fine Tuning Notes/`) tell the story of v1–v5 as it happened. This wiki is the reference: decisions, measured results, and concepts.
+This wiki is the reference: decisions, measured results, and concepts.
 
 ## Pages
 
