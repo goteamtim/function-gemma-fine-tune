@@ -167,3 +167,20 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 **Note.** The capacity sweep contradicted the prediction made before it ran (that r = 64 would land within noise of r = 16). That's why it was run instead of assumed.
 
 **Revisit if** v6 data changes the picture, e.g. full fine-tuning overfits the larger mixed dataset. Then compare against r = 64.
+
+---
+
+## D14 — Next: distill gemma4:12b into the 270M model (2026-12-17)
+
+**Decision.** The next training data is labeled by gemma4:12b (the teacher) instead of by the sampler, and FunctionGemma 270M (the student) is fine-tuned on it. See [concepts/distillation.md](concepts/distillation.md).
+
+**Why.** The [baselines](experiments.md#off-the-shelf-baselines-llama318b-and-gemma412b-2026-12-17) showed gemma4:12b at 97.0% same-bin (94–99%) with no fine-tuning, against v6_mixed's 81.5% (76–86%). "Fine-tuned 270M gets 81.5%" no longer answers "why not just use gemma?". "How much of a 12B model's accuracy fits in 270M?" does. A teacher can also label requests the D12 consistency filter has to drop, such as negations (v6_mixed: 0/3 on that tag; gemma4: 3/3).
+
+**Rejected.**
+- *Ship v6 as is, framed as the cost tradeoff* (536 MB vs 4.9 GB for llama3.1:8b, at 81.5% vs 86.5%): honest, but a weaker story.
+- *Logit distillation*: needs the teacher's full token probabilities, which Ollama doesn't return, and a custom loss.
+- *llama3.1:8b as teacher*: 86.5%, and 12 invented calls on eval_v1 (gemma4: 0).
+
+**Constraints.** No eval_v1 prompt goes to the teacher (D10). Teacher answers are normalized to this project's label conventions before training (gemma4 writes defaults like `"magnet_holes": false` explicitly).
+
+**Revisit if** the distilled student doesn't beat v6_mixed. Then ship v6 with the cost-tradeoff framing.

@@ -14,8 +14,9 @@ This wiki is the reference: decisions, measured results, and concepts.
 | **Concepts** | |
 | [concepts/evaluation.md](concepts/evaluation.md) | Understand how a checkpoint is scored, and the traps that skewed the early numbers |
 | [concepts/quantization-and-lora.md](concepts/quantization-and-lora.md) | Understand 4-bit vs bf16, LoRA vs QLoRA, and why merging changed the results |
+| [concepts/distillation.md](concepts/distillation.md) | Understand how a small model learns from a large one, and how that differs from fine-tuning |
 
-**Learning path:** evaluation → quantization-and-lora. Each concept page ends with "Try it" exercises you can run in this repo.
+**Learning path:** evaluation → quantization-and-lora → distillation. Each concept page ends with "Try it" exercises you can run in this repo.
 
 ## Running things
 
