@@ -59,6 +59,7 @@ BASE_MODEL = "unsloth/functiongemma-270m-it"
 def load_model(model_path: str, precision: str = "bf16"):
     """
     bf16 — merge the LoRA adapter into the 16-bit base weights (how the model would ship).
+           Runs on the GPU if there is one, otherwise the CPU.
            A path without adapter_config.json is loaded as a full model, e.g. BASE_MODEL.
     4bit — unsloth 4-bit base + unmerged adapter, as used for runs/ before 2026-10.
     """
@@ -72,7 +73,8 @@ def load_model(model_path: str, precision: str = "bf16"):
             model = PeftModel.from_pretrained(base, model_path).merge_and_unload()
         else:
             model = AutoModelForCausalLM.from_pretrained(model_path, dtype=torch.bfloat16)
-        return model.to("cuda").eval(), tokenizer
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        return model.to(device).eval(), tokenizer
 
     from unsloth import FastLanguageModel
     model, tokenizer = FastLanguageModel.from_pretrained(

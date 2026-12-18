@@ -1,6 +1,32 @@
-# function-gemma-fine-tune
+# Gridfinity bins from plain English, with a 270M model
 
-Fine-tuning [FunctionGemma 270M](https://huggingface.co/google/functiongemma-270m-it) to turn natural-language requests ("2x3 bin, 4 tall, scooped") into `generate_gridfinity_bin` tool calls, and to refuse requests that aren't bin requests or are missing required parameters.
+A fine-tuned [FunctionGemma 270M](https://huggingface.co/google/functiongemma-270m-it) that turns requests for [Gridfinity](https://github.com/kennetek/gridfinity-rebuilt-openscad) storage bins into tool calls, and refuses the ones it shouldn't build. The call renders a printable bin with OpenSCAD.
+
+> "I need a 3x2 bin about 35mm tall for resistors, divided into 3 across and 2 deep, with a label tab"
+
+```
+generate_gridfinity_bin(width=3, depth=2, height=5, style="divided", divisions_x=3, divisions_y=2, label_tab=true)
+```
+
+![The bin rendered from the model's call: 3x2 grid units, 6 compartments, label tabs](docs/images/example_bin.png)
+
+*Actual model output for the request above (35 mm converts to 5 height units), rendered with `scripts/validate.py`.*
+
+- **12% → 87.5%** on a frozen, hand-reviewed 200-request benchmark, matching llama3.1:8b (86.5%) at a ninth of its size and faster. Runs on a CPU.
+- **Distilled from a 12B teacher.** gemma4:12b labeled 3,152 training requests; that beat hand-written and generated labels on the same requests by 6 points (81.5% → 87.5%, paired test p = 0.029).
+- **Measured, not assumed:** confidence intervals, off-the-shelf baselines, known failure modes, and a log of every decision and run ([docs/](docs/)).
+
+Model on Hugging Face: [goteamtim/functiongemma-270m-gridfinity](https://huggingface.co/goteamtim/functiongemma-270m-gridfinity)
+
+## Quickstart
+
+```bash
+git clone https://github.com/goteamtim/function-gemma-fine-tune && cd function-gemma-fine-tune
+uv venv .venv --python 3.12 && uv pip install --python .venv torch transformers
+.venv/bin/python scripts/inference.py --model goteamtim/functiongemma-270m-gridfinity --prompt "2x3 bin, 4 tall, scooped"
+```
+
+Leave out `--prompt` to type requests interactively. A GPU is used if there is one; on a CPU a request takes a few seconds. Rendering the bin needs OpenSCAD and the gridfinity library (see [Rendering dependencies](#rendering-dependencies)).
 
 ## Results
 
@@ -25,7 +51,6 @@ Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples). Fine-tu
 - **Known failure modes of distill_v1** (25 of 200 missed): it builds out-of-range bins instead of refusing (8, e.g. "15x3"), refuses some clear terse requests (7, e.g. "4X4 BIN 2 TALL SOLID"), invents a missing size (2, "a scoop bin, 5 tall" → 5x1), takes distractor numbers as sizes ("5 drawers" → width 5), and drops one-axis division counts.
 - **The teacher isn't perfect.** gemma4:12b agreed with 92% of the v6 labels (which are correct by construction); some of the rest were the v6 labels' own errors. Only 3,179 of the 5,320 candidate requests were labeled.
 - **`--max_seq_len 512` isn't the limit that applies.** Every training example is 618–708 tokens, and `finetune.py` passes the setting under trl's old name, so it isn't applied. Left as is to keep the pinned stack reproducing old runs (D11).
-- **Inference needs a CUDA GPU** (`load_model` in `scripts/inference.py`).
 
 ## Layout
 
@@ -155,3 +180,7 @@ The labeling conventions (mm heights, divided with no counts, and so on) are in 
 ## Decisions and experiments
 
 `docs/decisions.md` records each decision (D1–D15): what was chosen, why, what was rejected, and what would change it. `docs/experiments.md` has every training run with its data, settings and scores, including the ones that didn't work.
+
+## License
+
+Code: MIT (`LICENSE`). The model weights are a derivative of Gemma and are provided under and subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms).
