@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Fine-tuning FunctionGemma 270M to turn natural-language requests into `generate_gridfinity_bin` tool calls. Being prepared as a portfolio showcase: frozen eval, baselines, results table, write-up, demo.
+Fine-tuning FunctionGemma 270M to turn natural-language requests into `generate_gridfinity_bin` tool calls, with a frozen eval, baselines, and distillation from a larger model.
 
 ## Key files
 
