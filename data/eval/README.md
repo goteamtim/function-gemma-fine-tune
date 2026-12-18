@@ -1,16 +1,18 @@
 # Eval set v1
 
 `eval_v1.jsonl` is the frozen benchmark for this project. Every checkpoint, the base model and
-any frontier-model baseline are scored against it. Once it's reviewed, don't edit it — fix
-mistakes in a new `eval_v2.jsonl` and re-score everything, so results stay comparable.
+any frontier-model baseline are scored against it. All 130 new rows were reviewed by hand on 2026-12-18
+and no labeling errors were found (`eval_v1_review.md`). Don't edit it — fix mistakes in a new
+`eval_v2.jsonl` and re-score everything, so results stay comparable.
 
 - 200 examples: 172 tool calls, 28 rejections
-- 71 carried over from `data/golden_examples.jsonl` (v5), 129 new
+- 70 carried over from `data/golden_examples.jsonl` (v5), 130 new. The golden set's 75 rows lost 5:
+  the 4 prompts removed below, one of which was listed twice
 - No prompt appears verbatim in any file under `data/` used for training
 - Each line has a `meta` field (`id`, `source`, `tags`) used to slice results; the training
   and inference code ignore it
 
-`eval_v1_review.md` shows the same rows as a table for review.
+`eval_v1_review.md` is the review sheet for the 130 new rows, with each verdict.
 
 ## Changes from golden_examples.jsonl (v5)
 

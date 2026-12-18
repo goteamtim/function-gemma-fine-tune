@@ -18,7 +18,7 @@ Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples). Fine-tu
 
 ## Known limitations
 
-- **The benchmark is partly unreviewed.** 130 of the 200 eval rows were drafted with Claude and haven't had a full human review yet (`data/eval/eval_v1_review.md`). An independent model (gemma4:12b) agrees with 194 of the 200 labels, and its 6 disagreements are its own errors, but that isn't a substitute for review.
+- **The benchmark was AI-drafted, then reviewed by hand.** 130 of the 200 eval rows were drafted with Claude; all 130 were checked by hand against the labeling rules (`data/eval/eval_v1_review.md`) and no errors were found. One reviewer, though, and the set is narrow: short English requests for one tool.
 - **One eval set, one seed.** 200 rows put about ±5 points on each score. Every configuration was trained once (seed 42). distill_v1's gain over v6_mixed holds on a paired test (19 rows fixed vs 7 broken, McNemar p = 0.029), but from a single run each.
 - **Same-bin overstates division handling.** In 15 of the 23 `divided_counts` rows, the requested counts equal the default (one compartment per grid square), so a model that never writes counts still passes them. Strict pass rate catches this; eval_v2 should fix it.
 - **Latency isn't like-for-like.** The fine-tuned models run in bf16 through transformers; the baselines run 4-bit through Ollama (llama.cpp). All on one RTX 3060.

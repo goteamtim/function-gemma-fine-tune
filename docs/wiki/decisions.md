@@ -10,9 +10,11 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 
 **Why.** The golden set grew from 50 to 75 examples between v4 and v5, so old pass rates weren't comparable. At 50 examples, a score is only good to about ±14 points; at 200, about ±6.
 
-**How it was built.** The 75 golden examples, minus 4 found verbatim in training data, plus 129 new ones covering what the golden set lacked: mm heights, division counts, typos, distractor numbers, negations, and range edges. Labeling rules are in `data/eval/README.md`.
+**How it was built.** The 75 golden examples, minus 5 rows found verbatim in training data (4 prompts, one listed twice), plus 130 new ones covering what the golden set lacked: mm heights, division counts, typos, distractor numbers, negations, and range edges. Labeling rules are in `data/eval/README.md`.
 
-**Status.** The 129 new examples were drafted by Claude and still need Tim's review (`data/eval/eval_v1_review.md`).
+**Status.** The 130 new examples were drafted by Claude and still need Tim's review (`data/eval/eval_v1_review.md`).
+
+**Status update (2026-12-18).** Reviewed by Tim: all 130 new rows checked against the labeling rules in `data/eval/README.md`, all marked ok, no labeling errors. The review sheet sorted rows by how many of four models disagreed with the label, so likely errors were read first; the rows every model got wrong were real model failures (mostly out-of-range requests, see [D15](#d15--size-limits-are-realistic-not-technical-requests-outside-them-are-refused-2026-12-18)). The counts in this entry were corrected in this update: they originally said 129 new and 71 golden, but the 4 removed prompts were 5 rows, so the file has 130 and 70.
 
 **Rejected.** Continuing to grow `golden_examples.jsonl` in place, because every change invalidates all earlier numbers.
 
@@ -184,3 +186,30 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 **Constraints.** No eval_v1 prompt goes to the teacher (D10). Teacher answers are normalized to this project's label conventions before training (gemma4 writes defaults like `"magnet_holes": false` explicitly).
 
 **Revisit if** the distilled student doesn't beat v6_mixed. Then ship v6 with the cost-tradeoff framing.
+
+---
+
+## D15 — Size limits are realistic, not technical; requests outside them are refused (2026-12-18)
+
+Recorded retroactively: the limits have been in `schema/gridfinity_tool.py` since the first commit (2026-04-06), but the reasoning was never written down.
+
+**Decision.** The tool accepts:
+
+| Parameter | Range | Real size at the limits |
+| --- | --- | --- |
+| `width`, `depth` | 1–10 grid units | 41.5 mm to 419.5 mm footprint (`42 × n − 0.5`) |
+| `height` | 1–20 height units, halves allowed | 10.55 mm to 143.55 mm overall (`7 × units + 3.55`) |
+| `divisions_x`, `divisions_y` | 1–8 | |
+
+A request outside these is refused, not clamped to the nearest limit. The ranges are in the system prompt every model sees (`schema/gridfinity_tool.py:88`), and eval_v1 labels such requests as rejections (`data/eval/README.md`: "Any value out of range, including after mm conversion").
+
+**Why.** Gridfinity itself has no maximum: the library will happily generate a 1,000-unit-tall bin. The limits are about what anyone would actually print. A 10-unit side is already 419.5 mm, longer than most home printer beds (a common one is 256 mm, about 6 units), so a 12 x 2 request is almost certainly a typo or a misunderstanding, not a bin someone can print. Height starts at 1 because a height unit includes the 7 mm base ([glossary](glossary.md)), so there's no bin below it.
+
+**Rejected.**
+- *No limits beyond what renders*: the model would happily turn "100 units tall" into a bin about 700 mm tall.
+- *Clamping* (12 → 10): silently gives the user a different bin from the one they asked for.
+
+**Consequence.** Every model tested builds out-of-range bins anyway: on the six out-of-range rows (e195–e200), distill_v1, v6_mixed and llama3.1:8b refuse none and gemma4:12b refuses one. A runtime schema check would catch all of them, but the model should still learn to refuse; that's the distill_v2 target in [experiments](experiments.md#distillation-distill_v1-2026-12-18).
+
+**Revisit if** users need bins larger than a print bed, e.g. split prints. Then raise the limits in the schema and relabel the out-of-range rows in a new eval version.
+
