@@ -19,4 +19,4 @@ Raw files are one `messages` array per line (format in the top-level README). Fi
 | `synthetic_20260410_105407.jsonl` | 1,468 | Synthetic v5 source |
 | `train.jsonl`, `val.jsonl` | 1,174, 294 | The v5 split of the file above; also `prepare_dataset.py`'s default output path, so rerunning it overwrites them |
 
-Which checkpoint used which file is in `docs/wiki/experiments.md`.
+Which checkpoint used which file is in `docs/experiments.md`.

@@ -53,7 +53,7 @@ Same-bin follows the division rule in [D9](decisions.md); results were recompute
 **Findings**
 
 - **Hand-written data is the best so far.** hand_e6 in 4-bit (52.5%, 46–59%) is clearly above every other model in either precision, and its old 50% holds up on the frozen set.
-- **Every other checkpoint does better merged into bf16 than in 4-bit**, often by a lot (synthetic_v3: 14.0% → 29.5%). hand_e6 is the only exception. Why it differs isn't known yet (see [quantization-and-lora](concepts/quantization-and-lora.md#the-merge-mismatch)).
+- **Every other checkpoint does better merged into bf16 than in 4-bit**, often by a lot (synthetic_v3: 14.0% → 29.5%). hand_e6 is the only exception. Why it differs isn't known yet.
 - **The old April scores were 4-bit scores**, and they line up with the 4-bit column here (e.g. synthetic_v3: 10% then, 14.0% now). So the old v1 → v5 story was told in the precision where the synthetic models are weakest.
 - **v3–v5's data changes didn't beat hand_e6.** Their best scores (bf16: 29.5%, 27.5%, 28.5%) have overlapping intervals.
 - **Gaps in every model, either precision:** mm heights (0–7%), `mm_rounding` (0%), division counts (0–13%).
@@ -186,7 +186,7 @@ Reject is the same-bin rate on the 28 `reject` rows. Full tables: `results/eval_
 
 ## Distillation: distill_v1 (2026-12-18)
 
-The [D14](decisions.md) run: gemma4:12b labels requests, the 270M student trains on its answers. Concept: [distillation](concepts/distillation.md).
+The [D14](decisions.md) run: gemma4:12b labels requests, the 270M student trains on its answers.
 
 **Labeling** (`dataset_gen/distill.py label`). 5,320 candidate requests: the user messages of every data file except eval_v1 and `golden_examples.jsonl` (70 of its rows are in eval_v1), deduplicated, plus 300 negated v6 requests ("…, no magnets"). Queued most useful first: hand → v6 → negations → v3 → v5 → v2 → v1. Stopped after 3,179 (all of hand, v6 and the negations, then part of v3), about 10 hours with reasoning on: median 8.5 s, mean 13.6 s per request.
 

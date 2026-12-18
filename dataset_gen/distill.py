@@ -1,6 +1,6 @@
 """
 Distillation (D14): have a teacher model label requests, then turn its answers into training data
-for the 270M student. See docs/wiki/concepts/distillation.md.
+for the 270M student. See D14 in docs/decisions.md.
 
 Two steps:
 

@@ -65,7 +65,7 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 
 **Decision.** For checkpoints trained with QLoRA, the "as trained" score is 4-bit inference (`--precision 4bit`). bf16-merged scores are also reported.
 
-**Why.** The adapters were trained against the 4-bit base. Merging into bf16 changes the model: hand_e6 goes from 52.5% to 36.0% and synthetic_v5 from 23.0% to 28.5% (same-bin, D9 rule) (see [quantization-and-lora](concepts/quantization-and-lora.md#the-merge-mismatch)).
+**Why.** The adapters were trained against the 4-bit base. Merging into bf16 changes the model: hand_e6 goes from 52.5% to 36.0% and synthetic_v5 from 23.0% to 28.5% (same-bin, D9 rule).
 
 **Note.** `inference.py` defaults to `--precision bf16`, because that's how v6 onward will be trained and shipped (D7).
 
@@ -174,7 +174,7 @@ Newest last. Each entry: what we decided, why, what we rejected, and what would 
 
 ## D14 — Next: distill gemma4:12b into the 270M model (2026-12-17)
 
-**Decision.** The next training data is labeled by gemma4:12b (the teacher) instead of by the sampler, and FunctionGemma 270M (the student) is fine-tuned on it. See [concepts/distillation.md](concepts/distillation.md).
+**Decision.** The next training data is labeled by gemma4:12b (the teacher) instead of by the sampler, and FunctionGemma 270M (the student) is fine-tuned on it.
 
 **Why.** The [baselines](experiments.md#off-the-shelf-baselines-llama318b-and-gemma412b-2026-12-17) showed gemma4:12b at 97.0% same-bin (94–99%) with no fine-tuning, against v6_mixed's 81.5% (76–86%). "Fine-tuned 270M gets 81.5%" no longer answers "why not just use gemma?". "How much of a 12B model's accuracy fits in 270M?" does. A teacher can also label requests the D12 consistency filter has to drop, such as negations (v6_mixed: 0/3 on that tag; gemma4: 3/3).
 
@@ -203,7 +203,7 @@ Recorded retroactively: the limits have been in `schema/gridfinity_tool.py` sinc
 
 A request outside these is refused, not clamped to the nearest limit. The ranges are in the system prompt every model sees (`schema/gridfinity_tool.py:88`), and eval_v1 labels such requests as rejections (`data/eval/README.md`: "Any value out of range, including after mm conversion").
 
-**Why.** Gridfinity itself has no maximum: the library will happily generate a 1,000-unit-tall bin. The limits are about what anyone would actually print. A 10-unit side is already 419.5 mm, longer than most home printer beds (a common one is 256 mm, about 6 units), so a 12 x 2 request is almost certainly a typo or a misunderstanding, not a bin someone can print. Height starts at 1 because a height unit includes the 7 mm base ([glossary](glossary.md)), so there's no bin below it.
+**Why.** Gridfinity itself has no maximum: the library will happily generate a 1,000-unit-tall bin. The limits are about what anyone would actually print. A 10-unit side is already 419.5 mm, longer than most home printer beds (a common one is 256 mm, about 6 units), so a 12 x 2 request is almost certainly a typo or a misunderstanding, not a bin someone can print. Height starts at 1 because a height unit includes the 7 mm base, so there's no bin below it.
 
 **Rejected.**
 - *No limits beyond what renders*: the model would happily turn "100 units tall" into a bin about 700 mm tall.

@@ -14,7 +14,7 @@ Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples). Fine-tu
 | llama3.1:8b, no fine-tune (Ollama, Q4) | 4.9 GB | 86.5% | 81%–91% | 99% | 1,184 ms |
 | gemma4:12b, no fine-tune (Ollama, Q4) | 7.6 GB | 97.0% | 94%–99% | 100% | 9,720 ms |
 
-"Same bin" means the call renders the same bin as the expected one. Latency is per request on an RTX 3060. Baselines: `scripts/baseline_ollama.py`, results in `results/eval_v1/ollama/`. The run history and the reasoning behind each choice are in `docs/wiki/`.
+"Same bin" means the call renders the same bin as the expected one. Latency is per request on an RTX 3060. Baselines: `scripts/baseline_ollama.py`, results in `results/eval_v1/ollama/`. Every run is in `docs/experiments.md`, and the reasoning behind each choice in `docs/decisions.md`.
 
 ## Known limitations
 
@@ -42,7 +42,7 @@ scripts/
   rescore_eval_v1.sh        score every checkpoint on the frozen eval
   summarize_results.py      results JSON -> markdown tables
 results/eval_v1/            committed eval results
-docs/wiki/                  decisions, experiments, concepts, glossary
+docs/                       decisions.md (D1–D15) and experiments.md (every run and its numbers)
 tests/                      pytest suite
 ```
 
@@ -150,8 +150,8 @@ Defined in `schema/gridfinity_tool.py`; that file wins if this table drifts.
 | screw_holes | bool | no | |
 | label_tab | bool | no | |
 
-The labeling conventions (mm heights, divided with no counts, and so on) are in `data/eval/README.md` and `docs/wiki/decisions.md`.
+The labeling conventions (mm heights, divided with no counts, and so on) are in `data/eval/README.md` and `docs/decisions.md`.
 
-## Wiki
+## Decisions and experiments
 
-`docs/wiki/` holds the decisions (D1–D14), every experiment with its numbers, and concept pages. Start at `docs/wiki/README.md`.
+`docs/decisions.md` records each decision (D1–D15): what was chosen, why, what was rejected, and what would change it. `docs/experiments.md` has every training run with its data, settings and scores, including the ones that didn't work.

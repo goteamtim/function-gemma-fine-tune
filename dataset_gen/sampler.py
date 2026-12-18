@@ -4,7 +4,7 @@ STYLES = ["solid", "scoop", "divided"]
 
 # Real requests are mostly small bins, 2-6 units tall, in whole units. v5 sampled height
 # uniformly from 1-20 in 0.5 steps, so half its labels ended in .5 and the model learned
-# to add .5 or overshoot (docs/wiki/decisions.md, D12).
+# to add .5 or overshoot (docs/decisions.md, D12).
 _FOOTPRINT_WEIGHTS = [14, 22, 18, 14, 10, 8, 5, 4, 3, 2]  # grid units 1..10
 
 
