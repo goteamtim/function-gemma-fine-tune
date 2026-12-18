@@ -29,7 +29,7 @@ from pathlib import Path
 # Single source of truth for the tool schema
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from schema.gridfinity_tool import (  # noqa: E402
-    GRIDFINITY_TOOL, REQUIRED_PARAMS, OPTIONAL_PARAMS, SYSTEM_PROMPT, effective_divisions,
+    GRIDFINITY_TOOL, REQUIRED_PARAMS, SYSTEM_PROMPT, effective_divisions,
 )
 
 # A model should be scored with the developer message it was trained on.
@@ -480,7 +480,7 @@ def eval_mode(
     print(f"Breakdown:  {summary['breakdown']}")
     print(f"Latency:    {mean_latency_ms:.0f}ms avg  /  {total_time:.1f}s total")
     if param_accuracy:
-        print(f"\nPer-param accuracy:")
+        print("\nPer-param accuracy:")
         print(f"  {'param':<15} {'correct':>7} {'total':>7} {'accuracy':>9}")
         print(f"  {'-' * 42}")
         for param, v in param_accuracy.items():

@@ -206,7 +206,7 @@ def main():
     warmup_steps = max(1, round(total_steps * 0.05))
 
     print(f"\n{'═' * 50}")
-    print(f"  Training config")
+    print("  Training config")
     print(f"{'═' * 50}")
     print(f"  model        {args.model}")
     print(f"  data         {args.data} ({len(train_dataset)} examples)")
@@ -216,7 +216,7 @@ def main():
     print(f"  epochs       {args.epochs}")
     print(f"  lr           {args.lr}")
     if args.full:
-        print(f"  full         all weights")
+        print("  full         all weights")
     else:
         print(f"  lora_rank    {args.lora_rank}  alpha={args.lora_alpha}")
     print(f"  trainable    {trainable:,} params")
@@ -264,7 +264,7 @@ def main():
         round(loss_logger.loss_log[-1]["loss"], 6) if loss_logger.loss_log else None
     )
     print(f"\n{'═' * 50}")
-    print(f"  Training complete")
+    print("  Training complete")
     print(f"{'═' * 50}")
     print(f"  final train loss  {final_train_loss}")
     if loss_logger.eval_loss is not None:

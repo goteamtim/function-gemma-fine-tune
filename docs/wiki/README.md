@@ -24,7 +24,7 @@ All commands run from the repo root with the project venv (`.venv`, built with `
 
 | Command | What it does |
 | --- | --- |
-| `.venv/bin/python scripts/inference.py --model output/synthetic_v5` | Interactive: type a request, see the raw output and parsed tool call |
+| `.venv/bin/python scripts/inference.py --model output/distill_v1` | Interactive: type a request, see the raw output and parsed tool call |
 | `.venv/bin/python scripts/inference.py --model <path> --eval data/eval/eval_v1.jsonl --system-prompt <canonical\|placeholder> --precision <bf16\|4bit>` | Score one model on the frozen eval set |
 | `scripts/rescore_eval_v1.sh <bf16\|4bit> [names…]` | Score every checkpoint (or the named ones) with the right prompt for each |
 | `.venv/bin/python scripts/summarize_results.py results/eval_v1/bf16` | Markdown table: overall, per tag, and breakdown |

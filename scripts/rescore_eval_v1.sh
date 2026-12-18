@@ -41,6 +41,8 @@ MODELS=(
   "v6_synth|output/v6_synth|canonical"
   "v6_mixed|output/v6_mixed|canonical"
   "v6_mixed_r64|output/v6_mixed_r64|canonical"
+  # D14: trained on gemma4:12b answers (dataset_gen/distill.py)
+  "distill_v1|output/distill_v1|canonical"
 )
 
 for entry in "${MODELS[@]}"; do

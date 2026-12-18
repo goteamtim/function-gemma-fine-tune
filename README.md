@@ -16,6 +16,17 @@ Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples). Fine-tu
 
 "Same bin" means the call renders the same bin as the expected one. Latency is per request on an RTX 3060. Baselines: `scripts/baseline_ollama.py`, results in `results/eval_v1/ollama/`. The run history and the reasoning behind each choice are in `docs/wiki/`.
 
+## Known limitations
+
+- **The benchmark is partly unreviewed.** 130 of the 200 eval rows were drafted with Claude and haven't had a full human review yet (`data/eval/eval_v1_review.md`). An independent model (gemma4:12b) agrees with 194 of the 200 labels, and its 6 disagreements are its own errors, but that isn't a substitute for review.
+- **One eval set, one seed.** 200 rows put about ±5 points on each score. Every configuration was trained once (seed 42). distill_v1's gain over v6_mixed holds on a paired test (19 rows fixed vs 7 broken, McNemar p = 0.029), but from a single run each.
+- **Same-bin overstates division handling.** In 15 of the 23 `divided_counts` rows, the requested counts equal the default (one compartment per grid square), so a model that never writes counts still passes them. Strict pass rate catches this; eval_v2 should fix it.
+- **Latency isn't like-for-like.** The fine-tuned models run in bf16 through transformers; the baselines run 4-bit through Ollama (llama.cpp). All on one RTX 3060.
+- **Known failure modes of distill_v1** (25 of 200 missed): it builds out-of-range bins instead of refusing (8, e.g. "15x3"), refuses some clear terse requests (7, e.g. "4X4 BIN 2 TALL SOLID"), invents a missing size (2, "a scoop bin, 5 tall" → 5x1), takes distractor numbers as sizes ("5 drawers" → width 5), and drops one-axis division counts.
+- **The teacher isn't perfect.** gemma4:12b agreed with 92% of the v6 labels (which are correct by construction); some of the rest were the v6 labels' own errors. Only 3,179 of the 5,320 candidate requests were labeled.
+- **`--max_seq_len 512` isn't the limit that applies.** Every training example is 618–708 tokens, and `finetune.py` passes the setting under trl's old name, so it isn't applied. Left as is to keep the pinned stack reproducing old runs (D11).
+- **Inference needs a CUDA GPU** (`load_model` in `scripts/inference.py`).
+
 ## Layout
 
 ```
@@ -89,12 +100,16 @@ Score each model with the `--system-prompt` and `--precision` it was trained wit
 
 Use the training venv, and unload Ollama models first (`ollama ps`, then `ollama stop <model>`). Ollama holds a model on the GPU for 5 minutes after use, and a full fine-tune ran out of memory next to llama3.1:8b.
 
+The best model, distill_v1: label requests with the teacher, turn its answers into training data, then train every weight.
+
 ```bash
-.venv/bin/python scripts/prepare_dataset.py data/examples.jsonl data/   # writes train.jsonl / val.jsonl
+.venv/bin/python dataset_gen/distill.py label     # resumable; ~10 GPU hours for 3,179 requests
+.venv/bin/python dataset_gen/distill.py build     # -> data/distill/distilled.jsonl
+.venv/bin/python scripts/prepare_dataset.py data/distill/distilled.jsonl data/distill/train --val_split 0
 
 .venv-april/bin/python scripts/finetune.py \
-  --data data/train.jsonl --val_data data/val.jsonl \
-  --output output/<name> --epochs 6 --lora_rank 16
+  --data data/distill/train/train.jsonl --output output/distill_v1 \
+  --full --lr 5e-5 --epochs 6 --precision bf16 --seed 42
 ```
 
 `finetune.py --help` lists the rest (`--precision bf16|4bit`, `--full` for a full fine-tune, `--lr`, ...). Never pick checkpoints using the eval set (D10).
@@ -109,7 +124,7 @@ Raw data is JSONL, one `messages` array per line. Three shapes:
 
 ```json
 {"messages": [
-  {"role": "system", "content": "system_prompt"},
+  {"role": "developer", "content": "system_prompt"},
   {"role": "user", "content": "2x3 bin, 4 tall, scooped"},
   {"role": "assistant", "content": null, "tool_calls": [{"type": "function", "function": {
     "name": "generate_gridfinity_bin",
@@ -139,4 +154,4 @@ The labeling conventions (mm heights, divided with no counts, and so on) are in 
 
 ## Wiki
 
-`docs/wiki/` holds the decisions (D1–D13), every experiment with its numbers, and concept pages. Start at `docs/wiki/README.md`.
+`docs/wiki/` holds the decisions (D1–D14), every experiment with its numbers, and concept pages. Start at `docs/wiki/README.md`.
