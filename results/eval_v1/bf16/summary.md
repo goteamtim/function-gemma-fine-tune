@@ -3,6 +3,7 @@
 | model | prompt | strict pass | same bin | 95% CI (same bin) | height acc | latency |
 |---|---|---|---|---|---|---|
 | base | canonical | 11.5% | 12.0% | 8%–17% | 34% | 808 ms |
+| distill_v1 | canonical | 84.5% | 87.5% | 82%–91% | 99% | 753 ms |
 | hand_bf16 | placeholder | 47.0% | 50.0% | 43%–57% | 69% | 778 ms |
 | hand_bf16_r64 | placeholder | 57.5% | 60.0% | 53%–67% | 80% | 786 ms |
 | hand_bf16_r8 | placeholder | 34.5% | 38.0% | 32%–45% | 62% | 744 ms |
@@ -27,6 +28,7 @@
 | model | reject | mm | mm_rounding | half_height | divided_counts | divided_nocounts | optional | negation | distractor | casual | words | natural |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | base | 71% | 3% | 0% | 0% | 4% | 3% | 0% | 0% | 12% | 0% | 0% | 0% |
+| distill_v1 | 64% | 83% | 86% | 90% | 91% | 100% | 100% | 100% | 62% | 75% | 100% | 100% |
 | hand_bf16 | 43% | 3% | 0% | 40% | 26% | 64% | 68% | 67% | 25% | 50% | 33% | 46% |
 | hand_bf16_r64 | 50% | 3% | 0% | 50% | 57% | 79% | 71% | 33% | 50% | 100% | 33% | 69% |
 | hand_bf16_r8 | 46% | 3% | 0% | 30% | 30% | 39% | 26% | 33% | 25% | 38% | 17% | 38% |
@@ -53,6 +55,7 @@ _n per tag: reject 28, mm 29, mm_rounding 7, half_height 10, divided_counts 23, 
 | model | exact | required_match | wrong_args | missed_tool_call | correct_rejection | false_positive |
 |---|---|---|---|---|---|---|
 | base | 3 | 1 | 121 | 47 | 20 | 8 |
+| distill_v1 | 151 | 8 | 6 | 7 | 18 | 10 |
 | hand_bf16 | 82 | 22 | 68 | 0 | 12 | 16 |
 | hand_bf16_r64 | 101 | 17 | 52 | 2 | 14 | 14 |
 | hand_bf16_r8 | 56 | 20 | 96 | 0 | 13 | 15 |

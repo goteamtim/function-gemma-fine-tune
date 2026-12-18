@@ -24,7 +24,8 @@ from inference import coerce_types, eval_mode  # noqa: E402
 OLLAMA_CHAT = "http://localhost:11434/api/chat"
 
 
-def chat(model: str, user_msg: str) -> dict:
+def chat(model: str, user_msg: str, think: bool | None = None) -> dict:
+    """think=None leaves the model's default (gemma4: reasoning on)."""
     body = {
         "model": model,
         "stream": False,
@@ -32,6 +33,8 @@ def chat(model: str, user_msg: str) -> dict:
         "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_msg}],
         "tools": [{"type": "function", "function": GRIDFINITY_TOOL}],
     }
+    if think is not None:
+        body["think"] = think
     req = urllib.request.Request(OLLAMA_CHAT, json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as resp:
         return json.load(resp)["message"]

@@ -5,7 +5,10 @@ Raw files are one `messages` array per line (format in the top-level README). Fi
 | File | Rows | What it is |
 |---|---|---|
 | `eval/eval_v1.jsonl` | 200 | **Frozen benchmark.** Never train on it or edit it; see `eval/README.md` |
-| `v6/mixed/train.jsonl` | 1,631 | **Training data for the best model (v6_mixed):** hand + synthetic v6 |
+| `distill/train/train.jsonl` | 3,152 | **Training data for distill_v1:** `distilled.jsonl` with `SYSTEM_PROMPT` injected |
+| `distill/distilled.jsonl` | 3,152 | Teacher answers turned into training rows (`dataset_gen/distill.py build`) |
+| `distill/teacher_raw.jsonl` | 3,179 | Raw gemma4:12b answers, reasoning included (`distill.py label`); ~10 GPU hours, keep it |
+| `v6/mixed/train.jsonl` | 1,631 | Training data for v6_mixed: hand + synthetic v6 |
 | `v6/hand/train.jsonl` | 244 | Hand-written examples only (v6_hand) |
 | `v6/synth/train.jsonl` | 1,387 | Synthetic v6 only (v6_synth) |
 | `v6/*/val.jsonl` | 0 | Empty: v6 trains with `--val_split 0` and keeps the final epoch (D10) |

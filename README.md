@@ -9,7 +9,8 @@ Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples). Fine-tu
 | model | weights | same bin | 95% CI | height acc | latency |
 |---|---|---|---|---|---|
 | FunctionGemma 270M, untuned | 536 MB | 12.0% | 8%–17% | 34% | 808 ms |
-| v6_mixed (best fine-tune) | 536 MB | 81.5% | 76%–86% | 96% | 792 ms |
+| v6_mixed (hand + synthetic labels) | 536 MB | 81.5% | 76%–86% | 96% | 792 ms |
+| **distill_v1 (distilled from gemma4:12b)** | **536 MB** | **87.5%** | **82%–91%** | **99%** | **753 ms** |
 | llama3.1:8b, no fine-tune (Ollama, Q4) | 4.9 GB | 86.5% | 81%–91% | 99% | 1,184 ms |
 | gemma4:12b, no fine-tune (Ollama, Q4) | 7.6 GB | 97.0% | 94%–99% | 100% | 9,720 ms |
 
@@ -21,7 +22,7 @@ Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples). Fine-tu
 schema/gridfinity_tool.py   tool schema + SYSTEM_PROMPT, the single source of truth
 data/eval/                  frozen benchmark (eval_v1.jsonl); see data/eval/README.md
 data/                       hand-written examples, synthetic sets, train/val splits; see data/README.md
-dataset_gen/                synthetic data generator (sampler, LLM prompts, validator)
+dataset_gen/                synthetic data generator (sampler, LLM prompts, validator); distill.py labels requests with a teacher model
 scripts/
   prepare_dataset.py        inject SYSTEM_PROMPT, split train/val
   finetune.py               training (LoRA / full fine-tune via Unsloth)

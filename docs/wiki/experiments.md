@@ -184,6 +184,64 @@ Reject is the same-bin rate on the 28 `reject` rows. Full tables: `results/eval_
 .venv/bin/python scripts/summarize_results.py results/eval_v1/ollama > results/eval_v1/ollama/summary.md
 ```
 
+## Distillation: distill_v1 (2026-12-18)
+
+The [D14](decisions.md) run: gemma4:12b labels requests, the 270M student trains on its answers. Concept: [distillation](concepts/distillation.md).
+
+**Labeling** (`dataset_gen/distill.py label`). 5,320 candidate requests: the user messages of every data file except eval_v1 and `golden_examples.jsonl` (70 of its rows are in eval_v1), deduplicated, plus 300 negated v6 requests ("…, no magnets"). Queued most useful first: hand → v6 → negations → v3 → v5 → v2 → v1. Stopped after 3,179 (all of hand, v6 and the negations, then part of v3), about 10 hours with reasoning on: median 8.5 s, mean 13.6 s per request.
+
+**Reasoning on vs off** (15 requests, before the run). Off is 4× faster (2.4 s vs 10.4 s), but the answers differed on 2 of 15 and reasoning-on was right both times: "…, skip the magnets" → `magnet_holes: true` with it off, and 29 mm → 8.5 instead of 4. Run with reasoning on.
+
+**Teacher quality** (first 3,146 labels, after the same normalization as `build`):
+
+| Check | Agreement |
+| --- | --- |
+| v6 labels (right by construction) | 92.0% (1,071 / 1,164) |
+| Hand labels | 86.8% (211 / 243) |
+| Negations (no unwanted feature) | 96% (289 / 300) |
+
+Many disagreements are the reference's fault, not the teacher's. The hand labels guess values for vague requests ("pretty short" → 3) where eval_v1's rules say refuse, and 4 of 443 v6 size labels are swapped (one batch where llama wrote "3x2" for a 2 × 3 label; the consistency filter checks that both numbers appear, not their order). Real teacher mistakes: "100 units tall" → 14.5 (read as mm), a missed screw hole, "tall enough for markers" → 20.
+
+**Data** (`distill.py build`, then `prepare_dataset.py --val_split 0`). 3,152 examples: 3,007 tool calls, 140 teacher refusals, 5 out-of-range calls turned into refusals, 27 empty replies skipped. Defaults are normalized (`false` flags dropped) and refusals use one short fixed text. The student's training requests include all of v6_mixed's, so the comparison is mostly about the labels.
+
+**Training.** v6_mixed's recipe exactly: full fine-tune, bf16, lr 5e-5, 6 epochs, batch 4 × 4, seed 42, final epoch. 2,490 s (2× the data), final loss 0.0386 (v6_mixed: 0.0385).
+
+| Model | Same-bin (95% CI) | Strict | Height acc | Latency |
+| --- | --- | --- | --- | --- |
+| v6_mixed | 81.5% (76–86%) | 78.5% | 96% | 792 ms |
+| **distill_v1** | **87.5% (82–91%)** | **84.5%** | **99%** | **753 ms** |
+| llama3.1:8b, no fine-tune | 86.5% (81–91%) | 83.0% | 99% | 1,184 ms |
+| gemma4:12b (teacher) | 97.0% (94–99%) | 94.0% | 100% | 9,720 ms |
+
+**Is +6 points real?** The intervals overlap, but both models answered the same 200 rows, so a paired test fits better: distill_v1 is right where v6_mixed is wrong on 19 rows, the reverse on 7. Exact McNemar test: p = 0.029.
+
+**Findings**
+
+- **Distillation beats hand + synthetic labels on the same requests**, and the 270M student now ties llama3.1:8b at a ninth of its file size. It closes about 40% of the gap to the teacher (81.5 → 87.5, against 97.0).
+- **Negation 0/3 → 3/3**, the gap D14 targeted. Also mm 69% → 83%, `mm_rounding` 43% → 86%, natural 85% → 100%, optional 94% → 100%, division counts 83% → 91%, refusals 54% → 64%.
+- **Training loss didn't predict this:** 0.0386 vs 0.0385, for a 6-point gap.
+
+**Remaining misses (25 of 200), the distill_v2 targets**
+
+1. **Out-of-range requests built anyway: 8** (15x3, 25 tall, 210 mm). The teacher's own habit; `build` converts those calls to refusals, but only 5 training rows were affected. Fix: add out-of-range requests labeled as refusals.
+2. **Clear terse requests refused: 7** (v6_mixed: 5), e.g. "4X4 BIN 2 TALL SOLID", "1x1 bin, 1 tall, solid". Cause not yet known.
+3. **Distractor numbers: 75% → 62%.** "Our shop has 5 drawers… 6x4 bin" → width 5.
+4. **One-axis divisions** ("divided into 3 columns") still drop the count.
+
+**Note: `--max_seq_len 512` isn't what limits training.** Every example is 618–708 tokens with the tool declaration and system prompt (distilled and v6_mixed alike). If training cut at 512, the model would never see an answer, yet both learned. trl 0.24 names the setting `max_length` (default 1024); `scripts/finetune.py` passes the old name `max_seq_length`, so the 512 isn't what applies. Left unchanged so the pinned stack keeps reproducing old runs ([D11](decisions.md)).
+
+**Rerun**
+
+```bash
+.venv/bin/python dataset_gen/distill.py label            # resumable; data/distill/teacher_raw.jsonl
+.venv/bin/python dataset_gen/distill.py build            # -> data/distill/distilled.jsonl
+.venv/bin/python scripts/prepare_dataset.py data/distill/distilled.jsonl data/distill/train --val_split 0
+.venv-april/bin/python scripts/finetune.py --data data/distill/train/train.jsonl --output output/distill_v1 \
+  --full --lr 5e-5 --epochs 6 --precision bf16 --seed 42
+.venv/bin/python scripts/inference.py --model output/distill_v1 --eval data/eval/eval_v1.jsonl \
+  --system-prompt canonical --precision bf16 --out results/eval_v1/bf16/distill_v1.json
+```
+
 ## Choosing the generator LLM (2026-10-02)
 
 Same seed (same bin specs) and the same consistency filter for each model; 15 calls, 120 requested phrasings each, via Ollama on the RTX 3060.
