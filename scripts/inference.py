@@ -368,8 +368,13 @@ def eval_mode(
     temperature: float | None,
     system_prompt_name: str = "canonical",
     precision: str = "bf16",
+    predict=None,
 ):
-    """Run inference over val.jsonl, compare against ground truth, compute metrics."""
+    """
+    Run inference over val.jsonl, compare against ground truth, compute metrics.
+    predict: optional fn(user_msg) -> (raw_output, predicted_args, seconds), used instead of the
+    local model, e.g. by scripts/baseline_ollama.py.
+    """
     examples = []
     with open(val_path) as f:
         for line in f:
@@ -400,10 +405,13 @@ def eval_mode(
         if assistant.get("tool_calls"):
             gt_tool_call = assistant["tool_calls"][0]["function"]["arguments"]
 
-        raw, elapsed = run_inference(model, tokenizer, user_msg, temperature=temperature,
-                                     system_prompt=system_prompt)
+        if predict:
+            raw, predicted_args, elapsed = predict(user_msg)
+        else:
+            raw, elapsed = run_inference(model, tokenizer, user_msg, temperature=temperature,
+                                         system_prompt=system_prompt)
+            predicted_args = parse_tool_call(raw)
         latencies.append(elapsed)
-        predicted_args = parse_tool_call(raw)
         match = _score_match(predicted_args, gt_tool_call)
 
         if match in CORRECT_MATCHES:

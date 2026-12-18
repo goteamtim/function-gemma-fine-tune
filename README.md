@@ -4,14 +4,16 @@ Fine-tuning [FunctionGemma 270M](https://huggingface.co/google/functiongemma-270
 
 ## Results
 
-Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples, bf16). Full tables are in `results/eval_v1/bf16/summary.md`.
+Scored on the frozen benchmark `data/eval/eval_v1.jsonl` (200 examples). Fine-tuned models run in bf16; full tables are in `results/eval_v1/bf16/summary.md`.
 
-| model | same bin | 95% CI | height acc |
-|---|---|---|---|
-| base (untuned) | 12.0% | 8%–17% | 34% |
-| v6_mixed (best) | 81.5% | 76%–86% | 96% |
+| model | weights | same bin | 95% CI | height acc | latency |
+|---|---|---|---|---|---|
+| FunctionGemma 270M, untuned | 536 MB | 12.0% | 8%–17% | 34% | 808 ms |
+| v6_mixed (best fine-tune) | 536 MB | 81.5% | 76%–86% | 96% | 792 ms |
+| llama3.1:8b, no fine-tune (Ollama, Q4) | 4.9 GB | 86.5% | 81%–91% | 99% | 1,184 ms |
+| gemma4:12b, no fine-tune (Ollama, Q4) | 7.6 GB | 97.0% | 94%–99% | 100% | 9,720 ms |
 
-"Same bin" means the call renders the same bin as the expected one. The run history and the reasoning behind each choice are in `docs/wiki/`.
+"Same bin" means the call renders the same bin as the expected one. Latency is per request on an RTX 3060. Baselines: `scripts/baseline_ollama.py`, results in `results/eval_v1/ollama/`. The run history and the reasoning behind each choice are in `docs/wiki/`.
 
 ## Layout
 

@@ -146,6 +146,44 @@ For reference, the same full fine-tune on hand data with the placeholder prompt 
 5. **Feature words in the use case:** "for loose screws" → `screw_holes: true`.
 6. **Over-rejecting terse requests (5 missed calls),** e.g. "4X4 BIN 2 TALL SOLID".
 
+## Off-the-shelf baselines: llama3.1:8b and gemma4:12b (2026-12-17)
+
+The "why not just prompt a bigger model?" check. Each model gets the same tool schema and `SYSTEM_PROMPT` through Ollama's tool-calling API (`scripts/baseline_ollama.py`), temperature 0, seed 42, and the same scoring as every checkpoint (`eval_mode` in `scripts/inference.py`). Only structured tool calls count. Ollama 0.30.5, Q4_K_M builds, RTX 3060; gemma4 runs with its default reasoning ("thinking") on.
+
+| Model | Weights | Same-bin (95% CI) | Strict | Height acc | Reject | Latency |
+| --- | --- | --- | --- | --- | --- | --- |
+| FunctionGemma 270M, untuned (base) | 536 MB (bf16) | 12.0% (8–17%) | 11.5% | 34% | 71% | 808 ms |
+| **v6_mixed (fine-tuned 270M)** | **536 MB (bf16)** | **81.5% (76–86%)** | **78.5%** | **96%** | **54%** | **792 ms** |
+| llama3.1:8b, no fine-tune | 4.9 GB (Q4) | 86.5% (81–91%) | 83.0% | 99% | 25% | 1,184 ms |
+| gemma4:12b, no fine-tune | 7.6 GB (Q4) | 97.0% (94–99%) | 94.0% | 100% | 79% | 9,720 ms |
+
+Reject is the same-bin rate on the 28 `reject` rows. Full tables: `results/eval_v1/ollama/summary.md`.
+
+**False positives by kind.** Out-of-range calls (12x2, 25 tall) fail schema validation at runtime; valid-but-invented calls give the user a wrong bin with no error.
+
+| Model | False positives | Out of range | Valid but invented |
+| --- | --- | --- | --- |
+| v6_mixed | 13 | 5 | 8 |
+| llama3.1:8b | 21 | 9 | 12 |
+| gemma4:12b | 6 | 6 | 0 |
+
+**Findings**
+
+- **Both off-the-shelf models beat the fine-tuned model on accuracy.** llama3.1:8b's interval (81–91%) overlaps v6_mixed's (76–86%), so that one is close to a tie; gemma4:12b (94–99%) is clearly better.
+- **gemma4:12b is effectively at the ceiling of eval_v1.** Every one of its misses is an out-of-range request it called anyway, and validation would catch all six. It never invented a value. Tool calls themselves: 100% on every parameter.
+- **v6_mixed's advantage is cost, not accuracy:** a ninth of llama3.1:8b's file size even with llama at 4-bit (536 MB vs 4.9 GB; 30× fewer parameters), and 12× faster than gemma4:12b (0.8 s vs 9.7 s), at 81.5%. The latency comparison isn't fully like-for-like: v6_mixed runs in bf16 through transformers, the baselines Q4 through llama.cpp.
+- **llama3.1:8b is the worst at saying no.** It rejected 7 of 28 rows, and its 12 invented calls include "How do I assemble a gridfinity bin?" → a 5x3x10 bin.
+- **mm and negation, v6_mixed's weak tags, are easy for the big models** (mm: 86% and 97% vs 69%; negation 3/3 each vs 0/3). That's world knowledge and instruction following a 270M model doesn't bring with it.
+- **eval_v1 can't separate strong models.** Its hard cases are hard for a 270M model, not for a 12B one. Anything above gemma4 needs a harder eval_v2.
+
+**Rerun**
+
+```bash
+.venv/bin/python scripts/baseline_ollama.py llama3.1:8b      # ~4 min
+.venv/bin/python scripts/baseline_ollama.py gemma4:12b       # ~33 min with thinking on
+.venv/bin/python scripts/summarize_results.py results/eval_v1/ollama > results/eval_v1/ollama/summary.md
+```
+
 ## Choosing the generator LLM (2026-10-02)
 
 Same seed (same bin specs) and the same consistency filter for each model; 15 calls, 120 requested phrasings each, via Ollama on the RTX 3060.
